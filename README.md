@@ -4,7 +4,8 @@ A free study site for neuroanatomy and stroke localization, made for 4th-year me
 
 - **Brain study**: a labelled head MRI you can tap (axial, coronal, sagittal and 3D), a "find it" quiz, classic anatomy plates, short system guides and links to the best free brain atlases.
 - **Stroke localizer**: arterial territories, brainstem sections and syndromes, 16 patient cases, an exam lab and quick drills.
-- **Coming later**: multiple sclerosis and white-matter lesions, and other neurological diseases.
+- **Multiple sclerosis**: real MS MRI with expert-marked lesions coloured by McDonald location, a step-by-step walkthrough of the 2024 McDonald criteria with practice cases, and a guide to MS mimics with a quiz.
+- **Coming later**: comparing old and new MS scans, and other neurological diseases.
 
 For learning only, not for clinical decisions.
 
@@ -19,4 +20,6 @@ It is a plain static site with no build step. Open it through GitHub Pages, or s
 - Region labels: CerebrA atlas, CC0 (Manera et al. 2020).
 - Stroke MRI: MNI ICBM152 template; arterial territories from the JHU arterial atlas (Liu et al. 2023, Scientific Data).
 - Anatomy plates: Gray's Anatomy of the Human Body (1918), public domain, via Wikimedia Commons. Pons section by Mcstrother after Patrick J. Lynch, CC BY 3.0.
+- MS MRI: Lesjak Ž, et al. Neuroinformatics 2018;16:51–63 (CC BY), MNI-registered copies from [open_ms_data](https://github.com/muschellij2/open_ms_data). Lesion locations were assigned automatically for this site.
+- MS criteria and mimics: Montalban X, et al. Lancet Neurol 2025;24:850–865 (2024 McDonald criteria); Solomon AJ, et al. Lancet Neurol 2023;22:750–768; Wingerchuk DM, et al. Neurology 2015;85:177–189; Banwell B, et al. Lancet Neurol 2023;22:268–282.
 - Text and cases written for this site.
