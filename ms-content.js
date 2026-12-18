@@ -96,6 +96,7 @@ window.MS = {
     {r: 'Banwell B, et al. Diagnosis of MOGAD: International MOGAD Panel proposed criteria. Lancet Neurol 2023;22:268–282.', u: 'https://doi.org/10.1016/S1474-4422%2822%2900431-8', note: 'abstract only'},
     {r: 'Zara P, et al. Non-demyelinating disorders mimicking and misdiagnosed as NMOSD. Eur J Neurol 2023 (open access).', u: 'https://doi.org/10.1111/ene.15983'},
     {r: 'MRI: Lesjak Ž, et al. A novel public MR image dataset of multiple sclerosis patients with lesion segmentations based on multi-rater consensus. Neuroinformatics 2018;16:51–63. CC BY.', u: 'https://doi.org/10.1007/s12021-017-9348-7'},
+    {r: 'Paired scans: Lesjak Ž, et al. Validation of white-matter lesion change detection methods on a novel publicly available MRI image database. Neuroinformatics 2016;14:403–420. CC BY.', u: 'https://doi.org/10.1007/s12021-016-9301-1'},
     {r: 'MNI-registered copies of that dataset: open_ms_data (J. Muschelli), GitHub.', u: 'https://github.com/muschellij2/open_ms_data'},
   ],
 };

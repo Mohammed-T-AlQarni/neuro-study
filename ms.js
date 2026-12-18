@@ -1,6 +1,6 @@
 /* Multiple sclerosis module. Viewer: NiiVue (BSD-2). MRI: Lesjak et al. 2018 (CC BY) via open_ms_data. */
 (() => {
-const M = window.MS, SC = window.MSSCANS;
+const M = window.MS, SC = window.MSSCANS, PR = window.MSPAIRS;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const loadScript = src => new Promise((res, rej) => { if (window.niivue) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.body.appendChild(s); });
@@ -10,9 +10,9 @@ const PAD = 3; /* see brain.js: keeps label 0 transparent in NiiVue's colour tab
 
 const app = $('#app');
 function route() {
-  const k = ['mri', 'criteria', 'mimics', 'learn'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'mri';
+  const k = ['mri', 'compare', 'criteria', 'mimics', 'learn'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'mri';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
-  ({mri, criteria, mimics, learn})[k]();
+  ({mri, compare, criteria, mimics, learn})[k]();
   window.scrollTo({top: 0});
 }
 window.addEventListener('hashchange', route);
@@ -114,6 +114,115 @@ function report(force) {
   const k = VL[v], L = M.loc[k];
   u.innerHTML = `<span class="pill" style="background:rgba(${L.c},.35)">${k === 'dw' ? 'Does not count' : 'Counts for dissemination in space'}</span><h3>${esc(L.n)} lesion</h3><p class="small" style="margin:0">${esc(L.d)}</p>`;
   u.classList.remove('flash'); void u.offsetWidth; u.classList.add('flash');
+}
+
+
+/* ================= Old vs new ================= */
+let nv2 = null, cmpNode = null;
+const cs = {pair: 'pair4', when: 2, reveal: false, flick: null, found: new Set(), guesses: 0, idx: -1};
+const CHG = {1: [255, 90, 90], 2: [110, 195, 255], 3: [110, 195, 255]};
+function compare() {
+  if (cmpNode) { app.replaceChildren(cmpNode); if (nv2) requestAnimationFrame(() => nv2.drawScene()); return; }
+  const v = document.createElement('section'); v.className = 'view'; cmpNode = v;
+  v.innerHTML = `
+  <div class="vh"><div><h2>Old scan vs new scan</h2><p class="mute" style="margin:0;max-width:720px">The same person scanned twice, months apart, lined up voxel for voxel. Flick between them and hunt for lesions that are new or bigger: that is dissemination in time, and in treated patients it means the disease is still active. Then reveal what the experts marked.</p></div>
+  <div class="seg" id="pairs">${Object.entries(PR).map(([k, p]) => `<button class="chip ${k === cs.pair ? 'on' : ''}" data-p="${k}">${esc(p.t)}</button>`).join('')}</div></div>
+  <div class="stage">
+    <div class="viewer">
+      <div id="nvwrap"><canvas id="gl2"></canvas><div class="mlab" id="mlab2">Loading scans…</div><div class="when" id="when">New scan</div></div>
+      <div class="ctl"><div class="bigtog" id="tog"><button data-w="1">Old</button><button class="on" data-w="2">New</button></div><button class="chip" id="flick">Flicker</button>
+        <div class="seg" id="planes2">${[['Axial', 0], ['Coronal', 1], ['Sagittal', 2]].map(([n, k]) => `<button class="chip ${k === 0 ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div></div>
+      <div class="legend"><span><i class="dot" style="background:rgb(${CHG[1]})"></i>Brighter on the new scan (new or bigger)</span><span><i class="dot" style="background:rgb(${CHG[2]})"></i>Other marked change (mostly shrinking)</span></div>
+      <p class="small mute" style="margin:10px 4px 0">FLAIR, brain only. These scans were taken as thick axial slices, so axial view is sharpest. The experts marked changes on subtraction images; the red and blue split is this site's estimate from brightness.</p>
+    </div>
+    <aside class="panel">
+      <div class="card" id="pwho"></div>
+      <div class="quiz" id="hunt"></div>
+      <div class="card"><h3 style="margin-bottom:8px">Answer</h3><div class="ctl" style="margin:0"><button class="chip" id="rev">Reveal expert marks</button><button class="chip" id="nxt">Jump to next change</button></div><p class="small mute" id="cinfo" style="margin:10px 0 0">Try to find them yourself first.</p></div>
+    </aside>
+  </div>`;
+  app.replaceChildren(v);
+  $('#pairs', v).onclick = e => { const b = e.target.closest('[data-p]'); if (!b || b.dataset.p === cs.pair) return; cs.pair = b.dataset.p; v.querySelectorAll('#pairs .chip').forEach(c => c.classList.toggle('on', c === b)); cs.found.clear(); cs.guesses = 0; cs.idx = -1; cs.reveal = false; $('#rev').classList.remove('on'); $('#rev').textContent = 'Reveal expert marks'; drawPair(); loadPair(); };
+  $('#tog', v).onclick = e => { const b = e.target.closest('[data-w]'); if (b) setWhen(+b.dataset.w, true); };
+  $('#flick', v).onclick = e => { if (cs.flick) { clearInterval(cs.flick); cs.flick = null; e.target.classList.remove('on'); e.target.textContent = 'Flicker'; } else { cs.flick = setInterval(() => setWhen(cs.when === 1 ? 2 : 1), 700); e.target.classList.add('on'); e.target.textContent = 'Stop flicker'; } };
+  $('#planes2', v).onclick = e => { const b = e.target.closest('[data-k]'); if (!b || !nv2) return; v.querySelectorAll('#planes2 .chip').forEach(c => c.classList.toggle('on', c === b)); nv2.setSliceType(+b.dataset.k); };
+  $('#rev', v).onclick = e => { cs.reveal = !cs.reveal; e.target.classList.toggle('on', cs.reveal); e.target.textContent = cs.reveal ? 'Hide expert marks' : 'Reveal expert marks'; chgOverlay(); };
+  $('#nxt', v).onclick = () => { const L = PR[cs.pair].les; if (!L.length || !nv2) return; cs.idx = (cs.idx + 1) % L.length; const l = L[cs.idx]; if (!cs.reveal) $('#rev').click(); moveTo2(l.mm); $('#cinfo').textContent = `Change ${cs.idx + 1} of ${L.length}: ${l.t === 'grow' ? 'brighter on the new scan (new or enlarging lesion)' : 'marked change that is not brighter now (often a lesion shrinking as it heals)'}, about ${l.vol >= 1000 ? (l.vol / 1000).toFixed(1) + ' mL' : l.vol + ' mm³'}.`; };
+  drawPair();
+  loadScript('lib/niivue.umd.js').then(async () => {
+    nv2 = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 2, isResizeCanvas: true, isRadiologicalConvention: true});
+    await nv2.attachTo('gl2');
+    await loadPair();
+  }).catch(err => { $('#mlab2').textContent = 'The MRI viewer could not start on this device.'; console.log(err); });
+}
+function drawPair() {
+  const p = PR[cs.pair], months = Math.round(p.days / 30.4);
+  $('#pwho').innerHTML = `<span class="pill">${esc(p.t)}</span><h3 style="margin:8px 0 4px">${esc(p.who)}</h3><p class="small mute" style="margin:0">${esc(p.course)} · second scan ${p.days} days (about ${months} months) later</p>`;
+  drawHunt();
+}
+function drawHunt() {
+  const p = PR[cs.pair], z = $('#hunt'); if (!z) return;
+  z.innerHTML = `<span class="pill">Lesion hunt</span><div class="q">${cs.found.size} of ${p.grow} found</div><p class="small mute" style="margin:0 0 10px">The experts marked ${p.grow} lesion${p.grow === 1 ? '' : 's'} that ${p.grow === 1 ? 'is' : 'are'} brighter on the new scan. Put the cross on one and press Mark.</p><div class="ctl" style="margin:0"><button class="btn" id="mark">Mark here</button></div><div id="mfb"></div>`;
+  $('#mark').onclick = mark;
+}
+function chgAt(mm) {
+  if (!nv2 || nv2.volumes.length < 3) return 0;
+  const v = nv2.volumes[2]; let best = 0;
+  for (const dx of [0, -3, 3]) for (const dy of [0, -3, 3]) for (const dz of [0, -3, 3]) {
+    let x = Math.round(v.getValue(...v.mm2vox([mm[0] + dx, mm[1] + dy, mm[2] + dz])) || 0); x = x > PAD ? x - PAD : 0;
+    if (x === 1) return 1; if (x) best = x;
+  }
+  return best;
+}
+function mark() {
+  if (!nv2) return;
+  const mm = nv2.frac2mm(nv2.scene.crosshairPos), p = PR[cs.pair], hit = chgAt(mm);
+  let msg;
+  if (hit === 1) {
+    const i = p.les.findIndex(l => l.t === 'grow' && Math.hypot(...l.mm.map((c, j) => c - mm[j])) < 25 && !cs.found.has(l.mm.join()));
+    const near = p.les.filter(l => l.t === 'grow').sort((a, b) => Math.hypot(...a.mm.map((c, j) => c - mm[j])) - Math.hypot(...b.mm.map((c, j) => c - mm[j])))[0];
+    const key = (i >= 0 ? p.les[i] : near).mm.join();
+    if (cs.found.has(key)) msg = '<b>Already found that one.</b> Look elsewhere.';
+    else { cs.found.add(key); msg = `<b style="color:var(--ok)">Found one.</b> It is brighter on the new scan: a new or enlarging lesion.`; }
+  } else if (hit) msg = '<b>That spot did change</b>, but it is not brighter on the new scan; it is more likely a lesion shrinking as it heals.';
+  else msg = '<b style="color:var(--bad)">No marked change here.</b> Flick between Old and New and look for a spot that appears or grows.';
+  drawHunt(); $('#mfb').innerHTML = `<div class="fb">${msg}</div>`;
+}
+function setWhen(w, stop) {
+  if (stop && cs.flick) $('#flick').click();
+  cs.when = w; document.querySelectorAll('#tog [data-w]').forEach(b => b.classList.toggle('on', +b.dataset.w === w));
+  const t = $('#when'); if (t) t.textContent = w === 1 ? 'Old scan' : 'New scan';
+  if (nv2 && nv2.volumes.length > 2) { nv2.volumes[1].opacity = w === 2 ? 1 : 0; nv2.updateGLVolume(); }
+}
+function chgOverlay() { if (!nv2 || nv2.volumes.length < 3) return; nv2.volumes[2].opacity = cs.reveal ? 0.8 : 0; nv2.updateGLVolume(); }
+async function loadPair() {
+  if (!nv2) return;
+  const lab = $('#mlab2');
+  try {
+    const a = await getBuf(`ms_${cs.pair}_t1`, g => lab.textContent = `Loading old scan… ${(g / 1048576).toFixed(1)} MB`);
+    const b = await getBuf(`ms_${cs.pair}_t2`, g => lab.textContent = `Loading new scan… ${(g / 1048576).toFixed(1)} MB`);
+    const c = await getBuf(`ms_${cs.pair}_chg`);
+    while (nv2.volumes.length) nv2.removeVolume(nv2.volumes[0]);
+    await nv2.loadFromArrayBuffer(a.slice(0), 'old.nii.gz');
+    await nv2.loadFromArrayBuffer(b.slice(0), 'new.nii.gz');
+    await nv2.loadFromArrayBuffer(c.slice(0), 'chg.nii.gz');
+    for (const i of [0, 1]) { nv2.volumes[i].cal_min = 0; nv2.volumes[i].cal_max = 255; }
+    const v2 = nv2.volumes[2], im = v2.img; for (let i = 0; i < im.length; i++) if (im[i]) im[i] += PAD;
+    v2.global_max = 3 + PAD; v2.cal_max = 3 + PAD;
+    const lut = {R: [], G: [], B: [], A: [], I: [], labels: []};
+    for (let i = 0; i <= 3 + PAD; i++) { const c2 = CHG[i - PAD] || [0, 0, 0]; lut.R.push(c2[0]); lut.G.push(c2[1]); lut.B.push(c2[2]); lut.A.push(CHG[i - PAD] ? 255 : 0); lut.I.push(i); lut.labels.push(''); }
+    v2.setColormapLabel(lut);
+    setWhen(cs.when); chgOverlay(); nv2.setSliceType(0);
+    lab.textContent = `${PR[cs.pair].t} · FLAIR`;
+    const g = PR[cs.pair].les.find(l => l.t === 'grow') || PR[cs.pair].les[0];
+    nv2.scene.crosshairPos = nv2.mm2frac([g.mm[0] + 25, g.mm[1] + 20, g.mm[2]]); nv2.drawScene();
+  } catch (e) { lab.textContent = 'These scans could not load.'; console.log(e); }
+}
+let anim2 = 0;
+function moveTo2(mm) {
+  const from = nv2.frac2mm(nv2.scene.crosshairPos), t0 = performance.now(), id = ++anim2;
+  const step = now => { if (id !== anim2) return; const k = Math.min(1, (now - t0) / 600), e = 1 - (1 - k) ** 3; nv2.scene.crosshairPos = nv2.mm2frac([0, 1, 2].map(i => from[i] + (mm[i] - from[i]) * e)); nv2.drawScene(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 
 /* ================= McDonald walkthrough ================= */
@@ -251,7 +360,6 @@ function learn() {
   const v = document.createElement('section'); v.className = 'view';
   v.innerHTML = `<div class="vh"><div><h2>Learn MS</h2><p class="mute" style="margin:0;max-width:720px">The essentials behind the criteria and the scans.</p></div></div>
   <div class="cards">${M.learn.map(c => `<article class="card lc"><h3>${esc(c.t)}</h3><ul>${c.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
-  <div class="card" style="margin-top:16px"><h3>Coming next</h3><p class="small" style="margin:0">Comparing an old scan with a new one to spot new and enlarging lesions. The same open dataset includes paired scans for this.</p></div>
   <div class="card" style="margin-top:16px"><h3>Sources</h3><ul class="small" style="margin:0;padding-left:18px">${M.sources.map(s => `<li style="margin-bottom:6px"><a href="${s.u}" target="_blank" rel="noopener">${esc(s.r)}</a>${s.note ? ` <span class="mute">(${esc(s.note)})</span>` : ''}</li>`).join('')}</ul>
   <p class="small mute" style="margin:10px 0 0">For learning only, not for clinical decisions. Viewer: NiiVue (BSD 2-clause licence).</p></div>`;
   app.replaceChildren(v);
