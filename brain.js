@@ -107,7 +107,7 @@ function setLut() {
 function startViewer() {
   const lab = $('#mlab');
   nvReady = loadScript('lib/niivue.umd.js').then(async () => {
-    nv = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [1, 0.31, 0.6, 1], crosshairWidth: 2, show3Dcrosshair: true, isResizeCanvas: true, isRadiologicalConvention: true, clipPlaneColor: [0, 0, 0, 0]});
+    nv = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 2, show3Dcrosshair: true, isResizeCanvas: true, isRadiologicalConvention: true, clipPlaneColor: [0, 0, 0, 0]});
     await nv.attachTo('gl');
     const bg = await fetchB64('data/head_t1.b64.txt', g => lab.textContent = `Loading MRI… ${(g / 1048576).toFixed(1)} of 7.6 MB`);
     await nv.loadFromArrayBuffer(bg, 'head.nii.gz');

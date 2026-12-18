@@ -26,7 +26,7 @@ const vcol = id => VC[id] || 'var(--blue2)';
 
 /* ---------- shared bits ---------- */
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6b72"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>
 <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs></svg>`);
 
@@ -53,7 +53,7 @@ addEventListener('resize', placePill);
    ===================================================================== */
 /* Real illustrations (see plates.js). Territory outlines come from each plate's own colours. */
 const PL = window.PLATES, BI = window.BSIMG;
-const hotDot = (id, x, y, r, extra = '') => `<g class="hot" data-s="${id}" ${extra} tabindex="0" role="button" aria-label="${esc((ST(id) || {}).name || id)}"><circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="#ff4f9a"/><circle class="core" cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,.35)" stroke="#ff4f9a" stroke-width="${r / 3}"/></g>`;
+const hotDot = (id, x, y, r, extra = '') => `<g class="hot" data-s="${id}" ${extra} tabindex="0" role="button" aria-label="${esc((ST(id) || {}).name || id)}"><circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="#1c1c1f"/><circle class="core" cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,.35)" stroke="#1c1c1f" stroke-width="${r / 3}"/></g>`;
 function plateSvg(key, o = {}) {
   const p = PL[key], rr = p.w / 70;
   const order = ['mca', 'aca', 'pca'];
@@ -63,9 +63,9 @@ function plateSvg(key, o = {}) {
 }
 function bsPlate(level, mode) {
   const b = BI[level], r = b.r;
-  const zone = z => `<polygon class="zone" data-z="${z}" points="${b.zones[z].map(q => q.join(',')).join(' ')}" fill="${z === 'medial' ? 'var(--pink)' : 'var(--blue2)'}" fill-opacity="${mode === 'supply' ? .28 : 0}" ${mode === 'supply' ? '' : 'pointer-events="none"'}/>`;
+  const zone = z => `<polygon class="zone" data-z="${z}" points="${b.zones[z].map(q => q.join(',')).join(' ')}" fill="${z === 'medial' ? 'var(--zm)' : 'var(--zl)'}" fill-opacity="${mode === 'supply' ? .28 : 0}" ${mode === 'supply' ? '' : 'pointer-events="none"'}/>`;
   const parts = D.bsParts[level].concat(level === 'pons' ? [] : []);
-  const hs = mode === 'supply' ? '' : b.hot.filter(h => { const pt = parts.find(x => x.id === h[0]); return pt && ok(pt); }).map(([id, x, y, ap]) => `<g class="hot part" data-p="${id}" data-ap="${ap ? 1 : 0}" tabindex="0" role="button" aria-label="${esc(parts.find(x => x.id === id).name)}"><circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="#ff4f9a"/><circle class="core" cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,${ap ? .15 : .35})" stroke="#ff4f9a" stroke-width="${r / 3}" ${ap ? `stroke-dasharray="${r / 2} ${r / 3}"` : ''}/></g>`).join('');
+  const hs = mode === 'supply' ? '' : b.hot.filter(h => { const pt = parts.find(x => x.id === h[0]); return pt && ok(pt); }).map(([id, x, y, ap]) => `<g class="hot part" data-p="${id}" data-ap="${ap ? 1 : 0}" tabindex="0" role="button" aria-label="${esc(parts.find(x => x.id === id).name)}"><circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="#1c1c1f"/><circle class="core" cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,${ap ? .15 : .35})" stroke="#1c1c1f" stroke-width="${r / 3}" ${ap ? `stroke-dasharray="${r / 2} ${r / 3}"` : ''}/></g>`).join('');
   return `<figure class="plate"><svg viewBox="0 0 ${b.w} ${b.h}" role="img" aria-label="${level} cross-section"><image href="${b.img}" width="${b.w}" height="${b.h}"/>${zone('medial')}${zone('lateral')}${hs}</svg><figcaption>${esc(b.credit)}</figcaption></figure>`;
 }
 
@@ -207,7 +207,7 @@ function mriView(cv, info) {
     const b = e.target.closest('[data-k]'); if (!b) return; cv.querySelectorAll('#planes [data-k]').forEach(c => c.classList.toggle('on', c === b)); nv.setSliceType(+b.dataset.k);
   };
   loadScript('lib/niivue.umd.js').then(async () => {
-    nv = new niivue.Niivue({backColor: [0.03, 0.05, 0.15, 1], crosshairColor: [1, 0.31, 0.6, 1], crosshairWidth: 2, show3Dcrosshair: true, isResizeCanvas: true, isRadiologicalConvention: true});
+    nv = new niivue.Niivue({backColor: [0.04, 0.04, 0.045, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 2, show3Dcrosshair: true, isResizeCanvas: true, isRadiologicalConvention: true});
     await nv.attachTo('gl');
     const bg = await fetchB64('data/mni152.b64.txt', g => lab.textContent = `Loading template brain… ${(g / 1048576).toFixed(1)} MB`);
     await nv.loadFromArrayBuffer(bg, 'mni152.nii.gz');
@@ -237,7 +237,7 @@ function brainstem(v) {
   v.querySelector('#lvls').onclick = e => { const b = e.target.closest('button'); if (!b) return; bsLevel = b.dataset.k; bsSel = null; render(); };
   v.querySelector('#modes').onclick = e => { const b = e.target.closest('button'); if (!b) return; bsMode = b.dataset.k; bsSel = null; render(); };
   const cv = v.querySelector('#bcv'), info = v.querySelector('#binfo');
-  cv.innerHTML = bsPlate(bsLevel, bsMode) + (bsMode === 'supply' ? `<div class="legend"><span><i class="dot" style="background:var(--pink)"></i>Medial zone (paramedian branches)</span><span><i class="dot" style="background:var(--blue2)"></i>Lateral zone (circumferential branches)</span></div>` : `<div class="legend"><span><i class="dot" style="background:#fff;border:2px solid var(--pink)"></i>Labelled on the plate</span><span><i class="dot" style="background:rgba(255,255,255,.6);border:2px dashed var(--pink)"></i>Approximate position, not labelled</span></div>`) + `<p class="hint">Back of the brainstem at the top, front at the bottom. Zones are drawn on one half; the other half mirrors it.</p>`;
+  cv.innerHTML = bsPlate(bsLevel, bsMode) + (bsMode === 'supply' ? `<div class="legend"><span><i class="dot" style="background:var(--zm)"></i>Medial zone (paramedian branches)</span><span><i class="dot" style="background:var(--zl)"></i>Lateral zone (circumferential branches)</span></div>` : `<div class="legend"><span><i class="dot" style="background:#fff;border:2px solid var(--pink)"></i>Labelled on the plate</span><span><i class="dot" style="background:rgba(255,255,255,.6);border:2px dashed var(--pink)"></i>Approximate position, not labelled</span></div>`) + `<p class="hint">Back of the brainstem at the top, front at the bottom. Zones are drawn on one half; the other half mirrors it.</p>`;
   const svg = cv.querySelector('svg');
   const paint = () => {
     svg.querySelectorAll('.part').forEach(p => p.classList.toggle('sel', !!bsSel && bsSel.p === p.dataset.p));

@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080c26;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--ink:#f3f4ff;--mute:#a8afd6;--pink:#ff4f9a;--pink2:#ff8cc0;--grad:linear-gradient(135deg,#1a237e 0%,#5b2b9e 48%,#ff4f9a 100%)}
+:root{color-scheme:dark;--bg:#0b0b0c;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--ink:#f2f2f2;--mute:#a3a3a8;--pink:#e8e8ea;--pink2:#d0d0d4;--grad:linear-gradient(135deg,#111113 0%,#2e2e33 52%,#5f5f66 100%)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,rgba(255,79,154,.22),transparent 60%),radial-gradient(900px 600px at -10% 20%,rgba(91,124,255,.22),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,rgba(210,210,215,.22),transparent 60%),radial-gradient(900px 600px at -10% 20%,rgba(150,150,158,.22),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}h1{font-size:clamp(34px,5.5vw,54px);font-weight:800}h2{font-size:24px;font-weight:800}
 p{margin:0 0 .8em}a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -20,21 +20,21 @@ p{margin:0 0 .8em}a{color:inherit}
 <style>
 main{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.logo{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,79,154,.35)}
+.logo{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(210,210,215,.35)}
 .top b{font-size:19px}
 .intro{max-width:640px;margin-bottom:28px}.intro p{color:var(--mute);font-size:18px}
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.mod{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,rgba(26,35,126,.85),rgba(91,43,158,.55) 55%,rgba(255,79,154,.45));transition:transform .25s cubic-bezier(.2,.9,.3,1),box-shadow .25s;animation:up .55s cubic-bezier(.2,.9,.3,1) both}
+.mod{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,rgba(30,30,34,.85),rgba(58,58,64,.55) 55%,rgba(210,210,215,.45));transition:transform .25s cubic-bezier(.2,.9,.3,1),box-shadow .25s;animation:up .55s cubic-bezier(.2,.9,.3,1) both}
 .mod:nth-child(2){animation-delay:.06s}.mod:nth-child(3){animation-delay:.12s}.mod:nth-child(4){animation-delay:.18s}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-a.mod:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.4),0 0 0 1px rgba(255,140,192,.4)}
+a.mod:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.4),0 0 0 1px rgba(225,225,230,.4)}
 a.mod:active{transform:scale(.98)}
 .pic{aspect-ratio:16/9;background:#fbf8f1;display:grid;place-items:center;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:contain;padding:10px}
 .body{padding:20px 22px 22px}
-.body p{color:#dfe2fb;margin:0 0 12px}
-.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#1a237e;font-weight:800}
-.stat{font-size:13.5px;color:#e9ebff;opacity:.85;margin-top:10px}
+.body p{color:#dcdcdc;margin:0 0 12px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#1c1c1f;font-weight:800}
+.stat{font-size:13.5px;color:#e8e8e8;opacity:.85;margin-top:10px}
 .soon{background:rgba(255,255,255,.04);border-style:dashed;animation-delay:.18s}
 .soon .pic{background:rgba(255,255,255,.03)}
 .soon .pic span{font-size:44px;font-weight:800;color:rgba(255,255,255,.18)}
