@@ -16,6 +16,7 @@ h1,h2,h3{line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}h1{font-size:clam
 p{margin:0 0 .8em}a{color:var(--pink2)}button{font:inherit;color:inherit}
 .mute{color:var(--mute)}.small{font-size:13.5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scangrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:900px){.scangrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -72,6 +73,7 @@ main{max-width:1240px;margin:0 auto;padding:24px 16px 130px}
   <a href="#brainstem" data-r="brainstem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 6 1 6-2 6h-4l-2-6 1-6z"/><path d="M8.5 9h7M8.5 15h7"/></svg><span class="l">Brainstem</span><span class="s">Stem</span></a>
   <a href="#syndromes" data-r="syndromes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg><span class="l">Syndromes</span><span class="s">Cards</span></a>
   <a href="#cases" data-r="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 6V4h6v2"/><circle cx="12" cy="13" r="3"/><path d="M14.2 15.2L17 18"/></svg><span class="l">Cases</span><span class="s">Cases</span></a>
+  <a href="#scans" data-r="scans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.5-2 3-2 4 0s2.5 2 4 0"/></svg><span class="l">Real scans</span><span class="s">Scans</span></a>
   <a href="#exam" data-r="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg><span class="l">Exam lab</span><span class="s">Exam</span></a>
   <a href="#drills" data-r="drills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="l">Drills</span><span class="s">Drills</span></a>
 </nav>
@@ -193,6 +195,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px
 
 <script src="content.js"></script>
 <script src="plates.js"></script>
+<script src="stroke-scans.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

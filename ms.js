@@ -10,9 +10,9 @@ const PAD = 3; /* see brain.js: keeps label 0 transparent in NiiVue's colour tab
 
 const app = $('#app');
 function route() {
-  const k = ['mri', 'compare', 'criteria', 'mimics', 'learn'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'mri';
+  const k = ['mri', 'compare', 'cord', 'criteria', 'mimics', 'learn'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'mri';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
-  ({mri, compare, criteria, mimics, learn})[k]();
+  ({mri, compare, cord, criteria, mimics, learn})[k]();
   window.scrollTo({top: 0});
 }
 window.addEventListener('hashchange', route);
@@ -223,6 +223,34 @@ function moveTo2(mm) {
   const from = nv2.frac2mm(nv2.scene.crosshairPos), t0 = performance.now(), id = ++anim2;
   const step = now => { if (id !== anim2) return; const k = Math.min(1, (now - t0) / 600), e = 1 - (1 - k) ** 3; nv2.scene.crosshairPos = nv2.mm2frac([0, 1, 2].map(i => from[i] + (mm[i] - from[i]) * e)); nv2.drawScene(); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
+}
+
+
+/* ================= Cord and eye ================= */
+let cqI = 0, cqS = {ok: 0, n: 0};
+function cord() {
+  const v = document.createElement('section'); v.className = 'view'; const T = M.cordtable;
+  v.innerHTML = `<div class="vh"><div><h2>Spinal cord and optic nerve</h2><p class="mute" style="margin:0;max-width:720px">Two of the five McDonald locations, and the places where MS, NMOSD and MOGAD look most different. Real MRI from open-access reviews; tap a figure to enlarge it.</p></div></div>
+  <div class="card quizc" id="cq" style="margin-bottom:16px"></div>
+  <div class="card" style="margin-bottom:16px;overflow-x:auto"><h3>Side by side</h3><table class="ttable" style="min-width:640px"><thead><tr>${T.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<td><b>${esc(c)}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="grid" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))">${M.cordfigs.map((f, i) => `<article class="card" style="padding:0;overflow:hidden"><div data-i="${i}" style="background:#000;cursor:zoom-in"><img src="${f.img}" alt="${esc(f.t)}" loading="lazy" style="width:100%;display:block"></div><div style="padding:16px 18px"><h3 style="margin-bottom:6px">${esc(f.t)}</h3><p class="small" style="margin:0 0 8px">${esc(f.txt)}</p><p class="small mute" style="margin:0">${esc(f.src)}</p></div></article>`).join('')}</div>
+  <div id="lb2" style="position:fixed;inset:0;z-index:70;background:rgba(4,4,5,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px"><button class="chip" id="lbx2" style="position:absolute;top:16px;right:16px">Close</button><img id="lbi2" style="max-width:100%;max-height:80vh;border-radius:12px" alt=""><p class="small mute" id="lbc2" style="max-width:70ch;text-align:center;margin:0"></p></div>`;
+  app.replaceChildren(v);
+  v.querySelectorAll('[data-i]').forEach(d => d.onclick = () => { const f = M.cordfigs[d.dataset.i]; $('#lbi2').src = f.img; $('#lbc2').textContent = f.src; $('#lb2').style.display = 'flex'; });
+  $('#lbx2').onclick = () => $('#lb2').style.display = 'none'; $('#lb2').onclick = e => { if (e.target.id === 'lb2') $('#lb2').style.display = 'none'; };
+  drawCq();
+}
+function drawCq() {
+  const q = M.cordquiz[cqI % M.cordquiz.length], box = $('#cq');
+  box.innerHTML = `<span class="pill">Which disease? · ${cqS.ok} of ${cqS.n}</span><p class="q">${esc(q.s)}</p><div class="choice">${q.opts.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="cfb"></div>`;
+  box.querySelector('.choice').onclick = e => {
+    const b = e.target.closest('[data-o]'); if (!b || box.dataset.done === String(cqI)) return;
+    box.dataset.done = String(cqI); cqS.n++; const right = b.dataset.o === q.a; if (right) cqS.ok++;
+    box.querySelectorAll('[data-o]').forEach(x => x.classList.toggle('right', x.dataset.o === q.a)); if (!right) b.classList.add('wrong');
+    $('.pill', box).textContent = `Which disease? · ${cqS.ok} of ${cqS.n}`;
+    $('#cfb').innerHTML = `<div class="fb">${right ? '<b style="color:var(--ok)">Right.</b> ' : `<b>It's ${esc(q.a)}.</b> `}${esc(q.why)}</div><div class="ctl"><button class="btn" id="cnext">Next</button></div>`;
+    $('#cnext').onclick = () => { cqI++; drawCq(); };
+  };
 }
 
 /* ================= McDonald walkthrough ================= */

@@ -72,7 +72,7 @@ function bsPlate(level, mode) {
 /* =====================================================================
    VIEWS
    ===================================================================== */
-const routes = {home, map, brainstem, syndromes, cases, exam, drills, about};
+const routes = {home, map, brainstem, syndromes, cases, scans, exam, drills, about};
 let pending = {};        // selection handed from one view to another
 let P = null;            // active case player state
 let DR = null;           // active drill round
@@ -506,6 +506,79 @@ function drills(v) {
 }
 
 /* ---------- about ---------- */
+
+/* ---------- real scans (SOOP, CC0) ---------- */
+const TERR = [['mca', 'MCA'], ['aca', 'ACA'], ['pca', 'PCA'], ['lac', 'Deep perforator (lacune)'], ['pons', 'Brainstem perforator'], ['cereb', 'Cerebellar artery']];
+let SCN = {i: 0, seq: 'dwi', guess: null, side: null, shown: false, nvs: null};
+function scans(v) {
+  const L = window.STSCANS, c = L[SCN.i];
+  v.innerHTML = `<div class="vh" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end;margin-bottom:14px"><div><h2>Real scans</h2><p class="mute" style="margin:0;max-width:720px">Diffusion MRI from real people admitted with acute stroke. Read the story, look at the scan, decide which artery and which side, then reveal the outline.</p></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px" id="scs">${L.map((x, i) => `<button class="chip ${i === SCN.i ? 'on' : ''}" data-i="${i}">Patient ${i + 1}</button>`).join('')}</div></div>
+  <div class="scangrid">
+    <div class="card" style="padding:12px">
+      <div id="nvwrap3" style="position:relative;aspect-ratio:1/1;max-height:70vh;border-radius:18px;overflow:hidden;background:#000"><canvas id="gl3" style="width:100%;height:100%;display:block;touch-action:none"></canvas><div class="mlab" id="mlab3" style="position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:rgba(11,11,13,.82);font-size:13px;font-weight:700">Loading…</div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="chip ${SCN.seq === 'dwi' ? 'on' : ''}" data-q="dwi">DWI</button>${c.adc ? `<button class="chip ${SCN.seq === 'adc' ? 'on' : ''}" data-q="adc">ADC</button>` : ''}<button class="chip" id="scup">Slice up</button><button class="chip" id="scdn">Slice down</button></div>
+      <p class="small mute" style="margin:10px 4px 0">Acute infarcts are bright on DWI and dark on ADC (restricted diffusion). Bright on DWI but not dark on ADC is "T2 shine-through", not a new stroke. Radiological view: the patient's left is on your right.${c.adc ? '' : ' The ADC map for this scan could not be used.'}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card"><span class="lv">${esc(c.sex === 'M' ? 'Man' : 'Woman')}, ${esc(c.age)}</span><h3 style="margin:8px 0 6px">NIHSS ${c.nihss ?? 'not recorded'}</h3><p class="small" style="margin:0">Cause recorded: ${esc(c.etiology.replace(/^\d+:\s*/, '').replace(/\s*\(e\.g\.[^)]*\)/, ''))}. Infarct volume about ${c.vol} mL.</p></div>
+      <div class="card" id="scq"></div>
+    </div>
+  </div>`;
+  v.querySelector('#scs').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; SCN = {...SCN, i: +b.dataset.i, guess: null, side: null, shown: false, seq: 'dwi'}; render(); };
+  v.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { SCN.seq = b.dataset.q; v.querySelectorAll('[data-q]').forEach(x => x.classList.toggle('on', x === b)); loadScanVol(c); });
+  v.querySelector('#scup').onclick = () => stepSlice(1); v.querySelector('#scdn').onclick = () => stepSlice(-1);
+  drawScanQ(c);
+  loadScript('lib/niivue.umd.js').then(async () => {
+    SCN.nvs = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.6], crosshairWidth: 1, isResizeCanvas: true, isRadiologicalConvention: true});
+    await SCN.nvs.attachTo('gl3'); SCN.nvs.setSliceType(0);
+    await loadScanVol(c);
+  }).catch(e => { $('#mlab3').textContent = 'The MRI viewer could not start on this device.'; console.log(e); });
+}
+const scanCache = {};
+async function loadScanVol(c) {
+  const nvs = SCN.nvs; if (!nvs) return; const lab = $('#mlab3');
+  const get = async n => scanCache[n] || (scanCache[n] = await fetchB64(`data/${n}.b64.txt`, g => lab && (lab.textContent = `Loading… ${(g / 1048576).toFixed(1)} MB`)));
+  try {
+    const first = !nvs.volumes.length, pos = first ? null : nvs.frac2mm(nvs.scene.crosshairPos);
+    const bg = await get(`st_${c.key}_${SCN.seq}`), ls = await get(`st_${c.key}_les`);
+    while (nvs.volumes.length) nvs.removeVolume(nvs.volumes[0]);
+    await nvs.loadFromArrayBuffer(bg.slice(0), 'bg.nii.gz'); await nvs.loadFromArrayBuffer(ls.slice(0), 'les.nii.gz');
+    const v1 = nvs.volumes[1], im = v1.img; for (let i = 0; i < im.length; i++) if (im[i]) im[i] += 3; v1.global_max = 4; v1.cal_max = 4;
+    v1.setColormapLabel({R: [0, 0, 0, 0, 255], G: [0, 0, 0, 0, 80], B: [0, 0, 0, 0, 80], A: [0, 0, 0, 0, 255], I: [0, 1, 2, 3, 4], labels: ['', '', '', '', 'Infarct']});
+    v1.opacity = SCN.shown ? 0.55 : 0; nvs.volumes[0].cal_min = 0; nvs.volumes[0].cal_max = 255; nvs.updateGLVolume();
+    if (first) { const f = nvs.mm2frac(c.mm); nvs.scene.crosshairPos = [0.5, 0.5, f[2]]; if (SCN.shown) nvs.scene.crosshairPos = f; } else nvs.scene.crosshairPos = nvs.mm2frac(pos);
+    nvs.drawScene();
+    if (lab) lab.textContent = SCN.seq === 'dwi' ? 'DWI (b1000)' : 'ADC map';
+  } catch (e) { if (lab) lab.textContent = 'This scan could not load.'; console.log(e); }
+}
+function stepSlice(d) { const nvs = SCN.nvs; if (!nvs || !nvs.volumes.length) return; const mm = nvs.frac2mm(nvs.scene.crosshairPos); mm[2] += d * 6; nvs.scene.crosshairPos = nvs.mm2frac(mm); nvs.drawScene(); }
+function drawScanQ(c) {
+  const q = $('#scq'); if (!q) return;
+  if (!SCN.shown) {
+    q.innerHTML = `<h3 style="margin-bottom:8px">Which artery?</h3><div style="display:flex;flex-wrap:wrap;gap:8px" id="sct">${TERR.map(([k, n]) => `<button class="chip ${SCN.guess === k ? 'on' : ''}" data-t="${k}">${esc(n)}</button>`).join('')}</div>
+    <h3 style="margin:14px 0 8px">Which side?</h3><div style="display:flex;flex-wrap:wrap;gap:8px" id="scsd">${['left', 'right', 'both'].map(k => `<button class="chip ${SCN.side === k ? 'on' : ''}" data-s="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="scgo" ${SCN.guess && SCN.side ? '' : 'disabled style="opacity:.5"'}>Reveal</button><button class="chip" id="scskip">Just show me</button></div>`;
+    q.querySelector('#sct').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { SCN.guess = b.dataset.t; drawScanQ(c); } };
+    q.querySelector('#scsd').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { SCN.side = b.dataset.s; drawScanQ(c); } };
+    q.querySelector('#scgo').onclick = () => reveal(c, true); q.querySelector('#scskip').onclick = () => reveal(c, false);
+    return;
+  }
+  const tOk = SCN.guess === c.terr, sOk = SCN.side === c.side, tried = SCN.guess && SCN.side;
+  q.innerHTML = `${tried ? `<p style="margin:0 0 8px"><b style="color:${tOk ? 'var(--ok)' : 'var(--bad)'}">${tOk ? 'Artery right' : 'Artery: ' + esc(TERR.find(t => t[0] === c.terr)[1])}</b> · <b style="color:${sOk ? 'var(--ok)' : 'var(--bad)'}">${sOk ? 'side right' : 'side: ' + c.side}</b></p>` : ''}<h3 style="margin-bottom:6px">${esc(c.t)}</h3>
+  <p class="small" style="margin:0 0 8px"><b>Where:</b> ${esc(c.where)}</p><p class="small" style="margin:0 0 8px"><b>Expect:</b> ${esc(c.expect)}</p><p class="small" style="margin:0 0 10px"><b>Lesson:</b> ${esc(c.teach)}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="chip" id="scsyn">Open the syndrome</button>${SCN.i < window.STSCANS.length - 1 ? '<button class="btn" id="scnext">Next patient</button>' : ''}</div>
+  <p class="small mute" style="margin:10px 0 0">The outline is the dataset's expert lesion mask; the artery reading is this site's.</p>`;
+  q.querySelector('#scsyn').onclick = () => synSheet(c.syn);
+  const nx = q.querySelector('#scnext'); if (nx) nx.onclick = () => { SCN = {...SCN, i: SCN.i + 1, guess: null, side: null, shown: false, seq: 'dwi'}; render(); };
+}
+function reveal(c, tried) {
+  if (!tried) { SCN.guess = null; SCN.side = null; }
+  SCN.shown = true; S.scans = S.scans || {}; S.scans[c.key] = tried ? (SCN.guess === c.terr && SCN.side === c.side ? 2 : 1) : 1; save();
+  const nvs = SCN.nvs; if (nvs && nvs.volumes.length > 1) { nvs.volumes[1].opacity = 0.55; nvs.scene.crosshairPos = nvs.mm2frac(c.mm); nvs.updateGLVolume(); nvs.drawScene(); }
+  drawScanQ(c);
+}
+
 function about(v) {
   v.innerHTML = `<div style="max-width:820px"><h2>About and sources</h2>
   <p>This tool teaches stroke localization in layers: <b>Core</b> for the essentials, <b>Clinical</b> for clerkship and exam depth, <b>Expert</b> for detail and pitfalls. Everything on the site comes from one content map, so the syndromes, cases and drills always agree.</p>

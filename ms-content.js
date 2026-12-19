@@ -76,6 +76,37 @@ window.MS = {
     {s: 'A 26-year-old has optic neuritis with a swollen disc in both eyes. Orbital MRI shows long anterior optic nerve lesions with sheath enhancement.', opts: ['MS', 'MOGAD', 'Small vessel disease', 'Functional disorder'], a: 'MOGAD', why: 'Bilateral anterior optic neuritis with disc swelling and perineural enhancement is typical of MOGAD. Test MOG-IgG.'},
   ],
 
+
+  /* ---------- spinal cord and optic nerve (figures CC BY 4.0, Frontiers in Neurology 2022) ---------- */
+  cordfigs: [
+    {img: 'img/ms_cord_inflam.jpg', t: 'Myelitis: MS vs NMOSD vs MOGAD vs sarcoid vs paraneoplastic', txt: 'MS (A): a short cervical lesion, under two segments, sitting in the dorsal columns, with a ring of enhancement on the axial view and an older lesion below it. NMOSD (B): a long, central thoracic lesion with lens-shaped ring enhancement. MOGAD (C): a long lesion that is a thin line on the sagittal view because only grey matter is hit (the H sign on axial). Sarcoid (D): long lesion with dorsal subpial enhancement making a "trident" on axial. Paraneoplastic (E): symmetric lateral tracts. Asterisks mark each vertebral segment the lesion spans.', src: 'Cacciaguerra et al., Front Neurol 2022, Fig. 1 (CC BY 4.0)'},
+    {img: 'img/ms_cord_mimic.jpg', t: 'Long cord lesions that are not inflammation', txt: 'Spinal cord infarct (A): grey matter, anterior linear enhancement, sudden onset. Copper deficiency (B): dorsal columns on both sides ("rabbit ears"), no enhancement, like B12 deficiency. Spondylosis (C): signal just below the tightest point of compression, with a flat "pancake" of enhancement. Dural AV fistula (D): swollen central signal, flow voids on the cord surface and a "missing piece" in the enhancement. Glioma (E): swelling and solid enhancement.', src: 'Cacciaguerra et al., Front Neurol 2022, Fig. 2 (CC BY 4.0)'},
+    {img: 'img/ms_optic.jpg', t: 'Optic neuritis: MOGAD vs NMOSD vs MS', txt: 'MOGAD (A, B): long optic nerve lesions, often both eyes, in the front of the nerve, with the nerve sheath enhancing too (perineural enhancement). NMOSD (C): the back of the nerves and the chiasm. MS (D): one eye, a short enhancing segment in the orbit.', src: 'Sechi et al., Front Neurol 2022, Fig. 2 (CC BY 4.0)'},
+    {img: 'img/ms_cord_evol.jpg', t: 'What cord lesions look like months later', txt: 'MOGAD (A): the long lesion disappears completely. NMOSD (B): it shrinks but leaves a trace. MS (C): a residual scar with local atrophy, and a new lesion has appeared elsewhere (green arrowhead).', src: 'Sechi et al., Front Neurol 2022, Fig. 6 (CC BY 4.0)'},
+    {img: 'img/ms_brain_evol.jpg', t: 'Brain lesions over time', txt: 'MOGAD (A, B): large fluffy lesions in the cerebellar peduncles, thalamus and corticospinal tracts that vanish at follow-up. NMOSD (C, D): lesions around the fourth ventricle and corpus callosum shrink. MS (E, F): lesions shrink but stay visible.', src: 'Sechi et al., Front Neurol 2022, Fig. 5 (CC BY 4.0)'},
+    {img: 'img/ms_oct.jpg', t: 'OCT after optic neuritis', txt: 'A MOGAD patient with left optic neuritis. During the attack (left) the left RNFL is swollen (215 µm vs 97 µm) while the ganglion cell layer is still normal. One year later (right) the left RNFL and ganglion cell layer have thinned (70 µm vs 100 µm), even though vision recovered to 20/20. This kind of inter-eye difference is what the 2024 criteria use as optic nerve evidence.', src: 'Sechi et al., Front Neurol 2022, Fig. 7 (CC BY 4.0)'},
+  ],
+  cordtable: {
+    head: ['', 'MS', 'AQP4 NMOSD', 'MOGAD'],
+    rows: [
+      ['Cord lesion length', 'Short (under 3 segments), often several', 'Long (3 or more segments)', 'Long and short; often a thin sagittal line'],
+      ['Where in the cross-section', 'Peripheral, wedge-shaped in dorsal or lateral columns', 'Central, grey and white matter; bright spotty foci', 'Central grey matter (H sign); conus often involved'],
+      ['Enhancement', 'Homogeneous or ring', 'Patchy or lens-shaped ring', 'Often absent or faint'],
+      ['Months later', 'Shrinks but rarely resolves; focal atrophy', 'Can fragment into short lesions; may shrink', 'Often resolves completely'],
+      ['Optic nerve', 'One eye, short segment in the orbit', 'Back of the nerve and chiasm; can be both eyes', 'Long, front of the nerve, often both eyes, sheath enhances; disc swelling common'],
+      ['Visual recovery', 'Usually good', 'Often incomplete', 'Usually good despite severe attacks'],
+      ['Brain', 'Periventricular, juxtacortical, infratentorial ovoid lesions with a central vein', 'Often normal, or around the third and fourth ventricles and area postrema', 'Fluffy lesions in cerebellar peduncles, pons, thalamus; may be normal'],
+    ],
+  },
+  cordquiz: [
+    {s: 'Sagittal T2 shows a lesion from T2 to T7 in the centre of the cord with bright spotty foci.', opts: ['MS', 'AQP4 NMOSD', 'MOGAD', 'Spondylosis'], a: 'AQP4 NMOSD', why: 'Long (3 or more segments), central, with bright spotty lesions: classic AQP4 NMOSD.'},
+    {s: 'Axial T2 shows a small wedge of signal in the right lateral column at C3, less than one segment long.', opts: ['MS', 'AQP4 NMOSD', 'Spinal cord infarct', 'Copper deficiency'], a: 'MS', why: 'Short, peripheral, wedge-shaped white matter lesions are typical of MS.'},
+    {s: 'A teenager has a long cord lesion limited to grey matter (H sign) reaching the conus. It is gone on the 6-month scan.', opts: ['MS', 'MOGAD', 'Glioma', 'Sarcoidosis'], a: 'MOGAD', why: 'H sign, conus involvement and complete resolution point to MOGAD.'},
+    {s: 'Both optic nerves enhance along most of their length, including the sheath, and both discs are swollen.', opts: ['MS', 'AQP4 NMOSD', 'MOGAD', 'Migraine'], a: 'MOGAD', why: 'Bilateral, long, anterior optic neuritis with perineural enhancement and disc swelling suggests MOGAD.'},
+    {s: 'Optic neuritis involving the chiasm with severe, poorly recovering vision.', opts: ['MS', 'AQP4 NMOSD', 'MOGAD', 'Small vessel disease'], a: 'AQP4 NMOSD', why: 'Posterior optic nerve and chiasm involvement with poor recovery is typical of AQP4 NMOSD.'},
+    {s: 'A long dorsal column signal on both sides with no enhancement in a patient who uses nitrous oxide.', opts: ['MS', 'B12 or copper deficiency', 'NMOSD', 'Dural AV fistula'], a: 'B12 or copper deficiency', why: 'Symmetric dorsal column signal ("inverted V" or "rabbit ears") without enhancement is metabolic myelopathy.'},
+  ],
+
   /* ---------- learn ---------- */
   learn: [
     {t: 'What MS is', b: ['An immune-mediated disease of the brain, spinal cord and optic nerves: patches of inflammation strip myelin and damage axons.', 'Usually starts between 20 and 40, more often in women.', 'The diagnosis rests on showing damage in different places (dissemination in space) and, usually, at different times (dissemination in time), with no better explanation.']},
@@ -94,6 +125,8 @@ window.MS = {
     {r: 'Solomon AJ, et al. Differential diagnosis of suspected multiple sclerosis: an updated consensus approach. Lancet Neurol 2023;22:750–768.', u: 'https://doi.org/10.1016/S1474-4422%2823%2900148-5', note: 'abstract only'},
     {r: 'Wingerchuk DM, et al. International consensus diagnostic criteria for NMOSD. Neurology 2015;85:177–189.', u: 'https://doi.org/10.1212/WNL.0000000000001729'},
     {r: 'Banwell B, et al. Diagnosis of MOGAD: International MOGAD Panel proposed criteria. Lancet Neurol 2023;22:268–282.', u: 'https://doi.org/10.1016/S1474-4422%2822%2900431-8', note: 'abstract only'},
+    {r: 'Cacciaguerra L, et al. Neuroimaging features in inflammatory myelopathies: a review. Front Neurol 2022;13:993645 (CC BY 4.0; figures used).', u: 'https://doi.org/10.3389/fneur.2022.993645'},
+    {r: 'Sechi E, et al. MOGAD: a review of clinical and MRI features, diagnosis, and management. Front Neurol 2022;13:885218 (CC BY 4.0; figures used).', u: 'https://doi.org/10.3389/fneur.2022.885218'},
     {r: 'Zara P, et al. Non-demyelinating disorders mimicking and misdiagnosed as NMOSD. Eur J Neurol 2023 (open access).', u: 'https://doi.org/10.1111/ene.15983'},
     {r: 'MRI: Lesjak Ž, et al. A novel public MR image dataset of multiple sclerosis patients with lesion segmentations based on multi-rater consensus. Neuroinformatics 2018;16:51–63. CC BY.', u: 'https://doi.org/10.1007/s12021-017-9348-7'},
     {r: 'Paired scans: Lesjak Ž, et al. Validation of white-matter lesion change detection methods on a novel publicly available MRI image database. Neuroinformatics 2016;14:403–420. CC BY.', u: 'https://doi.org/10.1007/s12021-016-9301-1'},
