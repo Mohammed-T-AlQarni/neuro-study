@@ -6,12 +6,16 @@ A free study site for neuroanatomy and stroke localization, made for 4th-year me
 - **Stroke localizer**: arterial territories, brainstem sections and syndromes, 16 patient cases, 8 real acute stroke MRIs to read, an exam lab and quick drills.
 - **Multiple sclerosis**: real MS MRI with expert-marked lesions coloured by McDonald location, a step-by-step walkthrough of the 2024 McDonald criteria with practice cases, and a guide to MS mimics with a quiz.
 - MS also has an old-vs-new scan comparison and a spinal cord and optic nerve section.
+- **Peripheral localization**: anterior horn to muscle, root and nerve tables with Gray's plates, 12 cases, NCS and EMG, drills.
+- **Epilepsy and EEG**: semiology to lobe and side, real EEG (alpha rhythm, a recorded seizure), syndromes and mimics, EEG microstates.
+- **My study**: a spaced-repetition review deck of every question you miss, progress, and offline install.
+- **Neurology Club**: case of the week and a full-screen group quiz with timer and team scores.
 
 For learning only, not for clinical decisions.
 
 ## Run it
 
-It is a plain static site with no build step. Open it through GitHub Pages, or serve the folder locally, for example `python3 -m http.server`, then visit `http://localhost:8000`. Opening `index.html` directly from disk will not load the MRI viewer, because browsers block those file reads.
+It is a plain static site with no build step. Open it through GitHub Pages, or serve the folder locally, for example `python3 -m http.server`, then visit `http://localhost:8000`. Opening `index.html` directly from disk will not load the MRI viewer or EEG, because browsers block those file reads. On GitHub Pages the site can be installed as an app and used offline.
 
 ## Sources and licences
 
@@ -24,4 +28,6 @@ It is a plain static site with no build step. Open it through GitHub Pages, or s
 - MS criteria and mimics: Montalban X, et al. Lancet Neurol 2025;24:850–865 (2024 McDonald criteria); Solomon AJ, et al. Lancet Neurol 2023;22:750–768; Wingerchuk DM, et al. Neurology 2015;85:177–189; Banwell B, et al. Lancet Neurol 2023;22:268–282.
 - Real acute stroke MRI: Stroke Outcome Optimization Project (SOOP), OpenNeuro ds004889, CC0 (Absher et al., Sci Data 2024). Artery readings are this site's.
 - Spinal cord and optic nerve figures: Cacciaguerra L, et al. Front Neurol 2022;13:993645 and Sechi E, et al. Front Neurol 2022;13:885218, both CC BY 4.0.
+- EEG: CHB-MIT Scalp EEG Database (Guttag 2010) and EEG Motor Movement/Imagery Dataset (Schalk et al.), PhysioNet, ODC-BY 1.0; read with MNE-Python.
+- Peripheral nerve plates: Gray's Anatomy (1918) and public-domain derivatives on Wikimedia Commons.
 - Text and cases written for this site.

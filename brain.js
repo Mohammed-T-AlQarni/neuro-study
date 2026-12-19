@@ -190,6 +190,7 @@ function check(reveal) {
   st.labels = true; $('#lbl').classList.add('on'); $('#lbl').textContent = 'Colours on';
   st.iso = q.n; setLut(); applyOverlay(); $('#iso').hidden = false;
   if (!right) selectName(q.n); else { lastId = -1; report(true); }
+  if (!right && !reveal && window.NSR) NSR.add({m: 'Brain', q: `Find on MRI: ${q.n}`, a: `${q.n} (${B.groups[B.info[q.n].g]})`, why: B.info[q.n].f});
   fb.innerHTML = `<div class="fb">${right ? `<b style="color:var(--ok)">Found it.</b> ` : reveal ? `<b>Here it is.</b> ` : `<b style="color:var(--bad)">Not quite.</b> You were on ${r ? esc(r.n) : 'an unlabelled spot'}. `}${esc(B.info[q.n].f)}</div><div class="ctl"><button class="btn" id="qnx">Next region</button></div>`;
   $('#qnx').onclick = newQ;
   $('#quiz .pill').textContent = `Find · ${st.score.ok} of ${st.score.n}`;

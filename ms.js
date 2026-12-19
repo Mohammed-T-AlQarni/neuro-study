@@ -247,6 +247,7 @@ function drawCq() {
     const b = e.target.closest('[data-o]'); if (!b || box.dataset.done === String(cqI)) return;
     box.dataset.done = String(cqI); cqS.n++; const right = b.dataset.o === q.a; if (right) cqS.ok++;
     box.querySelectorAll('[data-o]').forEach(x => x.classList.toggle('right', x.dataset.o === q.a)); if (!right) b.classList.add('wrong');
+    if (!right && window.NSR) NSR.add({m: 'MS', q: q.s, a: q.a, why: q.why});
     $('.pill', box).textContent = `Which disease? · ${cqS.ok} of ${cqS.n}`;
     $('#cfb').innerHTML = `<div class="fb">${right ? '<b style="color:var(--ok)">Right.</b> ' : `<b>It's ${esc(q.a)}.</b> `}${esc(q.why)}</div><div class="ctl"><button class="btn" id="cnext">Next</button></div>`;
     $('#cnext').onclick = () => { cqI++; drawCq(); };
@@ -349,6 +350,7 @@ function caseCheck(show) {
   (s.ex || []).forEach(x => !W.ex.has(x) && miss.push(name(x))); W.ex.forEach(x => !(s.ex || []).includes(x) && extra.push(name(x)));
   const presOk = W.pres === s.pres;
   const all = presOk && !miss.length && !extra.length;
+  if (show && !all && !fb.dataset.logged && window.NSR) { fb.dataset.logged = 1; NSR.add({m: 'MS', q: `McDonald case — ${p.t}: ${p.s}`, a: p.a, why: p.why}); }
   fb.innerHTML = `<div class="fb" style="margin-top:10px">${all ? '<b style="color:var(--ok)">Spot on.</b> ' : `<b>Not quite.</b> ${presOk ? '' : `Presentation: ${esc(M.pres.find(x => x.id === s.pres).n)}. `}${miss.length ? `Missed: ${esc(miss.join(', '))}. ` : ''}${extra.length ? `Not in this case: ${esc(extra.join(', '))}. ` : ''}`}<br><b>Answer: ${esc(p.a)}.</b> ${esc(p.why)}</div>`;
 }
 
@@ -377,6 +379,7 @@ function drawSpot() {
     box.dataset.done = String(spotI); spotScore.n++; const right = b.dataset.o === q.a; if (right) spotScore.ok++;
     box.querySelectorAll('[data-o]').forEach(x => x.classList.toggle('right', x.dataset.o === q.a));
     if (!right) b.classList.add('wrong');
+    if (!right && window.NSR) NSR.add({m: 'MS', q: q.s, a: q.a, why: q.why});
     $('.pill', box).textContent = `Spot the mimic · ${spotScore.ok} of ${spotScore.n}`;
     $('#sfb').innerHTML = `<div class="fb">${right ? '<b style="color:var(--ok)">Right.</b> ' : `<b>It's ${esc(q.a)}.</b> `}${esc(q.why)}</div><div class="ctl"><button class="btn" id="snext">Next case</button></div>`;
     $('#snext').onclick = () => { spotI++; drawSpot(); };

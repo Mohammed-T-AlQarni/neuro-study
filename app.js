@@ -389,6 +389,7 @@ function callUi(box, c, keyN, found) {
     box.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.k === s.a) o.classList.add('right'); });
     if (!good) b.classList.add('wrong');
     const name = (s.o.find(o => o[0] === s.a) || [])[1];
+    if (!good && window.NSR) NSR.add({m: 'Stroke', q: `${c.title}: ${c.stem} — ${s.q}`, a: name, why: s.why});
     box.querySelector('#fb').innerHTML = `<div class="why">${good ? '<b style="color:var(--ok)">Right.</b> ' : `<b style="color:var(--bad)">Not quite.</b> It's <b>${esc(name)}</b>. `}${esc(s.why)}</div><button class="btn" id="go" style="margin-top:12px">${P.step + 1 < st.length ? 'Next step' : 'See the verdict'}</button>`;
     const go = box.querySelector('#go'); go.focus({preventScroll: true});
     go.onclick = () => {
@@ -497,6 +498,7 @@ function drills(v) {
     if (v.querySelector('.opt[disabled]')) return;
     const good = q.o[b.dataset.i] === q.a; DR.res[DR.i] = good; S.drills.total++; if (good) S.drills.right++;
     v.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (q.o[o.dataset.i] === q.a) o.classList.add('right'); }); if (!good) b.classList.add('wrong');
+    if (!good && window.NSR) NSR.add({m: 'Stroke', q: q.q + (q.sub ? ' ' + q.sub : ''), a: q.a, why: q.why});
     v.querySelector('#fb').innerHTML = `<div class="why">${good ? '<b style="color:var(--ok)">Right.</b> ' : '<b style="color:var(--bad)">Not quite.</b> '}${esc(q.why)}</div><button class="btn" id="nx" style="margin-top:12px;width:100%">${DR.i + 1 < DR.qs.length ? 'Next' : 'Finish'}</button>`;
     const nx = v.querySelector('#nx'); nx.focus({preventScroll: true});
     nx.onclick = () => { DR.i++; if (DR.i >= DR.qs.length) { S.drills.rounds++; } save(); render(); };
@@ -574,6 +576,7 @@ function drawScanQ(c) {
 }
 function reveal(c, tried) {
   if (!tried) { SCN.guess = null; SCN.side = null; }
+  if (tried && !(SCN.guess === c.terr && SCN.side === c.side) && window.NSR) NSR.add({m: 'Stroke', q: `Real scan: ${c.sex === 'M' ? 'man' : 'woman'}, ${c.age}, NIHSS ${c.nihss ?? '?'}. Which artery and side?`, a: `${c.t} (${c.side})`, why: c.where});
   SCN.shown = true; S.scans = S.scans || {}; S.scans[c.key] = tried ? (SCN.guess === c.terr && SCN.side === c.side ? 2 : 1) : 1; save();
   const nvs = SCN.nvs; if (nvs && nvs.volumes.length > 1) { nvs.volumes[1].opacity = 0.55; nvs.scene.crosshairPos = nvs.mm2frac(c.mm); nvs.updateGLVolume(); nvs.drawScene(); }
   drawScanQ(c);

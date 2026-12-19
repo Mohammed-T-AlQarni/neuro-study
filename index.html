@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuro study</title>
 <meta name="claude:search" content="A home page for a set of neurology study modules: a stroke localization tool and a brain anatomy study page with a labelled MRI atlas, 3D view, classic anatomy plates and links to public brain atlases. Dark navy design with pink gradients and large module cards, like a learning app dashboard.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0b0c"><link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +45,7 @@ footer{margin-top:30px;color:var(--mute);font-size:13.5px}
 </style>
 <main>
   <div class="top"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 4a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6 4 4 0 0 0 4 4h1V4z"/><path d="M15 4a4 4 0 0 1 4 4v1a3 3 0 0 1 0 6 4 4 0 0 1-4 4h-1V4z"/></svg></div><b>Neuro study</b></div>
-  <div class="intro"><h1>Pick a module.</h1><p>Study the brain itself, then work through stroke and multiple sclerosis the way you would at the bedside.</p></div>
+  <div class="intro"><h1>Pick a module.</h1><p>Study the brain itself, then work through stroke, MS, peripheral nerve and epilepsy the way you would at the bedside.</p></div>
   <div class="mods">
     <a class="mod" href="brain.html">
       <div class="pic"><img src="img/gray728.png" alt="Gray's Anatomy plate of the four brain lobes"></div>
@@ -52,25 +53,40 @@ footer{margin-top:30px;color:var(--mute);font-size:13.5px}
     </a>
     <a class="mod" href="stroke.html">
       <div class="pic"><img src="img/gray517.png" alt="Gray's Anatomy plate of cerebral arterial territories"></div>
-      <div class="body"><span class="tag">Clinical</span><h2>Stroke localizer</h2><p>Arterial territories, brainstem syndromes, 16 patient cases, the exam lab and quick drills.</p><span class="go">Open</span><div class="stat" id="sstat"></div></div>
+      <div class="body"><span class="tag">Clinical</span><h2>Stroke localizer</h2><p>Arterial territories, brainstem syndromes, 16 patient cases, 8 real acute stroke scans, the exam lab and quick drills.</p><span class="go">Open</span><div class="stat" id="sstat"></div></div>
     </a>
     <a class="mod" href="ms.html">
       <div class="pic" style="background:#000"><img src="img/ms_card.png" alt="Real FLAIR MRI slice with multiple sclerosis lesions coloured by location" style="padding:0"></div>
-      <div class="body"><span class="tag">Clinical</span><h2>Multiple sclerosis</h2><p>Real MS MRI with every lesion marked, the 2024 McDonald criteria step by step, and how to tell MS from its mimics.</p><span class="go">Open</span></div>
+      <div class="body"><span class="tag">Clinical</span><h2>Multiple sclerosis</h2><p>Real MS MRI with every lesion marked, old vs new scans, spinal cord and optic nerve, the 2024 McDonald criteria step by step, and MS mimics.</p><span class="go">Open</span></div>
     </a>
-    <div class="mod soon">
-      <div class="pic"><span>+</span></div>
-      <div class="body"><span class="tag">Coming later</span><h2>More neurological diseases</h2><p>Comparing old and new MS scans comes next.</p></div>
-    </div>
+    <a class="mod" href="periph.html">
+      <div class="pic"><img src="img/pn_bplexus.svg" alt="Diagram of the brachial plexus"></div>
+      <div class="body"><span class="tag">Clinical</span><h2>Peripheral localization</h2><p>Anterior horn to muscle: find the level, root and nerve tables with real plates, 12 bedside cases, nerve conduction and EMG, and drills.</p><span class="go">Open</span></div>
+    </a>
+    <a class="mod" href="epi.html">
+      <div class="pic" style="background:#050506"><img src="img/epi_card.png" alt="Real EEG traces at the onset of a seizure" style="padding:0"></div>
+      <div class="body"><span class="tag">Clinical</span><h2>Epilepsy and EEG</h2><p>From seizure features to lobe and side, real EEG recordings including a seizure, syndromes and mimics, and EEG microstates.</p><span class="go">Open</span></div>
+    </a>
+    <a class="mod" href="study.html">
+      <div class="pic" style="background:rgba(255,255,255,.03)"><span style="font-size:44px;font-weight:800;color:rgba(255,255,255,.35)" id="duec">Review</span></div>
+      <div class="body"><span class="tag">You</span><h2>My study</h2><p>Every question you miss comes back on a spaced schedule. Progress across modules, and how to install the site for offline use.</p><span class="go">Open</span></div>
+    </a>
+    <a class="mod" href="club.html">
+      <div class="pic" style="background:rgba(255,255,255,.03)"><span style="font-size:44px;font-weight:800;color:rgba(255,255,255,.35)">Club</span></div>
+      <div class="body"><span class="tag">Neurology Club</span><h2>Case of the week and group quiz</h2><p>One shared case each week, and a full-screen quiz with a timer and team scores for club sessions.</p><span class="go">Open</span></div>
+    </a>
   </div>
-  <footer>For learning only, not for clinical decisions. Anatomy plates: Gray's Anatomy (1918), public domain. MS MRI: Lesjak et al. 2018, CC BY.</footer>
+  <footer>For learning only, not for clinical decisions. Anatomy plates: Gray's Anatomy (1918), public domain. Real scans and EEG: open datasets credited inside each module.</footer>
 </main>
+<script src="review.js"></script>
+<script src="pwa.js"></script>
 <script>
 {
   try {
     const s = JSON.parse(localStorage.getItem('strokeloc:v1') || '{}');
     const n = Object.keys(s.cases || {}).length;
     if (n) document.getElementById('sstat').textContent = `${n} of 16 cases worked through on this device`;
+    const due = window.NSR ? NSR.due().length : 0; if (due) document.getElementById('duec').textContent = `${due} due`;
   } catch (e) {}
 }
 </script>
