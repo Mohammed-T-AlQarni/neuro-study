@@ -9,6 +9,7 @@ let S = {done: {}, at: null}; try { Object.assign(S, JSON.parse(localStorage.get
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const loaded = {}, js = src => loaded[src] || (loaded[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete loaded[src]; no(new Error(src)); }; document.head.appendChild(s); }));
 const need3d = async () => { for (const f of ['brain-data.js', 'anat-content.js', 'anat-phys.js', 'lib/three.min.js', 'anat3d.js', 'anat.js']) await js(f); };
+const SIZES = {"img/an/sag.jpg":[701,490],"img/an/syn.webp":[1000,925],"img/gray516.png":[600,681],"img/gray517.png":[500,288],"img/gray518.png":[500,288],"img/home_mri.webp":[312,252],"img/ms_brain_evol.jpg":[1084,445],"img/ms_cord_evol.jpg":[957,386],"img/ms_cord_inflam.jpg":[1021,395],"img/ms_cord_mimic.jpg":[1021,373],"img/ms_optic.jpg":[957,744],"img/pn_bplexus.svg":[864,648],"img/pn_gray808.png":[592,500],"img/pn_gray832.png":[344,1000],"img/pn_ulimb_cut.svg":[650,645],"img/stroke_card.webp":[663,990]};
 const narrow = matchMedia('(max-width:900px)');
 
 function md(t) {
@@ -38,7 +39,7 @@ async function show(host, v, live) { /* live: this is the step being read, so it
   const me = host.dataset.k = JSON.stringify(v) + (live ? 1 : 0), fr = document.createElement('div'); fr.className = 'fr'; let cap = v.cap ? esc(v.cap) : '', src = '';
   const put = () => { const c = document.createElement('p'); c.className = 'cap'; c.innerHTML = `${cap}${src ? `<span>${src}</span>` : ''}`; host.replaceChildren(fr, c); };
   try {
-    if (v.f || v.img) { const u = v.f ? `img/co/${v.f}.webp` : v.img; src = v.f ? credit(v.f) : esc(v.src || ''); fr.classList.toggle('wh', v.f ? !DARK.test(v.f) : !v.dark); const f = FIGS[v.f]; if (f) { fr.classList.add('fit'); fr.style.aspectRatio = `${f[0]}/${f[1]}`; } fr.innerHTML = `<img src="${u}" alt="${cap}"${f ? ` width="${f[0]}" height="${f[1]}"` : ''}${live ? '' : ' loading="lazy"'}>`; fr.firstChild.onclick = () => zoom(u, `${cap} ${src}`); put(); return; }
+    if (v.f || v.img) { const u = v.f ? `img/co/${v.f}.webp` : v.img; src = v.f ? credit(v.f) : esc(v.src || ''); fr.classList.toggle('wh', v.f ? !DARK.test(v.f) : !v.dark); const f = FIGS[v.f] || SIZES[v.img]; if (f) { fr.classList.add('fit'); fr.style.aspectRatio = `${f[0]}/${f[1]}`; } fr.innerHTML = `<img src="${u}" alt="${cap}"${f ? ` width="${f[0]}" height="${f[1]}"` : ''}${live ? '' : ' loading="lazy"'}>`; fr.firstChild.onclick = () => zoom(u, `${cap} ${src}`); put(); return; }
     if (v.tool) { fr.innerHTML = `<div class="shot"><img src="img/co/${v.shot}.webp" alt="${esc(v.tool.n)}" loading="lazy"><a class="btn" href="${v.tool.h}">Open it</a></div>`; $$('a,img', fr).forEach(a => a.onclick = e => { e.preventDefault(); go(v.tool); }); put(); return; }
     await need3d();
     if (v.hh !== undefined) { put(); src = 'Computed live from the Hodgkin and Huxley equations (1952)'; put(); hhPlot(fr, v.hh); return; }

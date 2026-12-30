@@ -153,3 +153,9 @@
   }, true);
   addEventListener('resize', () => { if (on) { size(); kick(); } }); set(false);
 })();
+
+/* --hh is the real height of the header (one row or two), so pictures and panels that stay in view sit below it */
+(() => {
+  const t = document.querySelector('.top'); if (!t) return; const set = () => { const h = Math.round(t.getBoundingClientRect().height); if (h) document.documentElement.style.setProperty('--hh', h + 'px'); };
+  set(); if (window.ResizeObserver) new ResizeObserver(set).observe(t); else addEventListener('resize', set);
+})();
