@@ -143,7 +143,7 @@ if (!PEEKED) (() => {
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   const hold = v => { held = v; root.classList.toggle('beam', v); if (!v) { head = null; kick(); } };
   const set = (v, e) => {
-    on = v; hold(false); root.classList.toggle('laser', on); cv.hidden = !on; pts = []; head = null; if (on) size();
+    on = v; hold(false); root.classList.toggle('laser', on); cv.hidden = !on; pts = []; head = null; if (on) { size(); const s = getSelection(); if (s) s.removeAllRanges(); }
     box.querySelectorAll('button').forEach(b => { const a = (b.dataset.ptr === 'laser') === on; b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); kick();
   };
   const mine = e => e.target instanceof Node && box.contains(e.target);
@@ -156,7 +156,7 @@ if (!PEEKED) (() => {
   addEventListener('pointerdown', e => { if (!on || mine(e) || e.button !== 0 || e.pointerType === 'touch') return; hold(true); pts = [{x: e.clientX, y: e.clientY, t: performance.now()}]; head = {x: e.clientX, y: e.clientY}; kick(); }, true);
   ['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, () => { if (held) hold(false); }, true));
   addEventListener('touchmove', e => { if (held && e.cancelable) e.preventDefault(); }, {capture: true, passive: false}); /* a pen points instead of scrolling */
-  ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick', 'auxclick', 'contextmenu', 'dragstart'].forEach(t => addEventListener(t, e => { if (on && !mine(e) && (e.isTrusted || t !== 'click')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
+  ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick', 'auxclick', 'contextmenu', 'dragstart', 'selectstart'].forEach(t => addEventListener(t, e => { if (on && !mine(e) && (e.isTrusted || t !== 'click')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target.matches && e.target.matches('input:not([type=range]):not([type=checkbox]), textarea, select, [contenteditable]'))) return;
     if (e.key === 'l' || e.key === 'L') set(!on); else if (e.key === 'Escape' && on) { e.stopImmediatePropagation(); set(false); }
