@@ -10,10 +10,10 @@
 .slicebox{position:relative;border-radius:var(--r);overflow:hidden;background:#e6e6e6;border:1px solid var(--line)}
 .slicebox.dark{background:#000}
 .halves{display:flex;gap:2px;align-items:flex-start;justify-content:center;max-height:none}
-.halves figure{margin:0;position:relative;max-height:calc(100vh - var(--hh) - 262px);min-height:300px}.halves svg.slice{height:100%}.slicebox:has(.slice.dim){background:#8f8f8f}.stb .halves figure{max-height:420px;min-height:0}.halves figcaption{position:absolute;right:8px;bottom:6px;font-size:12.5px;color:#3a3a40;background:rgba(230,230,230,.85);padding:1px 7px;border-radius:5px}
+.halves figure{margin:0;position:relative;max-height:calc(100vh - var(--hh) - 262px);min-height:300px}.halves svg.slice{height:100%}.stb .halves figure{max-height:420px;min-height:0}.halves figcaption{position:absolute;right:8px;bottom:6px;font-size:12.5px;color:#3a3a40;background:rgba(230,230,230,.85);padding:1px 7px;border-radius:5px}
 .slice{display:block;width:100%;height:auto}
 .rg{fill:var(--c);fill-opacity:0;stroke:var(--c);stroke-opacity:0;stroke-width:3;cursor:pointer;transition:fill-opacity .15s;stroke-linejoin:round}
-.rg:hover{fill-opacity:.35;stroke-opacity:1}.slice.dim image{filter:brightness(.62) saturate(.55)}.rg.on{fill-opacity:.78;stroke:#fff;stroke-opacity:1;stroke-width:4}.rg.pt.on{fill-opacity:.3;stroke:#fff}
+.rg:hover{fill-opacity:.35;stroke-opacity:1}.rg.on{fill-opacity:.62;stroke:#141416;stroke-opacity:.9;stroke-width:3}.rg.pt.on{fill-opacity:.42}.rg.cur{fill-opacity:.9;stroke:#fff;stroke-opacity:1;stroke-width:7;paint-order:stroke;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 2px #000)}.rg.pt.cur{fill-opacity:.55}
 .cov{fill:#1a1a1d;pointer-events:none}
 .where{position:absolute;right:10px;top:10px;width:112px;border-radius:8px;overflow:hidden;background:#fff;color:#111;font-size:12.5px;font-weight:600;text-align:center;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}.where img{display:block;width:100%}.where span{display:block;padding:1px 4px 4px}
 .lvl{display:flex;gap:4px;overflow-x:auto;margin-bottom:10px;scrollbar-width:thin;padding-bottom:4px}
@@ -27,7 +27,7 @@
 .sag{position:relative;height:min(80vh,860px);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000}.sag img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:.85}
 .sag button{position:absolute;left:0;right:0;border:0;border-top:1px solid rgba(255,255,255,.22);background:transparent;padding:0;cursor:pointer;min-height:0}.sag button span{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:11.5px;line-height:1;font-weight:600;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000}
 .sag button:hover{background:rgba(255,255,255,.22)}.sag button.on{background:rgba(255,255,255,.92)}.sag button.on span{color:#0b0b0c;text-shadow:none}
-.cr{fill:var(--c);fill-opacity:.05;stroke:rgba(255,255,255,.28);stroke-width:.8;cursor:pointer;transition:fill-opacity .15s}.cr:hover{fill-opacity:.5}.cr.on{fill-opacity:.62;stroke:#0a0a0b;stroke-width:1.2}.cr.cut{fill:#0a0a0b;fill-opacity:.94;stroke:var(--c);stroke-width:1.6}
+.cr{fill:var(--c);fill-opacity:.05;stroke:rgba(255,255,255,.28);stroke-width:.8;cursor:pointer;transition:fill-opacity .15s}.cr:hover{fill-opacity:.5}.cr.on{fill-opacity:.62;stroke:#0a0a0b;stroke-width:1.2}.cr.cur{fill-opacity:.95;stroke:#fff;stroke-width:3.2;filter:drop-shadow(0 0 2px #000)}.cr.cut{fill:#0a0a0b;fill-opacity:.94;stroke:var(--c);stroke-width:1.6}
 .cordsl{aspect-ratio:512/420}.hi{display:block;width:100%}
 .ori{position:absolute;font-size:13px;color:#111;background:rgba(255,255,255,.88);padding:1px 8px;border-radius:5px;pointer-events:none}.ori.t{top:12px;left:50%;transform:translateX(-50%)}.ori.l{left:10px;bottom:10px}.ori.r{right:10px;bottom:10px}
 .nomri{aspect-ratio:512/420;display:grid;place-content:center;text-align:center;padding:30px}.nomri b{font-size:44px}.nomri p{max-width:36ch;margin:0 auto 6px}
@@ -52,3 +52,15 @@
 
 .sag button[data-s="L5"] span,.sag button[data-s="S2"] span,.sag button[data-s="S4"] span,.sag button[data-s="C1"] span{display:none}
 @media(max-width:900px){.halves figure{max-height:none;min-height:0}}
+
+/* names on the 3D model */
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}.tag{visibility:hidden;position:absolute;left:0;top:0;pointer-events:auto;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,12,.74);color:#f2f2f4;font:600 12.5px/1 var(--f);padding:5px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}.tag:hover{background:#fff;color:#0d0d0e}.tag.on{background:#ffe14d;border-color:#ffe14d;color:#0d0d0e}
+.nmb{position:absolute;left:10px;bottom:10px;z-index:3}
+/* groups that colour several parts at once */
+.grps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.chip.lit{border-color:var(--c,#fff);box-shadow:inset 0 -2px 0 var(--c,#fff)}
+@media(max-width:620px){.grps{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px}.grps .chip{flex:none}}
+/* inside the lecture panel: the picture first, what it is right under it, the switches after that */
+html.peek .stage.wide,html.peek .pathstage{display:flex;flex-direction:column;gap:12px}html.peek .stage.wide>div:first-child,html.peek .pathstage>div:first-child{display:contents}
+html.peek .stage>.panel{order:3;max-height:none;position:static;width:100%}html.peek .slicebox,html.peek .stage .gl{order:1;width:100%}html.peek .scrub,html.peek .pathstage .ctl{order:2;margin:0}html.peek .lvl,html.peek .grps{order:4;margin:0}html.peek .stage .ctl{order:5}html.peek .stage .src{order:6}
+html.peek .stage>div>.slicebox .halves{height:min(52vh,430px);align-items:center}html.peek .stage>div>.slicebox .halves figure{flex:0 1 auto!important;height:100%;max-height:none;min-height:0}html.peek .stage .gl,html.peek .stage .gl.tall{height:min(54vh,470px);min-height:300px}
+html.peek .cordsl{max-height:46vh}

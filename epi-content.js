@@ -56,6 +56,9 @@ window.EPI = {
   sources: [
     {r: 'EEG: Guttag J. CHB-MIT Scalp EEG Database (v1.0.0). PhysioNet, 2010; ODC-BY 1.0. Shoeb A. PhD thesis, MIT, 2009.', u: 'https://doi.org/10.13026/C2K01R'},
     {r: 'EEG: Schalk G, et al. EEG Motor Movement/Imagery Dataset (S001, runs 1 and 2). PhysioNet; ODC-BY 1.0.', u: 'https://doi.org/10.13026/C28G6P'},
+    {r: 'EEG: Lin N, Zheng M, Li L, et al. An EEG dataset for interictal epileptiform discharge with spatial distribution information (VEPISET). Sci Data 2025;12:229. CC BY 4.0. Four-second pieces joined and cut to 200 samples per second for this site; discharge labels are the dataset authors\'.', u: 'https://doi.org/10.1038/s41597-025-04572-1'},
+    {r: 'EEG: Detti P. Siena Scalp EEG Database (v1.0.0), PN00-1 and PN13-1. PhysioNet, 2020; CC BY 4.0.', u: 'https://doi.org/10.13026/5d4a-j060'},
+    {r: 'Sleep EEG: Terzano MG, et al. CAP Sleep Database (v1.0.0), subject n5. PhysioNet, 2012; ODC-BY 1.0. Sleep stages are the dataset authors\'.', u: 'https://doi.org/10.13026/C2VC79'},
     {r: 'Goldberger AL, et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 2000;101:e215–e220.', u: 'https://doi.org/10.1161/01.CIR.101.23.e215'},
     {r: 'EDF reading and filtering: MNE-Python (BSD licence).', u: 'https://mne.tools'},
   ],

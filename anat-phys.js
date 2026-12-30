@@ -105,6 +105,8 @@ window.CREDITS = [
   'Brainstem slices and outlines: Coulombe V, Saikali S, Goetz L, et al. A topographic atlas of the human brainstem in the ponto-mesencephalic junction plane. Front Neuroanat 2021;15:627656. CC BY 4.0. The outlines were traced from the published figures by software, so a few may be missing or slightly off.',
   'Spinal cord MRI, levels and tracts: PAM50 template, Spinal Cord Toolbox. De Leener et al. NeuroImage 2018; Lévy et al. NeuroImage 2015.',
   'Lumbosacral cord at 4.7 T: Toossi et al. Sci Rep 2021;11:1955. CC BY 4.0.',
+  'Cerebellar lobules: Diedrichsen J, et al. NeuroImage 2009;46:39–46, probabilistic cerebellar atlas, CC BY.',
+  'Electrode positions in the EEG lectures: standard 10-20 set from MNE-Python, BSD licence.',
   'Fibre bundles: Yeh FC. Nat Commun 2022;13:4933. HCP1065 atlas, CC BY-SA 4.0. Data from the Human Connectome Project. Thinned here for the browser.',
   'Brain surface and deep nuclei: ICBM 2009c template (Fonov et al. 2011) and CerebrA labels (Manera et al. 2020, CC0).',
   'Dissection photographs: John A. Beal, PhD, LSU Health Sciences Center Shreveport, CC BY 2.5.',

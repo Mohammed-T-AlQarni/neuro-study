@@ -69,7 +69,7 @@ const importP = async file => {
   let d; try { d = JSON.parse(await file.text()); } catch (e) { return 'That file could not be read.'; }
   if (!d || d.app !== 'neuro-study' || typeof d.data !== 'object') return 'That is not a Neuro study progress file.';
   let n = 0; for (const k of KEYS) { const b = d.data[k]; if (!b || typeof b !== 'object') continue; let a = null; try { a = JSON.parse(localStorage.getItem(k)); } catch (e) {} 
-    let r; if (k === 'ns:review') r = joinCards(a, Array.isArray(b) ? b : []); else { r = join(a || {}, b); if (k === 'ns:course' && a) for (const l of Object.keys(b.done || {})) { const x = (a.done || {})[l], y = b.done[l]; if (x && y) r.done[l] = (y.n ? y.ok / y.n : -1) > (x.n ? x.ok / x.n : -1) ? y : x; } }
+    let r; if (k === 'ns:review') r = joinCards(a, Array.isArray(b) ? b : []); else { if (k === 'ns:course' && b && !b.v) { const d = {}; for (const l in b.done || {}) { const [c, n] = l.split('/'); if (c === 'epi' && +n === 5) continue; d[c === 'epi' && +n > 5 ? `epi/${+n + 7}` : l] = b.done[l]; } b.done = d; b.v = 2; } /* files saved before the EEG unit grew */ r = join(a || {}, b); if (k === 'ns:course' && a) for (const l of Object.keys(b.done || {})) { const x = (a.done || {})[l], y = b.done[l]; if (x && y) r.done[l] = (y.n ? y.ok / y.n : -1) > (x.n ? x.ok / x.n : -1) ? y : x; } }
     localStorage.setItem(k, JSON.stringify(r)); n++; }
   return n ? 'ok' : 'That file holds no progress.';
 };

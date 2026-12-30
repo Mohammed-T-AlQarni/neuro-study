@@ -2,13 +2,13 @@
 
 A free study site for neuroanatomy and stroke localization, made for 4th-year medical students and the IAU Neurology Club.
 
-- **Courses**: 52 lectures in five courses (anatomy and physiology, stroke, multiple sclerosis, epilepsy, peripheral nerve and muscle), from understanding to diagnosis to management. Reading sits beside the matching 3D view, real slice, scan or EEG, with questions, tasks in the tools and a test. Text lives in `c-*.js`.
+- **Courses**: 59 lectures in five courses (anatomy and physiology, stroke, multiple sclerosis, epilepsy, peripheral nerve and muscle), from understanding to diagnosis to management. Reading sits beside the matching 3D view, real slice, scan or EEG, with questions, tasks in the tools and a test. Marked words in the text slide the real scan, tracing or model over the page, at the right place; `links.js` lists them and `peek.js` is the panel. Text lives in `c-*.js`.
 - **Anatomy and physiology**: a 3D brain, brainstem and spinal cord you can turn and focus on part by part; 45 real stained brainstem slices with outlined nuclei and tracts; the spinal cord level by level with a "cut the cord" simulator; 11 ascending, descending and cranial pathways followed from start to end; a live nerve-cell model; a labelled head MRI; and links to the best free atlases.
 - **Stroke localizer**: arterial territories, brainstem sections and syndromes, 16 patient cases, 8 real acute stroke MRIs to read, an exam lab and quick drills.
 - **Multiple sclerosis**: real MS MRI with expert-marked lesions coloured by McDonald location, a step-by-step walkthrough of the 2024 McDonald criteria with practice cases, and a guide to MS mimics with a quiz.
 - MS also has an old-vs-new scan comparison and a spinal cord and optic nerve section.
 - **Peripheral localization**: anterior horn to muscle, root and nerve tables with Gray's plates, 12 cases, NCS and EMG, drills.
-- **Epilepsy and EEG**: semiology to lobe and side, real EEG (alpha rhythm, a recorded seizure), syndromes and mimics, EEG microstates.
+- **Epilepsy and EEG**: semiology to lobe and side, an eight-lecture unit on reading EEG, 21 real recordings (normal waking and sleep, artefact, focal and generalised discharges, seizures) with a test mode, syndromes and mimics, EEG microstates.
 - **My study**: a spaced-repetition review deck of every question you miss, progress, and offline install.
 - **Neurology Club**: case of the week and a full-screen group quiz with timer and team scores.
 
@@ -22,7 +22,7 @@ It is a plain static site with no build step. Open it through GitHub Pages, or s
 
 - **PC or Mac**: open the site in Chrome or Edge and press the install icon in the address bar.
 - **iPad or iPhone**: open it in Safari, tap Share, then Add to Home Screen.
-- Then open **My study > App** inside the installed app and press **Save everything** (about 60 MB). After that it works with no internet.
+- Then open **My study > App** inside the installed app and press **Save everything** (about 65 MB). After that it works with no internet.
 - Progress stays on each device. **My study > Progress** has Export and Import to move it.
 
 ### Mouse and laser pointer
@@ -55,5 +55,9 @@ The pages ask search engines not to list them (`noindex`).
 - Real acute stroke MRI: Stroke Outcome Optimization Project (SOOP), OpenNeuro ds004889, CC0 (Absher et al., Sci Data 2024). Artery readings are this site's.
 - Spinal cord and optic nerve figures: Cacciaguerra L, et al. Front Neurol 2022;13:993645 and Sechi E, et al. Front Neurol 2022;13:885218, both CC BY 4.0.
 - EEG: CHB-MIT Scalp EEG Database (Guttag 2010) and EEG Motor Movement/Imagery Dataset (Schalk et al.), PhysioNet, ODC-BY 1.0; read with MNE-Python.
+- EEG discharges: VEPISET (Lin N, et al. Sci Data 2025;12:229), CC BY 4.0. Four-second pieces were joined, filtered and cut to 200 samples a second; the discharge labels are the authors'.
+- EEG seizures in adults: Siena Scalp EEG Database (Detti P. 2020), PhysioNet, CC BY 4.0. Sleep EEG: CAP Sleep Database (Terzano MG, et al.), PhysioNet, ODC-BY 1.0.
+- Normal EEG variants, two figures: Gélisse P, et al. J Neurol 2024;271:3869, CC BY 4.0. Electrode positions: MNE-Python, BSD 3-clause.
+- Cerebellar lobules on the 3D model: probabilistic cerebellar atlas (Diedrichsen J, et al. NeuroImage 2009), [cerebellar_atlases](https://github.com/DiedrichsenLab/cerebellar_atlases), CC BY.
 - Peripheral nerve plates: Gray's Anatomy (1918) and public-domain derivatives on Wikimedia Commons.
 - Text and cases written for this site.

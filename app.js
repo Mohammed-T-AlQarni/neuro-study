@@ -85,7 +85,7 @@ const cp = x => x ? structuredClone(x) : x;
 function step() { const o = {P: cp(P), DR: cp(DR), mapView, mapSel: cp(mapSel), bsLevel, bsMode, bsSel: cp(bsSel), synTab, synGrp, exTab, scn: {i: SCN.i, seq: SCN.seq, guess: SCN.guess, side: SCN.side, shown: SCN.shown}, hints: {...hints}, nih: {...nih}};
   NB.push(() => { P = o.P; DR = o.DR; mapView = o.mapView; mapSel = o.mapSel; bsLevel = o.bsLevel; bsMode = o.bsMode; bsSel = o.bsSel; synTab = o.synTab; synGrp = o.synGrp; exTab = o.exTab; hints = o.hints; nih = o.nih; Object.assign(SCN, o.scn); pending = {}; render(); }); }
 function render() {
-  const r = (location.hash || '#home').slice(1).split('-')[0];
+  const r = (location.hash || '#home').slice(1).split(/[-\/]/)[0];
   const f = routes[r] || home;
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (routes[r] ? r : 'home')));
   app.innerHTML = '';
@@ -93,7 +93,16 @@ function render() {
   f(v);
   animateRings();
 }
-addEventListener('hashchange', () => { closeSheet(); window.scrollTo({top: 0}); render(); });
+/* links from the lectures: #map/mca, #map/at/thal, #brainstem/medulla/lateral, #syndromes/latmed, #scans/pons, #exam/nihss */
+function deep() {
+  const [r, a, b] = location.hash.slice(1).split('/'); if (!a) return null;
+  if (r === 'map') { if (a === 'at') { pending = {mri: b}; mapView = 'mri'; } else pending = {v: a}; }
+  if (r === 'brainstem') pending = {level: a, zone: b};
+  if (r === 'exam') exTab = a;
+  if (r === 'scans') { const i = window.STSCANS.findIndex(s => s.key === a); if (i >= 0) SCN = {...SCN, i, guess: null, side: null, shown: false, seq: 'dwi'}; }
+  if (r === 'syndromes') return () => synSheet(a); return null;
+}
+addEventListener('hashchange', () => { closeSheet(); window.scrollTo({top: 0}); const f = deep(); render(); if (f) f(); });
 
 /* ---------- home ---------- */
 function home(v) {
@@ -413,7 +422,7 @@ function callUi(box, c, keyN, found) {
 /* ---------- exam lab ---------- */
 let exTab = 'exam', nih = {}, hints = {hi: null, ny: null, sk: null};
 function exam(v) {
-  const tabs = [['exam','Bedside exam'],['hx','History'],['hints','HINTS'],['nihss','NIHSS'],['mimics','Mimics'],['scales','Scales']].filter(t => S.depth > 1 || !['hints'].includes(t[0]));
+  const tabs = [['exam','Bedside exam'],['hx','History'],['hints','HINTS'],['nihss','NIHSS'],['mimics','Mimics'],['scales','Scales']].filter(t => S.depth > 1 || t[0] === exTab || !['hints'].includes(t[0]));
   if (!tabs.find(t => t[0] === exTab)) exTab = 'exam';
   v.innerHTML = `<div class="vh"><div><h2>Exam lab</h2><p class="mute" style="margin:0">What to ask, what to examine, and what each finding means.</p></div>
   <div class="seg" id="et">${tabs.map(([k, n]) => `<button class="chip ${exTab === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div></div><div id="eb"></div>`;
@@ -603,7 +612,7 @@ function about(v) {
 }
 
 /* ---------- boot ---------- */
-const start = data => { if (data && data.P) P = data.P; if (data && data.DR) DR = data.DR; placePill(); render(); };
+const start = data => { if (data && data.P) P = data.P; if (data && data.DR) DR = data.DR; placePill(); const f = deep(); render(); if (f) f(); };
 window.claude?.hot?.snapshot?.(() => ({P, DR}));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

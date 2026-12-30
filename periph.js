@@ -11,10 +11,13 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const LV = id => P.levels.find(l => l.id === id);
 const app = $('#app'), NB = window.NSBack || {push() {}};
 function route() {
-  const k = ['where', 'atlas', 'cases', 'ncs', 'drills'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'where';
+  const [h0, h1] = location.hash.slice(1).split('/').map(decodeURIComponent), k = ['where', 'atlas', 'cases', 'ncs', 'drills'].includes(h0) ? h0 : 'where';
+  if (h1 && k === 'where' && LV(h1)) openLv = h1; if (h1 && k === 'cases' && P.cases[+h1]) ci = +h1;
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
   const v = document.createElement('section'); v.className = 'view'; app.replaceChildren(v);
   ({where, atlas, cases, ncs, drills})[k](v); window.scrollTo({top: 0});
+  /* a lecture sent the reader to one row or one level: light it up and bring it into view */
+  if (h1 && k !== 'cases') setTimeout(() => { const e = k === 'where' ? $('.rung.on') : [...v.querySelectorAll('tr')].find(r => r.cells[0] && r.cells[0].textContent.trim().toLowerCase().startsWith(h1.toLowerCase())); if (e) { e.classList.add('spot'); e.scrollIntoView({block: 'center'}); } }, 80);
 }
 window.addEventListener('hashchange', route);
 const quiz = (box, q, opts, ans, why, onNext, label) => {

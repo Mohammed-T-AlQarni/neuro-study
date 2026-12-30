@@ -1,4 +1,9 @@
 /* Shared shell: one header with a module menu and the section tabs, on every page. */
+/* Opened inside a lecture's slide-over panel (?peek): no header, no Back button, links stay in the panel, Esc closes it. */
+const PEEKED = window.top !== window && /[?&]peek\b/.test(location.search);
+if (PEEKED) { document.documentElement.classList.add('peek');
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.defaultPrevented) return; const u = new URL(a.href, location.href); if (u.origin !== location.origin) return; e.preventDefault(); if (u.pathname !== location.pathname) u.search = '?peek'; else u.search = location.search; const old = location.href; if (u.href === old) return; if (u.pathname === location.pathname && window.NSBack) { location.replace(u.href); setTimeout(() => NSBack.push(() => location.replace(old)), 60); } else location.replace(u.href); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) window.parent.postMessage('pk-close', location.origin); }); }
 (() => {
   const MODS = [
     ['anat.html', 'Anatomy and physiology', 'Course, 3D map, slices, cord, pathways'],
@@ -42,7 +47,7 @@
     addEventListener('load', mark);
   }
   /* a lesson sent the reader here with a task: keep it in view and offer the way back */
-  if (isCourse) { const cl = () => { try { sessionStorage.removeItem('ns:lesson'); } catch (e) {} }; cl(); addEventListener('pageshow', cl); }
+  if (PEEKED) {} else if (isCourse) { const cl = () => { try { sessionStorage.removeItem('ns:lesson'); } catch (e) {} }; cl(); addEventListener('pageshow', cl); }
   else { let L = null; try { L = JSON.parse(sessionStorage.getItem('ns:lesson') || 'null'); } catch (e) {}
     if (L && (L.f === file0 || (isAnat && (L.f === 'anat.html' || L.f === 'brain.html')))) { const b = document.createElement('aside'); b.className = 'taskbar'; b.setAttribute('aria-label', 'Task from your lesson');
       b.innerHTML = '<p><b></b><span></span></p><a class="btn"></a><button class="x2" aria-label="Hide task">×</button>'; b.querySelector('b').textContent = L.t; b.querySelector('span').textContent = L.d; const a = b.querySelector('a'); a.href = L.h; a.textContent = 'Back to the lesson';
@@ -55,7 +60,7 @@
    Order: close what is open on top, then undo the last change inside the page, then go to the previous page, then home.
    Pages call NSBack.push(fn) with a function that puts the earlier state back; plain chips and sliders are handled below. */
 (() => {
-  const sg = (k, d) => { try { return JSON.parse(sessionStorage.getItem(k)) ?? d; } catch (e) { return d; } }, sp = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const sg = (k, d) => { if (PEEKED) return d; try { return JSON.parse(sessionStorage.getItem(k)) ?? d; } catch (e) { return d; } }, sp = (k, v) => { if (PEEKED) return; try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase(), home = file === 'index.html' || file === 'index', stack = [];
   let idx = -1, busy = 0, skip = 0, btn = null;
   const paint = () => { if (btn) { btn.hidden = home && idx <= 0 && !stack.length; document.documentElement.classList.toggle('hasback', !btn.hidden); } };
@@ -67,6 +72,7 @@
     skip() { skip = 1; }, depth: () => stack.length, trim(n) { if (stack.length > n) { stack.length = n; paint(); } }, index: () => idx, quiet,
     go() {
       const menu = document.querySelector('.modmenu[open]'); if (menu) { menu.open = false; return; }
+      if (window.PEEK && PEEK.isOpen && PEEK.back()) return;
       const over = [...document.querySelectorAll('.lb, #lbp, #lb2')].filter(e => { const s = getComputedStyle(e); return s.display !== 'none' && s.pointerEvents !== 'none'; }).pop();
       if (over) { (over.querySelector('button') || over).click(); return; }
       const m = stack.pop(); if (m) { quiet(m.fn); requestAnimationFrame(() => scrollTo({top: m.y, behavior: 'instant'})); paint(); return; }
@@ -113,7 +119,7 @@
 /* ---------- mouse or laser pointer ----------
    The switch stays on every page, above everything. With the laser on, clicks do nothing except on the switch; the wheel still works.
    L turns the laser on and off, Esc brings the mouse back. */
-(() => {
+if (!PEEKED) (() => {
   const LIFE = 380, root = document.documentElement, box = document.createElement('div'), cv = document.createElement('canvas'), cx = cv.getContext('2d');
   box.className = 'ptr'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Pointer');
   box.innerHTML = `<button type="button" data-ptr="mouse" aria-pressed="true" aria-label="Mouse: select and press" title="Mouse (Esc)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.500 2.800v15.600l4.100-3.700 2.500 5.900 2.700-1.150-2.500-5.750h5.500z"/></svg></button><button type="button" data-ptr="laser" aria-pressed="false" aria-label="Laser pointer" title="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.500 20.500L12.500 11.500" /><circle cx="16.500" cy="7.500" r="3.400" fill="currentColor" stroke="none"/><path d="M16.500 1.300v.8M22.700 7.500h-.8M20.900 3.100l-.6.6M20.900 11.900l-.6-.6"/></svg></button>`;

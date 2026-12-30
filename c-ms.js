@@ -5,10 +5,10 @@ units: [
 {n: 'Understand', d: 'The disease and its attacks.', l: [
  {t: 'What MS is', m: 11, g: ['Explain MS in two sentences to a patient', 'Describe what happens inside a plaque', 'Name the risk factors and courses'],
   s: [
-   {h: 'Patches of lost myelin', v: {f: 'ms-histo', cap: 'Real tissue stained for myelin (left): the pale area has lost it. Right: immune cells crowd the edge.'}, p: `In MS the immune system attacks myelin in the **brain, spinal cord and optic nerves**. Patches of inflammation (plaques) appear in different places at different times. Signals slow or stop, and over years axons are lost.
+   {h: 'Patches of lost myelin', v: {f: 'ms-histo', cap: 'Real tissue stained for myelin (left): the pale area has lost it. Right: immune cells crowd the edge.'}, p: `In MS the immune system attacks myelin in the **brain**, [[spinal cord::msfig:0]] and [[optic nerves::fig:ms-on~A bright swollen right optic nerve (b, c) and a lesion touching the cortex (a).]]. Patches of inflammation ([[plaques::mri:case2/pv/1]]) appear in different places at different times. Signals slow or stop, and over years axons are lost.
 
 It usually begins between **20 and 40**, about two to three times more often in women. It is a leading cause of disability in young adults that is not due to injury.`},
-   {h: 'Two processes at once', v: {f: 'ms-prl', cap: 'MRI of a living patient: a dark iron rim (circled) marks a plaque that is still slowly burning.'}, p: `1. **Relapsing inflammation.** T and B cells cross the blood-brain barrier and cause new plaques. Visible as attacks and new MRI lesions. Present drugs stop this well.
+   {h: 'Two processes at once', v: {f: 'ms-prl', cap: 'MRI of a living patient: a dark iron rim (circled) marks a plaque that is still slowly burning.'}, p: `1. **Relapsing inflammation.** T and B cells cross the blood-brain barrier and cause new plaques. Visible as attacks and [[new MRI lesions::cmp:pair4/0]]. Present drugs stop this well.
 2. **Smouldering damage.** Behind a closed barrier, microglia at the edge of old plaques keep injuring axons. This causes slow worsening without attacks. Present drugs do little here.
 
 Both run from the start. Early on the first dominates; later the second.`, q: {q: 'A patient has had no relapses or new lesions for five years but walks less each year. What explains it?', o: ['Smouldering damage behind a closed barrier', 'Hidden relapses', 'A wrong diagnosis in every case', 'Drug side effects'], a: 'Smouldering damage behind a closed barrier', w: 'This is progression independent of relapse activity. Still check for another cause, such as cord compression.'}},
@@ -45,12 +45,12 @@ Most people regain good vision within weeks to months.
 | No pain, no recovery | Ischaemia, compression, Leber |`},
    {h: 'Spinal cord attack', v: {img: 'img/ms_cord_inflam.jpg', dark: 1, cap: 'Row A is MS: a short lesion at the edge of the cord.', src: 'Cacciaguerra et al., Front Neurol 2022, CC BY 4.0'}, p: `Partial and lopsided: numbness climbing from the feet over days, a tight band around the chest, a clumsy "useless" hand, urgency.
 
-**Lhermitte sign**: an electric shock down the spine on bending the neck, from a plaque in the dorsal columns of the neck.
+**Lhermitte sign**: an electric shock down the spine on bending the neck, from a plaque in the [[dorsal columns::anat.html#cord/C4/gr+cu~cu]] of the neck.
 
-A **complete** cord syndrome with a lesion of three or more vertebral segments is not typical MS.`},
+A **complete** cord syndrome with [[a lesion of three or more vertebral segments::msfig:0]] is not typical MS.`},
    {h: 'Brainstem attack', v: {f: 'ino', cap: 'First attack of MS: bilateral internuclear ophthalmoplegia. Neither eye turns in fully on side gaze.'}, p: `Double vision, facial numbness, vertigo, unsteadiness.
 
-**Internuclear ophthalmoplegia** is the most typical sign: the eye fails to turn in and the other eye shakes. In a young adult, on both sides, it is almost always MS.
+**Internuclear ophthalmoplegia** is the most typical sign: the eye fails to turn in and the other eye shakes. The cut is in the [[MLF::anat.html#paths/mlf]]. In a young adult, on both sides, it is almost always MS.
 
 **Trigeminal neuralgia** before the age of about 40 should also make you think of MS.`, tool: {n: 'Try it: see the pathway', d: 'Follow the MLF from the pons to the midbrain and read what a cut does.', h: 'anat.html#paths/mlf'}},
    {h: 'The hidden symptoms', v: {f: 'ms-oct', cap: 'A retinal scan can show nerve fibre loss in an eye the patient calls normal.'}, p: `Fatigue is the commonest complaint and a main reason people stop work. Ask also about **bladder, bowel, sex, mood, memory, sleep and pain**. Patients rarely raise these themselves.
@@ -63,32 +63,32 @@ A **complete** cord syndrome with a lesion of three or more vertebral segments i
  {t: 'Reading the MRI', m: 13, g: ['Find and name lesions in the typical places', 'Use the central vein and the iron rim', 'Compare an old scan with a new one'],
   s: [
    {h: 'Which sequence shows what', v: {f: 'ms-dis', cap: 'Typical MS lesions in four places (a to d), and ways to show spread in time (e to g).'}, p: `| Sequence | Shows |
-| FLAIR | Lesions near ventricles and cortex: the main sequence |
+| [[FLAIR::mri:case2/dw/0]] | Lesions near ventricles and cortex: the main sequence |
 | T2 | Lesions in the brainstem, cerebellum and cord |
 | T1 with gadolinium | **New** lesions: they enhance for about 2 to 8 weeks |
-| T1 dark ("black holes") | Old lesions with axon loss |
+| T1 dark ([["black holes"::mri:case2/it/0/0/t1]]) | Old lesions with axon loss |
 | SWI | Central vein and iron rim |`},
-   {h: 'The typical places', v: {f: 'ms-dawson', cap: 'Oval lesions at right angles to the ventricles: Dawson fingers (arrows).'}, p: `1. **Periventricular**: touching the ventricle, oval, pointing away from it. These are **Dawson fingers**, plaques around small veins.
-2. **Cortical or juxtacortical**: touching the cortex, no white matter between.
-3. **Infratentorial**: pons surface, floor of the fourth ventricle, cerebellar peduncles.
-4. **Spinal cord**: short, under two segments, at the edge.
-5. **Optic nerve**: added in 2024.
+   {h: 'The typical places', v: {f: 'ms-dawson', cap: 'Oval lesions at right angles to the ventricles: Dawson fingers (arrows).'}, p: `1. [[Periventricular::mri:case2/pv/1]]: touching the ventricle, oval, pointing away from it. These are [[Dawson fingers::mri:case2/pv/1/2]], plaques around small veins.
+2. [[Cortical or juxtacortical::mri:case2/jc/0]]: touching the cortex, no white matter between.
+3. [[Infratentorial::mri:case2/it/0]]: pons surface, floor of the fourth ventricle, cerebellar peduncles.
+4. [[Spinal cord::msfig:0]]: short, under two segments, at the edge.
+5. [[Optic nerve::msfig:2]]: added in 2024.
 
-Lesions in the **deep white matter** that touch nothing do not count toward the diagnosis.`, q: {q: 'A 58-year-old with hypertension has ten small round spots in deep white matter. None touches a ventricle or the cortex. This is', o: ['Probably small vessel disease', 'Definite MS', 'Probable MS', 'Tumour'], a: 'Probably small vessel disease', w: 'Wrong place, wrong shape, wrong age and a better explanation.'}, tool: {n: 'Try it: read three real MS brains', d: 'Name the place of five lesions by eye, then switch the lesion colours on to check.', h: 'ms.html#mri'}},
+Lesions in the [[deep white matter::mri:case2/dw/0]] that touch nothing do not count toward the diagnosis.`, q: {q: 'A 58-year-old with hypertension has ten small round spots in deep white matter. None touches a ventricle or the cortex. This is', o: ['Probably small vessel disease', 'Definite MS', 'Probable MS', 'Tumour'], a: 'Probably small vessel disease', w: 'Wrong place, wrong shape, wrong age and a better explanation.'}, tool: {n: 'Try it: read three real MS brains', d: 'Name the place of five lesions by eye, then switch the lesion colours on to check.', h: 'ms.html#mri'}},
    {h: 'Two new markers', v: {f: 'ms-cvs', cap: 'Central vein sign (circled): a dark line through the middle of the plaque, confirmed in three planes.'}, p: `**Central vein sign.** MS plaques form around a vein. The "Select 6" rule: positive if **6 or more** lesions show a vein, or most of them do when there are fewer than ten.
 
 **Paramagnetic rim lesion.** A dark rim of iron-filled microglia. **One** is enough. It is very specific and also predicts faster disability.
 
 Both separate MS from migraine and small vessel disease, which matters most over the age of 50.`},
-   {h: 'Old scan, new scan', v: {f: 'ms-new', cap: 'Subtraction (right) makes a new lesion obvious.'}, p: `A **new T2 lesion** or an **enhancing** lesion means activity. Use the same scanner and protocol, or small differences in position will look like change.
+   {h: 'Old scan, new scan', v: {f: 'ms-new', cap: 'Subtraction (right) makes a new lesion obvious.'}, p: `A [[new T2 lesion::cmp:pair4/0]] or an **enhancing** lesion means activity. Use the same scanner and protocol, or small differences in position will look like change.
 
 Get a **new baseline 3 to 6 months** after starting a drug, because lesions can appear before it works. Compare later scans with that one.`, tool: {n: 'Try it: hunt for new lesions', d: 'Flick between two scans of the same patient and mark what changed, then reveal the experts\' answer.', h: 'ms.html#compare'}},
-   {h: 'The cord', v: {img: 'img/ms_cord_evol.jpg', dark: 1, cap: 'Months later: the MOGAD lesion has gone, the NMOSD lesion shrank, the MS lesion left a scar.', src: 'Sechi et al., Front Neurol 2022, CC BY 4.0'}, p: `Image the cord at least once. Ageing and migraine **do not** cause cord lesions, so one typical cord lesion is strong evidence. It also predicts disability.
+   {h: 'The cord', v: {img: 'img/ms_cord_evol.jpg', dark: 1, cap: 'Months later: the MOGAD lesion has gone, the NMOSD lesion shrank, the MS lesion left a scar.', src: 'Sechi et al., Front Neurol 2022, CC BY 4.0'}, p: `Image the cord at least once. Ageing and migraine **do not** cause cord lesions, so one [[typical cord lesion::msfig:0]] is strong evidence. It also predicts disability.
 
 | | MS | NMOSD | MOGAD |
 | Length | Short | 3 segments or more | Long or short |
 | Position | Edge | Centre | Grey matter, conus |
-| Later | Scar | Shrinks | Often disappears |`}],
+| [[Later::msfig:3]] | Scar | Shrinks | Often disappears |`}],
   k: ['Periventricular, cortical, infratentorial, cord, optic nerve.', 'Deep white matter spots do not count.', 'Six central veins or one iron rim supports MS.', 'Take a new baseline 3 to 6 months after starting treatment.'],
   x: [{q: 'An enhancing lesion on T1 means it formed within about the last', o: ['Two months', 'Two years', 'Two days only', 'Six months'], a: 'Two months', w: 'Enhancement usually lasts 2 to 8 weeks. Longer than 3 months suggests another disease.'}, {q: 'Which finding is most useful in a 55-year-old with vascular risk and possible MS?', o: ['Central vein sign in most lesions', 'Many deep white matter spots', 'Mild brain shrinkage', 'A single lacune'], a: 'Central vein sign in most lesions', w: 'Small vessel lesions seldom have a central vein.'}, {q: 'Dawson fingers are', o: ['Oval lesions at right angles to the ventricle', 'Round lesions in the pons', 'Long cord lesions', 'Enhancing meninges'], a: 'Oval lesions at right angles to the ventricle', w: 'They follow the veins that run from the ventricle wall.'}]},
  {t: 'Making the diagnosis: McDonald 2024', m: 13, g: ['Apply dissemination in space and time', 'Use CSF, OCT and evoked potentials', 'Know when not to apply the criteria'],
@@ -96,7 +96,7 @@ Get a **new baseline 3 to 6 months** after starting a drug, because lesions can 
    {h: 'The idea', v: {f: 'ms-flow', cap: 'The 2024 criteria as a flowchart, for a person with typical symptoms.'}, p: `MS is damage in **more than one place**, usually at **more than one time**, with **no better explanation**. The third part is the one people skip.
 
 Step one is always the same: is this a **typical** story? The criteria were built for people who probably have MS. Applied to anyone with white spots, they produce false diagnoses.`},
-   {h: 'Dissemination in space', v: {f: 'ms-dis', cap: 'Four of the five places. The optic nerve is the fifth.'}, p: `**At least 2 of 5 places**: periventricular, cortical or juxtacortical, infratentorial, spinal cord, optic nerve.
+   {h: 'Dissemination in space', v: {f: 'ms-dis', cap: 'Four of the five places. The optic nerve is the fifth.'}, p: `**At least 2 of 5 places**: [[periventricular::mri:case2/pv/1]], [[cortical or juxtacortical::mri:case2/jc/0]], [[infratentorial::mri:case2/it/0]], [[spinal cord::msfig:0]], [[optic nerve::msfig:2]].
 
 In a course that is progressive from the start, **two or more cord lesions** are also enough.
 
@@ -106,7 +106,7 @@ The optic nerve counts if MRI, **OCT** (difference between eyes of 6 µm or more
 | 2 or 3 | **One** of: spread in time, positive CSF, central vein sign |
 | 1 | Spread in time or positive CSF, **and** central vein sign or an iron rim |
 
-**Spread in time** is an enhancing and a non-enhancing lesion on one scan, a new lesion later, or a second attack.
+**Spread in time** is an enhancing and a non-enhancing lesion on one scan, [[a new lesion later::cmp:pair4/0]], or a second attack.
 
 **Positive CSF** is oligoclonal bands in the CSF and not in blood, or a raised **kappa free light chain index**. Bands are present in about 85 to 90%.`, q: {q: 'Typical optic neuritis, lesions beside the ventricle and in the pons, nothing enhances, CSF has bands. Is it MS?', o: ['Yes', 'No, wait for a second attack', 'No, bands do not count', 'Only with a cord lesion'], a: 'Yes', w: 'Two or three places plus positive CSF. No second attack is needed.'}, tool: {n: 'Try it: walk through seven patients', d: 'Load each practice case and decide before you read the verdict.', h: 'ms.html#criteria'}},
    {h: 'White spots found by accident', v: {f: 'ms-ris', cap: 'Incidental findings: central veins or other proof are needed, otherwise repeat the MRI in 4 to 6 months.'}, p: `**Radiologically isolated syndrome** is a scan typical of MS in a person without symptoms. In 2024 some of these people can be diagnosed with MS: **two or more places** plus spread in time, positive CSF, or the central vein sign.
@@ -129,11 +129,11 @@ About one in five to ten people sent to MS clinics with the label does not have 
 - Fever, weight loss, rash, mouth ulcers, dry eyes, arthritis
 - Seizure, confusion or coma at the start
 - **Both** optic nerves, severe, poor recovery
-- A cord lesion of **three or more segments**
+- A cord lesion of [[three or more segments::msfig:0]]
 - Hiccups or vomiting for days
 - Lesions that enhance for more than **3 months**, or enhancing meninges
 - No bands in a long-standing "MS"`},
-   {h: 'NMOSD', v: {img: 'img/ms_optic.jpg', dark: 1, cap: 'Optic nerve lesions: MOGAD (A, B) long and at the front; NMOSD (C) at the back and chiasm; MS (D) short.', src: 'Sechi et al., Front Neurol 2022, CC BY 4.0'}, p: `Antibodies against **aquaporin-4** on astrocytes. Severe optic neuritis, long cord lesions, and the **area postrema syndrome**: hiccups, nausea and vomiting for more than two days.
+   {h: 'NMOSD', v: {img: 'img/ms_optic.jpg', dark: 1, cap: 'Optic nerve lesions: MOGAD (A, B) long and at the front; NMOSD (C) at the back and chiasm; MS (D) short.', src: 'Sechi et al., Front Neurol 2022, CC BY 4.0'}, p: `Antibodies against **aquaporin-4** on astrocytes. Severe optic neuritis, [[long cord lesions::msfig:0]], and the [[area postrema::anat.html#stem/33/Sol~Sol]] **syndrome**: hiccups, nausea and vomiting for more than two days.
 
 Attacks do lasting harm, so prevention starts after the **first** one: anti-CD20, anti-IL-6 or complement inhibitors.
 
@@ -146,7 +146,7 @@ It responds very well to steroids and tends to flare when they are stopped quick
 | Small vessel disease | Age, pressure, basal ganglia lacunes |
 | Sarcoidosis | Facial palsy, enhancing meninges, chest CT |
 | Susac syndrome | Confusion, deafness, vision; round lesions in mid callosum |
-| B12 or copper deficiency | Dorsal columns on both sides |
+| B12 or copper deficiency | [[Dorsal columns::anat.html#cord/T6/gr+cu]] on both sides |
 | CADASIL | Anterior temporal lesions, family history |
 | Lupus, Sjögren, Behçet | Systemic signs; Behçet likes the brainstem |
 | Functional disorder | Positive signs such as Hoover |
@@ -188,7 +188,7 @@ The plot shows why fampridine helps: with potassium channels blocked, the spike 
 - **Early high efficacy**: start with a strong drug. More and more centres prefer this, because registry studies link it to less disability later.
 - **Escalation**: start with a safer, milder drug and change if there is activity.
 
-Reasons to start strong: many or enhancing lesions, cord or brainstem lesions, severe or badly recovered attacks, early disability.`},
+Reasons to start strong: [[many::mri:case2/pv/0]] or enhancing lesions, cord or [[brainstem lesions::mri:case2/it/0]], severe or badly recovered attacks, early disability.`},
    {h: 'The drugs', v: {f: 'ms-dmt', cap: 'Four ways to stop lymphocytes: change them, kill them, slow them, or keep them out.'}, p: `| Group | Examples | How taken |
 | Moderate | Interferon beta, glatiramer | Injection |
 | | Dimethyl fumarate, teriflunomide | Tablets |

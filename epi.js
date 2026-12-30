@@ -9,7 +9,7 @@ S.missed = S.missed || []; S.cases = S.cases || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const app = $('#app'), NB = window.NSBack || {push() {}, once() {}, skip() {}};
 function route() {
-  const k = ['semio', 'eeg', 'syn', 'micro'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'semio';
+  const h0 = location.hash.slice(1).split('/')[0], k = ['semio', 'eeg', 'syn', 'micro'].includes(h0) ? h0 : 'semio';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
   const v = document.createElement('section'); v.className = 'view'; app.replaceChildren(v);
   ({semio, eeg, syn, micro})[k](v); window.scrollTo({top: 0});
@@ -30,6 +30,7 @@ function semio(v) {
   <div class="card quizc" id="scq" style="margin-top:16px"></div>`;
   v.querySelectorAll('#sg .opt').forEach(b => b.onclick = () => { picked.has(b.dataset.id) ? picked.delete(b.dataset.id) : picked.add(b.dataset.id); syncS(); });
   $('#sideL').onclick = () => { domLeft = false; syncS(); }; $('#sideR').onclick = () => { domLeft = true; syncS(); };
+  { const w = (location.hash.split('/')[1] || '').split('+').filter(x => E.signs.some(s => s.id === x)); if (w.length) { picked.clear(); w.forEach(x => picked.add(x)); setTimeout(() => { const o = $('#sg .opt.on'); if (o) o.scrollIntoView({block: 'center'}); }, 80); } }
   syncS(); drawSc();
 }
 function syncS() {
@@ -68,52 +69,25 @@ function drawSc() {
 }
 
 /* ---------- Real EEG viewer ---------- */
-const REC = {closed: 'Awake, eyes closed', open: 'Awake, eyes open', seizure: 'Recorded seizure'};
-const NOTE = {
-  closed: 'Healthy adult at rest with eyes closed. Look at the chains ending in O1 and O2 (rows 4, 8, 12 and 16): a regular 8–13 Hz alpha rhythm. In this recording, alpha-band power over the occipital chains was about 18 times higher than with eyes open.',
-  open: 'The same person with eyes open. The posterior alpha rhythm has gone ("blocked"): this reactivity is a sign of a normal background. Large slow deflections in the frontal chains (FP1, FP2) are eye blinks, a common artefact. The scale is the same as the eyes-closed recording.',
-  seizure: 'A child with epilepsy (CHB-MIT case chb01, file 03). The seizure was annotated from 2996 to 3036 s (white lines). In this site\'s analysis, the activity grew most first over the right temporal chain (F8-T8, T8-P8, P8-O2), then spread to both sides. Some of the large slow activity is movement artefact.',
-};
-let ev = {rec: 'closed', t: 0, gain: 1, win: 10};
+const ER = EEGV.R, GR = ['Normal', 'Artefact', 'Focal discharges', 'Generalised discharges', 'Seizures'];
+const ASK = {closed: 'Normal', open: 'Normal', s1: 'Normal', s2: 'Normal', s3: 'Normal', rem: 'Normal', mus: 'Artefact', pop: 'Artefact', ecg: 'Artefact', t5: 'Focal discharge', t4: 'Focal discharge', alt: 'Focal discharge', occ: 'Focal discharge', g3: 'Generalised discharge', gfr: 'Generalised discharge', gslow: 'Generalised discharge', szl: 'Seizure', szr: 'Seizure', seizure: 'Seizure'};
+let cur = 'closed', V = null, quiz = null;
 function eeg(v) {
-  v.innerHTML = `<div class="vh"><div><h2>Real EEG</h2><p class="mute" style="margin:0;max-width:720px">Three real scalp recordings in a longitudinal bipolar ("double banana") montage, filtered 1–40 Hz. Drag the slider or use the buttons to page through time.</p></div>
-  <div class="seg" id="recs">${Object.entries(REC).map(([k, n]) => `<button class="chip ${k === ev.rec ? 'on' : ''}" data-r="${k}">${n}</button>`).join('')}</div></div>
-  <div class="card" style="padding:12px"><canvas class="eegc" id="ec"></canvas>
-    <div class="ctl"><button class="chip" id="eb">◀ Earlier</button><input type="range" id="et" min="0" max="10" step="0.5" value="0" style="flex:1;accent-color:#fff" aria-label="Time"><button class="chip" id="ef">Later ▶</button><button class="chip" id="eg1">Gain −</button><button class="chip" id="eg2">Gain +</button><button class="chip" id="ew">Window ${ev.win} s</button></div>
-    <p class="small" id="enote" style="margin:10px 4px 0"></p></div>
-  <h3 style="margin-top:16px">Reading EEG</h3><div class="cards">${E.eegLearn.map(c => `<article class="card lc"><h3>${esc(c.t)}</h3><ul>${c.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
+  const want = location.hash.split('/')[1]; if (ER[want]) cur = want; quiz = null;
+  v.innerHTML = `<div class="vh"><div><h2>Real EEG</h2><p class="mute" style="margin:0;max-width:760px">${Object.keys(ER).length} real scalp recordings, drawn the way a hospital draws them: bipolar chains, negative up. Drag the tracing or the slider to move through time.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="course.html#epi/5">Learn to read EEG</a><button class="btn" id="eq">Test me</button></div></div>
+  <div class="eegp"><nav class="card eegl" id="recs" aria-label="Recordings">${GR.map(g => `<h3>${g}</h3>${Object.entries(ER).filter(([, m]) => m.g === g).map(([k, m]) => `<button class="rowb" data-r="${k}">${esc(m.n)}</button>`).join('')}`).join('')}</nav>
+  <div class="card eegm"><div class="eegh" id="eh"></div><div id="en" class="eegn" aria-live="polite"></div></div></div>
+  <h3 style="margin-top:20px">Reading EEG in short</h3><div class="cards">${E.eegLearn.map(c => `<article class="card lc"><h3>${esc(c.t)}</h3><ul>${c.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
   <div class="card" style="margin-top:16px"><h3>Sources</h3><ul class="small" style="margin:0;padding-left:18px">${E.sources.map(s => `<li style="margin-bottom:6px"><a href="${s.u}" target="_blank" rel="noopener">${esc(s.r)}</a></li>`).join('')}</ul></div>`;
-  v.querySelector('#recs').onclick = e => { const b = e.target.closest('[data-r]'); if (!b || b.dataset.r === ev.rec) return; mem(); ev.rec = b.dataset.r; ev.t = ev.rec === 'seizure' ? 15 : 0; v.querySelectorAll('#recs .chip').forEach(c => c.classList.toggle('on', c === b)); drawE(); };
-  const mem = t => { const o = {...ev}, f = () => { Object.assign(ev, o); v.querySelectorAll('#recs .chip').forEach(c => c.classList.toggle('on', c.dataset.r === ev.rec)); $('#ew').textContent = `Window ${ev.win} s`; drawE(); }; t ? NB.once(t, f) : NB.push(f); };
-  $('#et').oninput = e => { mem('s'); ev.t = +e.target.value; drawE(false); };
-  $('#eb').onclick = () => { mem(); ev.t = Math.max(0, ev.t - ev.win / 2); drawE(); }; $('#ef').onclick = () => { mem(); ev.t += ev.win / 2; drawE(); };
-  $('#eg1').onclick = () => { mem(); ev.gain /= 1.4; drawE(); }; $('#eg2').onclick = () => { mem(); ev.gain *= 1.4; drawE(); };
-  $('#ew').onclick = e => { mem(); ev.win = ev.win === 10 ? 5 : ev.win === 5 ? 20 : 10; e.target.textContent = `Window ${ev.win} s`; drawE(); };
-  window.addEventListener('resize', () => drawE(false));
-  (segs ? Promise.resolve() : getJSON('data/eeg_segments.json').then(d => { segs = d; })).then(() => { if (ev.rec === 'seizure' && !ev.t) ev.t = 15; drawE(); });
-}
-function drawE(syncSlider = true) {
-  const c = $('#ec'); if (!c || !segs) return;
-  const R = segs[ev.rec], sf = R.sf, n = R.data[0].length, dur = n / sf;
-  ev.t = Math.max(0, Math.min(ev.t, dur - ev.win));
-  const sl = $('#et'); sl.max = Math.max(0, dur - ev.win); if (syncSlider) sl.value = ev.t;
-  const dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight; c.width = W * dpr; c.height = H * dpr;
-  const g = c.getContext('2d'); g.scale(dpr, dpr); g.fillStyle = '#050506'; g.fillRect(0, 0, W, H);
-  const L = W < 500 ? 62 : 74, top = 22, rows = R.ch.length, rh = (H - top - 18) / rows, x0 = Math.floor(ev.t * sf), x1 = Math.min(n, Math.floor((ev.t + ev.win) * sf));
-  const px = (W - L - 8) / (x1 - x0), scale = rh / (ev.rec === 'seizure' ? 380 : 260) * ev.gain;
-  g.font = `${W < 500 ? 10 : 11}px Schibsted Grotesk, system-ui`; g.textBaseline = 'middle';
-  for (let s = Math.ceil(ev.t); s <= ev.t + ev.win; s++) { const x = L + (s * sf - x0) * px; g.strokeStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.moveTo(x, top - 6); g.lineTo(x, H - 14); g.stroke(); g.fillStyle = '#8b8b92'; g.fillText(`${(R.t0 || 0) + s} s`, x + 3, H - 7); }
-  if (R.onset) for (const m of [R.onset, R.end]) { const x = L + ((m - R.t0) * sf - x0) * px; if (x >= L && x <= W) { g.strokeStyle = 'rgba(255,255,255,.85)'; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(x, top - 10); g.lineTo(x, H - 14); g.stroke(); g.setLineDash([]); g.fillStyle = '#fff'; g.fillText(m === R.onset ? 'Seizure onset' : 'End', x + 4, top - 12); } }
-  for (let r = 0; r < rows; r++) {
-    const y = top + rh * (r + 0.5), d = R.data[r];
-    g.fillStyle = r % 4 === 3 ? '#f2f2f2' : '#a3a3a8'; g.fillText(R.ch[r], 4, y);
-    if (r % 4 === 3 && r < 16) { g.strokeStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(L, top + rh * (r + 1)); g.lineTo(W, top + rh * (r + 1)); g.stroke(); }
-    g.strokeStyle = '#e8e8ea'; g.lineWidth = 1; g.beginPath();
-    for (let i = x0; i < x1; i++) { const x = L + (i - x0) * px, yy = y - d[i] * scale; i === x0 ? g.moveTo(x, yy) : g.lineTo(x, yy); }
-    g.stroke();
-  }
-  const bar = 50 * scale; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(W - 14, top); g.lineTo(W - 14, top + bar); g.stroke(); g.fillStyle = '#fff'; g.fillText('50 µV', W - 58, top + bar / 2);
-  $('#enote').textContent = NOTE[ev.rec];
+  if (V) V.dispose(); V = EEGV.view($('#eh'), cur);
+  const note = () => { $('#en').innerHTML = `<h3>${esc(ER[cur].n)}</h3><p>${esc(ER[cur].note)}</p><p class="src">${esc(ER[cur].s)}</p>`; v.querySelectorAll('#recs .rowb').forEach(b => b.classList.toggle('on', b.dataset.r === cur)); };
+  const pick = k => { cur = k; quiz = null; V.set(k, {marks: true}); note(); try { history.replaceState(history.state, '', '#eeg/' + k); } catch (e) {} };
+  note();
+  $('#recs').onclick = e => { const b = e.target.closest('[data-r]'); if (!b || (b.dataset.r === cur && !quiz)) return; const old = cur; NB.push(() => pick(old)); pick(b.dataset.r); };
+  const ask = () => { const ks = Object.keys(ASK).filter(k => k !== cur); cur = ks[Math.random() * ks.length | 0]; quiz = 1; V.set(cur, {marks: false}); v.querySelectorAll('#recs .rowb').forEach(b => b.classList.remove('on'));
+    $('#en').innerHTML = `<h3>What do you see?</h3><p class="mute">Move through it first. The marks are hidden.</p><div class="seg" id="ea">${['Normal', 'Artefact', 'Focal discharge', 'Generalised discharge', 'Seizure'].map(x => `<button class="chip" data-a="${x}">${x}</button>`).join('')}</div>`;
+    $('#ea').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; NB.skip(); const ok = b.dataset.a === ASK[cur]; V.put({marks: true}); if (!ok && window.NSR) NSR.add({m: 'Epilepsy', q: `Real EEG: how would you recognise "${ER[cur].n}"?`, a: ASK[cur], why: ER[cur].note}); note(); $('#en').insertAdjacentHTML('afterbegin', `<p class="verd ${ok ? 'ok' : 'no'}">${ok ? 'Right.' : `Not quite. This is: ${ASK[cur].toLowerCase()}.`}</p>`); $('#en').insertAdjacentHTML('beforeend', '<button class="btn" id="en2">Next one</button>'); $('#en2').onclick = ask; }; };
+  $('#eq').onclick = () => { const old = cur; NB.push(() => pick(old)); ask(); };
 }
 
 /* ---------- Syndromes and mimics ---------- */
