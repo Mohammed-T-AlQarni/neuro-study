@@ -4,91 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuro study</title>
-<meta name="claude:search" content="A home page for a set of neurology study modules: a stroke localization tool and a brain anatomy study page with a labelled MRI atlas, 3D view, classic anatomy plates and links to public brain atlases. Dark navy design with pink gradients and large module cards, like a learning app dashboard.">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0b0c"><link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Neuro study home page. Modules: anatomy and physiology (3D nervous system, brainstem slices, spinal cord, pathways), stroke localizer, peripheral localization, multiple sclerosis, epilepsy and EEG, review deck, Neurology Club. Dark black, white and grey design.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0b"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="ui.css">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--ink:#f2f2f2;--mute:#a3a3a8;--pink:#e8e8ea;--pink2:#d0d0d4;--grad:linear-gradient(135deg,#111113 0%,#2e2e33 52%,#5f5f66 100%)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,rgba(210,210,215,.22),transparent 60%),radial-gradient(900px 600px at -10% 20%,rgba(150,150,158,.22),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3{line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}h1{font-size:clamp(34px,5.5vw,54px);font-weight:800}h2{font-size:24px;font-weight:800}
-p{margin:0 0 .8em}a{color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:#0a0a0b}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;max-width:1320px;margin:0 auto;padding:0 20px;min-height:min(84vh,760px);overflow:hidden}
+.hero h1{margin-bottom:20px}.hero p{font-size:19px;color:#c9c9cf;max-width:44ch}
+.hero img{display:block;width:100%;height:auto;mix-blend-mode:lighten;max-width:640px;margin:0 auto;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sec{max-width:1320px;margin:0 auto;padding:34px 20px 10px}.sec>p{color:var(--mute);max-width:70ch}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.go a,.mod,.row a{text-decoration:none;border:1px solid var(--line);background:var(--s1);border-radius:var(--r);transition:border-color .15s,background .15s}.go a:hover,.mod:hover,.row a:hover{border-color:#fff;background:var(--s2)}
+.go a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding:10px}.go img,.go .ph{width:104px;height:84px;object-fit:cover;border-radius:8px;background:#000}
+.go b,.row b{display:block;font-size:17px;font-weight:650}.go span,.row span{font-size:14.5px;color:var(--mute);line-height:1.4;display:block}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mod{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);overflow:hidden;min-height:230px}
+.mod .pic{background:#000;overflow:hidden;position:relative}.mod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mod .tx{padding:22px;display:flex;flex-direction:column}.mod h3{font-size:22px;margin-bottom:8px}.mod p{font-size:15px;color:#c9c9cf;margin:0 0 10px}.mod .st{margin-top:auto;font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row a{padding:18px 20px}
+footer{max-width:1320px;margin:0 auto;padding:36px 20px 50px;color:var(--mute);font-size:14px}
+@media(max-width:980px){.go{grid-template-columns:repeat(2,minmax(0,1fr))}.mods{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0;padding-top:22px;gap:6px}.hero img{max-width:430px}.go,.row{grid-template-columns:1fr}.mod{min-height:190px}.mod .tx{padding:16px}}
 </style>
 </head>
 <body>
-<style>
-main{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.logo{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(210,210,215,.35)}
-.top b{font-size:19px}
-.intro{max-width:640px;margin-bottom:28px}.intro p{color:var(--mute);font-size:18px}
-.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.mod{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,rgba(30,30,34,.85),rgba(58,58,64,.55) 55%,rgba(210,210,215,.45));transition:transform .25s cubic-bezier(.2,.9,.3,1),box-shadow .25s;animation:up .55s cubic-bezier(.2,.9,.3,1) both}
-.mod:nth-child(2){animation-delay:.06s}.mod:nth-child(3){animation-delay:.12s}.mod:nth-child(4){animation-delay:.18s}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-a.mod:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.4),0 0 0 1px rgba(225,225,230,.4)}
-a.mod:active{transform:scale(.98)}
-.pic{aspect-ratio:16/9;background:#fbf8f1;display:grid;place-items:center;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:contain;padding:10px}
-.body{padding:20px 22px 22px}
-.body p{color:#dcdcdc;margin:0 0 12px}
-.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#1c1c1f;font-weight:800}
-.stat{font-size:13.5px;color:#e8e8e8;opacity:.85;margin-top:10px}
-.soon{background:rgba(255,255,255,.04);border-style:dashed;animation-delay:.18s}
-.soon .pic{background:rgba(255,255,255,.03)}
-.soon .pic span{font-size:44px;font-weight:800;color:rgba(255,255,255,.18)}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);margin-bottom:10px}
-footer{margin-top:30px;color:var(--mute);font-size:13.5px}
-@media(max-width:760px){.mods{grid-template-columns:1fr}}
-</style>
-<main>
-  <div class="top"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 4a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6 4 4 0 0 0 4 4h1V4z"/><path d="M15 4a4 4 0 0 1 4 4v1a3 3 0 0 1 0 6 4 4 0 0 1-4 4h-1V4z"/></svg></div><b>Neuro study</b></div>
-  <div class="intro"><h1>Pick a module.</h1><p>Study the brain itself, then work through stroke, MS, peripheral nerve and epilepsy the way you would at the bedside.</p></div>
+<header class="top"></header>
+<section class="hero">
+  <div><h1>Learn the wiring. Then find the lesion.</h1><p>Start with the nervous system itself, on real slices and scans. Then use it at the bedside for stroke, MS, nerve disease and epilepsy.</p>
+  <div class="acts"><a class="btn" href="anat.html">Start with the anatomy</a><a class="btn ghost" id="due" href="study.html" hidden></a></div></div>
+  <a href="anat.html#paths" aria-label="Follow a pathway"><img src="img/hero.webp" width="980" height="1090" alt="Real fibre tracts inside a glass brain, continuing into the spinal cord"></a>
+</section>
+<section class="sec"><h2>Anatomy and physiology</h2><p>Go from the whole system down to one tract in one slice.</p>
+  <div class="go">
+    <a href="anat.html#body"><img src="img/home_3d.webp" alt=""><div><b>3D map</b><span>Turn it, tap it, go into any part</span></div></a>
+    <a href="brain.html#atlas"><img src="img/home_mri.webp" alt=""><div><b>Brain MRI</b><span>51 regions per side, with a quiz</span></div></a>
+    <a href="anat.html#stem"><img src="img/home_stem.webp" alt=""><div><b>Brainstem</b><span>45 real slices, nuclei and tracts outlined</span></div></a>
+    <a href="anat.html#cord"><img src="img/home_cord.webp" alt=""><div><b>Spinal cord</b><span>Level by level, and cut it to see what is lost</span></div></a>
+    <a href="anat.html#paths"><img src="img/home_path.webp" alt=""><div><b>Pathways</b><span>Ride 11 tracts from end to end</span></div></a>
+    <a href="anat.html#phys"><img src="img/home_phys.webp" alt=""><div><b>Physiology</b><span>Fire a neuron and block its channels</span></div></a>
+  </div></section>
+<section class="sec"><h2>At the bedside</h2><p>Each one works from what the patient tells you and shows you.</p>
   <div class="mods">
-    <a class="mod" href="brain.html">
-      <div class="pic"><img src="img/gray728.png" alt="Gray's Anatomy plate of the four brain lobes"></div>
-      <div class="body"><span class="tag">Anatomy</span><h2>Brain study</h2><p>A labelled MRI atlas you can tap, a 3D view, classic anatomy plates, plain explanations, and the best free brain atlases online.</p><span class="go">Open</span></div>
-    </a>
-    <a class="mod" href="stroke.html">
-      <div class="pic"><img src="img/gray517.png" alt="Gray's Anatomy plate of cerebral arterial territories"></div>
-      <div class="body"><span class="tag">Clinical</span><h2>Stroke localizer</h2><p>Arterial territories, brainstem syndromes, 16 patient cases, 8 real acute stroke scans, the exam lab and quick drills.</p><span class="go">Open</span><div class="stat" id="sstat"></div></div>
-    </a>
-    <a class="mod" href="ms.html">
-      <div class="pic" style="background:#000"><img src="img/ms_card.png" alt="Real FLAIR MRI slice with multiple sclerosis lesions coloured by location" style="padding:0"></div>
-      <div class="body"><span class="tag">Clinical</span><h2>Multiple sclerosis</h2><p>Real MS MRI with every lesion marked, old vs new scans, spinal cord and optic nerve, the 2024 McDonald criteria step by step, and MS mimics.</p><span class="go">Open</span></div>
-    </a>
-    <a class="mod" href="periph.html">
-      <div class="pic"><img src="img/pn_bplexus.svg" alt="Diagram of the brachial plexus"></div>
-      <div class="body"><span class="tag">Clinical</span><h2>Peripheral localization</h2><p>Anterior horn to muscle: find the level, root and nerve tables with real plates, 12 bedside cases, nerve conduction and EMG, and drills.</p><span class="go">Open</span></div>
-    </a>
-    <a class="mod" href="epi.html">
-      <div class="pic" style="background:#050506"><img src="img/epi_card.png" alt="Real EEG traces at the onset of a seizure" style="padding:0"></div>
-      <div class="body"><span class="tag">Clinical</span><h2>Epilepsy and EEG</h2><p>From seizure features to lobe and side, real EEG recordings including a seizure, syndromes and mimics, and EEG microstates.</p><span class="go">Open</span></div>
-    </a>
-    <a class="mod" href="study.html">
-      <div class="pic" style="background:rgba(255,255,255,.03)"><span style="font-size:44px;font-weight:800;color:rgba(255,255,255,.35)" id="duec">Review</span></div>
-      <div class="body"><span class="tag">You</span><h2>My study</h2><p>Every question you miss comes back on a spaced schedule. Progress across modules, and how to install the site for offline use.</p><span class="go">Open</span></div>
-    </a>
-    <a class="mod" href="club.html">
-      <div class="pic" style="background:rgba(255,255,255,.03)"><span style="font-size:44px;font-weight:800;color:rgba(255,255,255,.35)">Club</span></div>
-      <div class="body"><span class="tag">Neurology Club</span><h2>Case of the week and group quiz</h2><p>One shared case each week, and a full-screen quiz with a timer and team scores for club sessions.</p><span class="go">Open</span></div>
-    </a>
-  </div>
-  <footer>For learning only, not for clinical decisions. Anatomy plates: Gray's Anatomy (1918), public domain. Real scans and EEG: open datasets credited inside each module.</footer>
-</main>
+    <a class="mod" href="stroke.html"><div class="pic"><img src="img/stroke_card.webp" alt="Real diffusion MRI of a left middle cerebral artery stroke"></div><div class="tx"><h3>Stroke localizer</h3><p>Signs to syndrome to artery. 16 cases, 8 real acute scans, an exam lab and drills.</p><span class="st" id="s1"></span></div></a>
+    <a class="mod" href="periph.html"><div class="pic" style="background:#0b0b0c"><img src="img/pn_bplexus.svg" alt="Brachial plexus" style="filter:invert(1) hue-rotate(180deg);object-fit:contain;padding:8px"></div><div class="tx"><h3>Peripheral localization</h3><p>Anterior horn, root, plexus, nerve, junction or muscle. 12 cases and nerve conduction.</p><span class="st" id="s2"></span></div></a>
+    <a class="mod" href="ms.html"><div class="pic"><img src="img/ms_card.png" alt="Real MRI with multiple sclerosis lesions"></div><div class="tx"><h3>Multiple sclerosis</h3><p>Real lesions, old against new scans, the 2024 McDonald criteria step by step, and mimics.</p></div></a>
+    <a class="mod" href="epi.html"><div class="pic"><img src="img/epi_card.png" alt="Real EEG at the start of a seizure"></div><div class="tx"><h3>Epilepsy and EEG</h3><p>From the first symptom to the lobe, a real recorded seizure, and EEG microstates.</p><span class="st" id="s4"></span></div></a>
+  </div></section>
+<section class="sec"><div class="row">
+    <a href="study.html"><b>My study</b><span id="rv">Every question you miss comes back on a spaced schedule.</span></a>
+    <a href="club.html"><b>Neurology Club</b><span>A shared case each week and a full-screen team quiz.</span></a>
+  </div></section>
+<footer>For learning only, not for clinical decisions. Sources are credited inside each module.</footer>
+<script src="ui.js"></script>
 <script src="review.js"></script>
 <script src="pwa.js"></script>
 <script>
-{
-  try {
-    const s = JSON.parse(localStorage.getItem('strokeloc:v1') || '{}');
-    const n = Object.keys(s.cases || {}).length;
-    if (n) document.getElementById('sstat').textContent = `${n} of 16 cases worked through on this device`;
-    const due = window.NSR ? NSR.due().length : 0; if (due) document.getElementById('duec').textContent = `${due} due`;
-  } catch (e) {}
-}
+{ const get = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }, $ = i => document.getElementById(i);
+  const n = Object.keys(get('strokeloc:v1').cases || {}).length; if (n) $('s1').textContent = `${n} of 16 cases done`;
+  const p = Object.keys(get('pn:v1').cases || {}).length; if (p) $('s2').textContent = `${p} of 12 cases done`;
+  const d = window.NSR ? NSR.due().length : 0; if (d) { $('due').hidden = false; $('due').textContent = `Review ${d} card${d > 1 ? 's' : ''}`; $('rv').textContent = `${d} card${d > 1 ? 's' : ''} due today.`; } }
 </script>
 </body>
 </html>

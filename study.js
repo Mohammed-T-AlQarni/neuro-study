@@ -34,15 +34,16 @@ function review(v) {
 }
 
 function progress(v) {
-  const st = get('strokeloc:v1'), pn = get('pn:v1'), ep = get('epi:v1'), cards = NSR.list();
+  const st = get('strokeloc:v1'), pn = get('pn:v1'), ep = get('epi:v1'), an = get('an:v1'), cards = NSR.list();
   const stCases = Object.keys(st.cases || {}).length, stScans = Object.keys(st.scans || {}).length, stStud = Object.keys(st.studied || {}).length;
   const rows = [
+    ['Anatomy and physiology', 'anat.html', [['Pathways followed', Object.keys(an.seen || {}).filter(k => k.startsWith('p:')).length, 11]], an.quiz && an.quiz.n ? `Brainstem quiz: ${an.quiz.ok} of ${an.quiz.n} right` : ''],
     ['Stroke', 'stroke.html', [[`Cases`, stCases, 16], ['Real scans read', stScans, 8], ['Syndromes studied', stStud, 25]], st.drills && st.drills.total ? `Drills: ${st.drills.right} of ${st.drills.total} right` : ''],
     ['Peripheral', 'periph.html', [['Cases', Object.keys(pn.cases || {}).length, 12]], ''],
     ['Epilepsy', 'epi.html', [['Semiology cases', Object.keys(ep.cases || {}).length, 5]], ''],
   ];
   const by = {}; cards.forEach(c => { by[c.m] = (by[c.m] || 0) + 1; });
-  v.innerHTML = `<div class="vh"><div><h2>Progress</h2><p class="mute" style="margin:0;max-width:720px">Saved in this browser only. Brain study and MS keep no score, but their misses still go to Review.</p></div></div>
+  v.innerHTML = `<div class="vh"><div><h2>Progress</h2><p class="mute" style="margin:0;max-width:720px">Saved in this browser only. MS and the brain MRI quiz keep no score, but their misses still go to Review.</p></div></div>
   <div class="cards">${rows.map(([n, href, items, extra]) => `<a class="card tool" href="${href}" style="text-decoration:none;color:inherit"><h3 style="margin:0">${esc(n)}</h3>${items.map(([l, a, b]) => `<div><div class="small" style="display:flex;justify-content:space-between"><span>${esc(l)}</span><span>${a} of ${b}</span></div><div class="bar"><i style="width:${Math.min(100, 100 * a / b)}%"></i></div></div>`).join('')}${extra ? `<p class="small mute" style="margin:0">${esc(extra)}</p>` : ''}</a>`).join('')}
   <div class="card"><h3>Review cards by module</h3>${Object.keys(by).length ? Object.entries(by).map(([m, n]) => `<p class="small" style="margin:0 0 4px">${esc(m)}: ${n}</p>`).join('') : '<p class="small mute" style="margin:0">None yet.</p>'}<p class="small" style="margin:8px 0 0">${NSR.due().length} due now.</p></div></div>`;
 }

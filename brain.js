@@ -20,10 +20,12 @@ const st = {plane: 0, labels: true, op: 0.45, iso: null, head3d: false, quiz: nu
 /* ---------------- router ---------------- */
 const app = $('#app');
 function route() {
+  if (location.hash === '#tools') return location.replace('anat.html#tools');
   const r = (location.hash || '#atlas').slice(1).split('/')[0];
   const known = ['atlas', 'plates', 'learn', 'tools'];
-  const k = known.includes(r) ? r : 'atlas';
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
+  const k = known.includes(r) ? r : 'atlas', deep = decodeURIComponent((location.hash.split('/')[1] || ''));
+  if (k === 'atlas' && deep && byName(deep).length) pendingRegion = deep;
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k && (!a.dataset.f || a.dataset.f === 'brain.html')));
   if (k !== 'atlas' && nv) { /* keep the viewer alive in a detached node so returning is instant */ }
   ({atlas, plates, learn, tools})[k]();
   window.scrollTo({top: 0});
@@ -107,7 +109,7 @@ function setLut() {
 function startViewer() {
   const lab = $('#mlab');
   nvReady = loadScript('lib/niivue.umd.js').then(async () => {
-    nv = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 2, show3Dcrosshair: true, isResizeCanvas: true, isRadiologicalConvention: true, clipPlaneColor: [0, 0, 0, 0]});
+    nv = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 0.4, crosshairGap: 12, show3Dcrosshair: true, isResizeCanvas: true, isRadiologicalConvention: true, clipPlaneColor: [0, 0, 0, 0]});
     await nv.attachTo('gl');
     const bg = await fetchB64('data/head_t1.b64.txt', g => lab.textContent = `Loading MRI… ${(g / 1048576).toFixed(1)} of 7.6 MB`);
     await nv.loadFromArrayBuffer(bg, 'head.nii.gz');

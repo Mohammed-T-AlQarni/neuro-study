@@ -105,7 +105,7 @@ function home(v) {
     </div>
     <div>${plateSvg('lat')}</div>
   </section>
-  <h2 style="margin-top:30px">Every case, four questions</h2>
+  <h2 style="margin-top:30px">Every case, ${['', 'one', 'two', 'three', 'four'][D.questions.filter(ok).length]} questions</h2>
   <div class="ladder stagger">${D.questions.filter(ok).map(q => `<div class="step"><b>${q.n}</b><h3>${esc(q.q)}</h3><p class="mute small">${esc(q.a)}</p></div>`).join('')}</div>
   <div class="tiles stagger">
     <a class="tile" href="#syndromes">${ring(syn.length ? studied / syn.length : 0, `${studied}/${syn.length}`)}<div><h3>Syndromes</h3><p class="mute small">Opened and studied at this depth</p></div></a>
@@ -114,8 +114,7 @@ function home(v) {
     <a class="tile" href="#brainstem">${ring(1, '3')}<div><h3>Brainstem</h3><p class="mute small">Midbrain, pons, medulla: tap to explore</p></div></a>
     <a class="tile" href="#exam">${ring(1, 'NIH')}<div><h3>Exam lab</h3><p class="mute small">Bedside exam, HINTS, NIHSS</p></div></a>
     <a class="tile" href="#about">${ring(1, 'i')}<div><h3>About and sources</h3><p class="mute small">References, licences, what's next</p></div></a>
-  </div>
-  <div class="soon"><b style="color:var(--ink)">Coming later:</b> multiple sclerosis and white-matter lesions on MRI, what each pattern can mean, and comparing an old scan with a new one.</div>`;
+  </div>`;
   v.querySelector('#goCase').onclick = e => { e.preventDefault(); if (nextCase) startCase(nextCase.id); };
   v.querySelectorAll('.hot').forEach(h => h.onclick = () => structSheet(h.dataset.s));
 }
@@ -127,7 +126,7 @@ function map(v) {
   if (pending.v) { mapSel = {v: pending.v, side: 'L'}; mapView = ['thal','lsa','acha','ba','sca','pica','aica','va','asa','mbp'].includes(pending.v) ? 'mri' : (pending.v === 'aca' ? 'inner' : 'side'); if (mapView === 'mri') pending = {mriV: pending.v}; else pending = {}; }
   const views = [['side','Side view'],['inner','Inner view'],['mri','MRI territories'],['willis','Arteries']];
   v.innerHTML = `
-  <div class="vh"><div><h2>Brain map</h2><p class="mute" style="margin:0">Real plates and a real territory atlas. Tap a coloured area to see what a stroke there does; pink dots are key areas.</p></div>
+  <div class="vh"><div><h2>Brain map</h2><p class="mute" style="margin:0">Real plates and a real territory atlas. Tap a coloured area to see what a stroke there does; the rings are key areas.</p></div>
   <div class="seg" id="mv">${views.map(([k, n]) => `<button class="chip ${mapView === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div></div>
   <div class="stage"><div class="canvas" id="cv"></div><aside class="panel"><div class="card info" id="info"></div></aside></div>`;
   v.querySelector('#mv').onclick = e => { const b = e.target.closest('button'); if (!b) return; mapView = b.dataset.k; mapSel = null; render(); };
@@ -207,7 +206,7 @@ function mriView(cv, info) {
     const b = e.target.closest('[data-k]'); if (!b) return; cv.querySelectorAll('#planes [data-k]').forEach(c => c.classList.toggle('on', c === b)); nv.setSliceType(+b.dataset.k);
   };
   loadScript('lib/niivue.umd.js').then(async () => {
-    nv = new niivue.Niivue({backColor: [0.04, 0.04, 0.045, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 2, show3Dcrosshair: true, isResizeCanvas: true, isRadiologicalConvention: true});
+    nv = new niivue.Niivue({backColor: [0.04, 0.04, 0.045, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 0.4, crosshairGap: 12, show3Dcrosshair: true, isResizeCanvas: true, isRadiologicalConvention: true});
     await nv.attachTo('gl');
     const bg = await fetchB64('data/mni152.b64.txt', g => lab.textContent = `Loading template brain… ${(g / 1048576).toFixed(1)} MB`);
     await nv.loadFromArrayBuffer(bg, 'mni152.nii.gz');
@@ -230,7 +229,7 @@ let bsLevel = 'medulla', bsMode = 'parts', bsSel = null;
 function brainstem(v) {
   if (pending.level) { bsLevel = pending.level; bsMode = 'supply'; bsSel = {z: pending.zone}; pending = {}; }
   v.innerHTML = `
-  <div class="vh"><div><h2>Brainstem</h2><p class="mute" style="margin:0">Real cross-sections. Tap a pink dot on a labelled structure, or switch to <b>Blood supply</b> and tap a zone to make a stroke.</p></div>
+  <div class="vh"><div><h2>Brainstem</h2><p class="mute" style="margin:0">Real cross-sections. Tap a ring on a labelled structure, or switch to <b>Blood supply</b> and tap a zone to make a stroke.</p></div>
   <div class="seg"><div class="seg" id="lvls">${[['midbrain','Midbrain'],['pons','Pons'],['medulla','Medulla']].map(([k, n]) => `<button class="chip ${bsLevel === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div>
   <div class="seg" id="modes">${[['parts','Structures'],['supply','Blood supply']].map(([k, n]) => `<button class="chip ${bsMode === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div></div></div>
   <div class="stage"><div class="canvas" id="bcv"></div><aside class="panel"><div class="card info" id="binfo"></div></aside></div>`;
@@ -250,7 +249,7 @@ function brainstem(v) {
   });
   paint();
   if (bsSel?.p) partInfo(info); else if (bsSel?.z) zoneInfo(info);
-  else info.innerHTML = bsMode === 'parts' ? `<h3>${bsLevel[0].toUpperCase() + bsLevel.slice(1)}</h3><p class="mute">Each pink dot sits on a structure the plate labels. Tap one to see its job and what damage there causes.</p><div class="hint">Rule of 4: medial syndromes hit the motor pathway, medial lemniscus, MLF and motor nuclei; lateral syndromes hit the spinocerebellar, spinothalamic, sensory V and sympathetic fibres.</div>` : `<h3>Make a stroke</h3><p class="mute">Tap the pink (medial) or blue (lateral) zone. Each is fed by a different group of branches.</p>`;
+  else info.innerHTML = bsMode === 'parts' ? `<h3>${bsLevel[0].toUpperCase() + bsLevel.slice(1)}</h3><p class="mute">Each ring sits on a structure the plate labels. Tap one to see its job and what damage there causes.</p><div class="hint">Rule of 4: medial syndromes hit the motor pathway, medial lemniscus, MLF and motor nuclei; lateral syndromes hit the spinocerebellar, spinothalamic, sensory V and sympathetic fibres.</div>` : `<h3>Make a stroke</h3><p class="mute">Tap the pink (medial) or blue (lateral) zone. Each is fed by a different group of branches.</p>`;
 }
 function partInfo(info) {
   const p = D.bsParts[bsLevel].find(x => x.id === bsSel.p);
@@ -532,7 +531,7 @@ function scans(v) {
   v.querySelector('#scup').onclick = () => stepSlice(1); v.querySelector('#scdn').onclick = () => stepSlice(-1);
   drawScanQ(c);
   loadScript('lib/niivue.umd.js').then(async () => {
-    SCN.nvs = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.6], crosshairWidth: 1, isResizeCanvas: true, isRadiologicalConvention: true});
+    SCN.nvs = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.6], crosshairWidth: 0.4, crosshairGap: 12, isResizeCanvas: true, isRadiologicalConvention: true});
     await SCN.nvs.attachTo('gl3'); SCN.nvs.setSliceType(0);
     await loadScanVol(c);
   }).catch(e => { $('#mlab3').textContent = 'The MRI viewer could not start on this device.'; console.log(e); });

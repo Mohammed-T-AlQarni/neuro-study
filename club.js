@@ -4,23 +4,26 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const shuffle = (a, rnd = Math.random) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const seeded = n => () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; };
-const D = window.DATA, MS = window.MS, PN = window.PN, EP = window.EPI;
+const hashOf = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) & 0x7fffffff; return h || 1; };
+const D = window.DATA, AN = window.ANAT, MS = window.MS, PN = window.PN, EP = window.EPI;
 /* one shared pool: {mod, title, story, q, opts, a, why} */
 function pool() {
-  const P = [], V = id => (D.vessels.find(v => v.id === id) || {}).name || id;
+  /* options are shuffled from the case text itself, so every device shows the same ones */
+  const P = [], fix = (a, key) => shuffle(a, (r => { r(); r(); return r; })(seeded(hashOf(key)))), V = id => (D.vessels.find(v => v.id === id) || {}).name || id;
   const vessels = D.vessels.map(v => v.id);
   for (const c of D.cases) {
     if (!c.ans || c.ans.kind !== 'stroke' || !c.ans.vessel) continue;
     const clues = [...(c.hx || []), ...(c.ex || [])].filter(x => x[2]).map(x => `${x[0]}: ${x[1]}`);
-    const wrong = shuffle(vessels.filter(v => v !== c.ans.vessel)).slice(0, 3);
-    P.push({mod: 'Stroke', title: c.title, story: `${c.who}. ${c.stem} ${clues.join(' ')}`, q: 'Which artery?', opts: shuffle([c.ans.vessel, ...wrong]).map(V), a: V(c.ans.vessel), why: c.why});
+    const wrong = fix(vessels.filter(v => v !== c.ans.vessel), c.title).slice(0, 3);
+    P.push({mod: 'Stroke', title: c.title, story: `${c.who}. ${c.stem} ${clues.join(' ')}`, q: 'Which artery?', opts: fix([c.ans.vessel, ...wrong], c.stem).map(V), a: V(c.ans.vessel), why: c.why});
   }
-  for (const c of PN.cases) P.push({mod: 'Peripheral', title: c.t, story: c.s, q: 'Where is the lesion?', opts: shuffle([c.which, ...shuffle(PN.cases.filter(x => x !== c)).slice(0, 3).map(x => x.which)]), a: c.which, why: c.why});
-  const lobeOpts = c => { const right = `${EP.lobes[c.lobe]}, ${c.side}`, all = []; for (const k of ['mt', 'lt', 'fr', 'par', 'occ']) for (const s of ['left', 'right']) all.push(`${EP.lobes[k]}, ${s}`); return shuffle([right, ...shuffle(all.filter(x => x !== right)).slice(0, 3)]); };
+  for (const c of PN.cases) P.push({mod: 'Peripheral', title: c.t, story: c.s, q: 'Where is the lesion?', opts: fix([c.which, ...fix(PN.cases.filter(x => x !== c), c.t).slice(0, 3).map(x => x.which)], c.s), a: c.which, why: c.why});
+  const lobeOpts = c => { const right = `${EP.lobes[c.lobe]}, ${c.side}`, all = []; for (const k of ['mt', 'lt', 'fr', 'par', 'occ']) for (const s of ['left', 'right']) all.push(`${EP.lobes[k]}, ${s}`); return fix([right, ...fix(all.filter(x => x !== right), c.s).slice(0, 3)], c.why); };
   for (const c of EP.semioCases) P.push({mod: 'Epilepsy', title: 'Where does it start?', story: c.s, q: 'Lobe and side?', opts: lobeOpts(c), a: `${EP.lobes[c.lobe]}, ${c.side}`, why: c.why});
-  for (const c of MS.spot) P.push({mod: 'MS', title: 'MS or a mimic?', story: c.s, q: 'Most likely diagnosis?', opts: c.opts, a: c.a, why: c.why});
-  for (const c of MS.cordquiz) P.push({mod: 'MS', title: 'Cord and optic nerve', story: c.s, q: 'Which disease?', opts: c.opts, a: c.a, why: c.why});
+  for (const c of MS.spot) P.push({mod: 'MS', title: 'MS or a mimic?', story: c.s, q: 'Most likely diagnosis?', opts: fix(c.opts, c.s), a: c.a, why: c.why});
+  for (const c of MS.cordquiz) P.push({mod: 'MS', title: 'Cord and optic nerve', story: c.s, q: 'Which disease?', opts: fix(c.opts, c.s), a: c.a, why: c.why});
   for (const c of MS.practice) P.push({mod: 'MS', title: `McDonald: ${c.t}`, story: c.s, q: 'Does this meet the 2024 McDonald criteria?', opts: ['MS', 'Not yet', 'Not MS'], a: c.a, why: c.why});
+  for (const c of AN.QUIZ) P.push({mod: 'Anatomy', title: c.t, story: c.s, q: c.q, opts: fix(c.o, c.s), a: c.a, why: c.w});
   return P;
 }
 const POOL = pool();
@@ -47,9 +50,9 @@ function week(v) {
   $('#wcopy').onclick = async () => { const txt = `Neuro study, case of the week ${w}/${y} (${c.mod})\n\n${c.story}\n\n${c.q}\n${c.opts.map((o, i) => `${'ABCD'[i]}. ${o}`).join('\n')}`; try { await navigator.clipboard.writeText(txt); $('#wcopy').textContent = 'Copied'; } catch (e) { $('#wcopy').textContent = 'Copy not allowed here'; } };
 }
 
-let Q = {mods: new Set(['Stroke', 'MS', 'Peripheral', 'Epilepsy']), n: 10, secs: 45, teams: ['Team A', 'Team B']};
+let Q = {mods: new Set(['Anatomy', 'Stroke', 'MS', 'Peripheral', 'Epilepsy']), n: 10, secs: 45, teams: ['Team A', 'Team B']};
 function quiz(v) {
-  const mods = ['Stroke', 'MS', 'Peripheral', 'Epilepsy'];
+  const mods = ['Anatomy', 'Stroke', 'MS', 'Peripheral', 'Epilepsy'];
   v.innerHTML = `<div class="vh"><div><h2>Group quiz</h2><p class="mute" style="margin:0;max-width:720px">For club sessions: put this on the projector. Questions fill the screen with a countdown, you reveal the answer and score the teams.</p></div></div>
   <div class="cards">
     <div class="card lc"><h3>Modules</h3><div class="ctl" style="margin:0" id="qm">${mods.map(m => `<button class="chip ${Q.mods.has(m) ? 'on' : ''}" data-m="${m}">${m} (${POOL.filter(p => p.mod === m).length})</button>`).join('')}</div></div>

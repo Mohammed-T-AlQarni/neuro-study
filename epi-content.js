@@ -5,7 +5,7 @@ window.EPI = {
     {id: 'oral', n: 'Lip smacking, chewing or fumbling hands with a blank stare', lobe: 'mt', side: null, d: 'Automatisms with impaired awareness and a gradual return: temporal lobe.'},
     {id: 'dyst', n: 'One hand held in a stiff, twisted posture', lobe: 'mt', side: 'contra', d: 'Unilateral dystonic posturing points to the opposite hemisphere (basal ganglia spread).'},
     {id: 'auto1', n: 'Automatisms in one hand while the other is dystonic', lobe: 'mt', side: 'ipsi', d: 'The moving hand is usually on the same side as the seizure focus.'},
-    {id: 'aud', n: 'Buzzing or ringing sound, distorted voices', lobe: 'lt', side: 'contra', d: 'Auditory aura: lateral temporal cortex (Heschl gyrus).'},
+    {id: 'aud', n: 'Buzzing or ringing sound, distorted voices', lobe: 'lt', side: 'contra', d: 'Auditory aura: lateral temporal cortex (Heschl gyrus). If it is heard on one side only, the focus is usually opposite.'},
     {id: 'jack', n: 'Jerking that starts in one hand and marches up the arm', lobe: 'fr', side: 'contra', d: 'Jacksonian march over the primary motor cortex, opposite side.'},
     {id: 'vers', n: 'Head and eyes forced to one side before a convulsion', lobe: 'fr', side: 'contra', d: 'Forced version just before generalisation points to the opposite hemisphere (frontal eye field).'},
     {id: 'sma', n: 'Sudden posture with one arm raised and extended, awake throughout', lobe: 'fr', side: 'contra', d: 'Asymmetric tonic posturing (fencing posture) from the supplementary motor area; the extended arm is opposite the focus.'},

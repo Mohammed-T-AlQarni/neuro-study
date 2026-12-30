@@ -56,7 +56,7 @@ function mri() {
   $('#jump', v).onclick = e => { const b = e.target.closest('[data-j]'); if (b) jump(b.dataset.j); };
   drawWho();
   loadScript('lib/niivue.umd.js').then(async () => {
-    nv = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 2, isResizeCanvas: true, isRadiologicalConvention: true});
+    nv = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 0.4, crosshairGap: 12, isResizeCanvas: true, isRadiologicalConvention: true});
     await nv.attachTo('gl');
     nv.onLocationChange = () => report();
     await loadScan();
@@ -67,7 +67,7 @@ function drawWho() {
   $('#who').innerHTML = `<span class="pill">${esc(s.t)}</span><h3 style="margin:8px 0 4px">${esc(s.who)}</h3><p class="small mute" style="margin:0 0 6px">${esc(s.course)} · EDSS ${esc(s.edss)}</p>
   <p class="small" style="margin:0">Lesions marked: <b>${c.pv + c.jc + c.it + c.dw}</b>. McDonald locations shown on this brain scan:</p>
   <div class="tally">${['pv', 'jc', 'it'].map(k => `<div class="${c[k] ? 'yes' : ''}"><b>${c[k]}</b>${esc(M.loc[k].n.split(' ')[0])}</div>`).join('')}<div class="na"><b>?</b>Spinal cord</div><div class="na"><b>?</b>Optic nerve</div></div>
-  <p class="small" style="margin:10px 0 0">${have} of the 3 brain locations are involved${have >= 2 ? ', so dissemination in space is met from the brain alone' : ''}. The cord and optic nerve were not imaged. ${c.dw} lesion${c.dw === 1 ? '' : 's'} in deep white matter count for nothing.</p>`;
+  <p class="small" style="margin:10px 0 0">${have} of the 3 brain locations are involved${have >= 2 ? ', so dissemination in space is met from the brain alone' : ''}. The cord and optic nerve were not imaged. ${c.dw ? `${c.dw} deep white matter lesion${c.dw === 1 ? ' does' : 's do'} not count towards this.` : ''}</p>`;
 }
 async function loadScan(keepPos) {
   if (!nv) return;
@@ -150,7 +150,7 @@ function compare() {
   $('#nxt', v).onclick = () => { const L = PR[cs.pair].les; if (!L.length || !nv2) return; cs.idx = (cs.idx + 1) % L.length; const l = L[cs.idx]; if (!cs.reveal) $('#rev').click(); moveTo2(l.mm); $('#cinfo').textContent = `Change ${cs.idx + 1} of ${L.length}: ${l.t === 'grow' ? 'brighter on the new scan (new or enlarging lesion)' : 'marked change that is not brighter now (often a lesion shrinking as it heals)'}, about ${l.vol >= 1000 ? (l.vol / 1000).toFixed(1) + ' mL' : l.vol + ' mm³'}.`; };
   drawPair();
   loadScript('lib/niivue.umd.js').then(async () => {
-    nv2 = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 2, isResizeCanvas: true, isRadiologicalConvention: true});
+    nv2 = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 0.4, crosshairGap: 12, isResizeCanvas: true, isRadiologicalConvention: true});
     await nv2.attachTo('gl2');
     await loadPair();
   }).catch(err => { $('#mlab2').textContent = 'The MRI viewer could not start on this device.'; console.log(err); });

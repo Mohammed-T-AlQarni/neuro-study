@@ -2,7 +2,7 @@
 
 A free study site for neuroanatomy and stroke localization, made for 4th-year medical students and the IAU Neurology Club.
 
-- **Brain study**: a labelled head MRI you can tap (axial, coronal, sagittal and 3D), a "find it" quiz, classic anatomy plates, short system guides and links to the best free brain atlases.
+- **Anatomy and physiology**: a 3D brain, brainstem and spinal cord you can turn and focus on part by part; 45 real stained brainstem slices with outlined nuclei and tracts; the spinal cord level by level with a "cut the cord" simulator; 11 ascending, descending and cranial pathways followed from start to end; a live nerve-cell model; a labelled head MRI; and links to the best free atlases.
 - **Stroke localizer**: arterial territories, brainstem sections and syndromes, 16 patient cases, 8 real acute stroke MRIs to read, an exam lab and quick drills.
 - **Multiple sclerosis**: real MS MRI with expert-marked lesions coloured by McDonald location, a step-by-step walkthrough of the 2024 McDonald criteria with practice cases, and a guide to MS mimics with a quiz.
 - MS also has an old-vs-new scan comparison and a spinal cord and optic nerve section.
@@ -19,6 +19,12 @@ It is a plain static site with no build step. Open it through GitHub Pages, or s
 
 ## Sources and licences
 
+- Brainstem slices: Coulombe V, et al. 2021, CC BY 4.0. Outlines were traced for this site from the labels printed on each plate, so a few structures may be missing one.
+- Brainstem photographs: John A. Beal, CC BY 2.5, via Wikimedia Commons.
+- Spinal cord MRI and tract atlas: PAM50 template, [Spinal Cord Toolbox](https://spinalcordtoolbox.com) (De Leener et al. 2018). Lumbosacral slices: Toossi A, et al. 2021, CC BY 4.0.
+- 3D fibre tracts: HCP1065 population tractography atlas (Yeh 2022), CC BY-SA 4.0. The tract data in `data/cns.b64.txt` stays under that licence.
+- Physiology pictures: OpenStax Anatomy and Physiology, CC BY 4.0; NIMH micrograph, public domain. The nerve-cell model uses the Hodgkin and Huxley 1952 equations.
+- 3D engine: [three.js](https://threejs.org), MIT licence. Typeface: Schibsted Grotesk, SIL Open Font License.
 - MRI viewer: [NiiVue](https://github.com/niivue/niivue), BSD 2-clause licence.
 - Head MRI: ICBM 2009c nonlinear symmetric template, McConnell Brain Imaging Centre, Montreal Neurological Institute (Fonov et al. 2011), under its copyright notice.
 - Region labels: CerebrA atlas, CC0 (Manera et al. 2020).

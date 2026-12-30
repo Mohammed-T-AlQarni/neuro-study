@@ -1,3 +1,22 @@
-{"name": "Neuro study", "short_name": "Neuro study", "start_url": "index.html", "display": "standalone", "background_color": "#0b0b0c", "theme_color": "#0b0b0c",
- "description": "Brain anatomy, stroke, MS, peripheral nerve and epilepsy study modules.",
- "icons": [{"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+{
+ "name": "Neuro study",
+ "short_name": "Neuro study",
+ "start_url": "index.html",
+ "display": "standalone",
+ "background_color": "#0a0a0b",
+ "theme_color": "#0a0a0b",
+ "description": "Neuroanatomy, physiology, stroke, MS, peripheral nerve and epilepsy study modules.",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

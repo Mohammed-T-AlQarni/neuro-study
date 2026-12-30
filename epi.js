@@ -99,7 +99,7 @@ function drawE(syncSlider = true) {
   const g = c.getContext('2d'); g.scale(dpr, dpr); g.fillStyle = '#050506'; g.fillRect(0, 0, W, H);
   const L = W < 500 ? 62 : 74, top = 22, rows = R.ch.length, rh = (H - top - 18) / rows, x0 = Math.floor(ev.t * sf), x1 = Math.min(n, Math.floor((ev.t + ev.win) * sf));
   const px = (W - L - 8) / (x1 - x0), scale = rh / (ev.rec === 'seizure' ? 380 : 260) * ev.gain;
-  g.font = `${W < 500 ? 10 : 11}px Plus Jakarta Sans, system-ui`; g.textBaseline = 'middle';
+  g.font = `${W < 500 ? 10 : 11}px Schibsted Grotesk, system-ui`; g.textBaseline = 'middle';
   for (let s = Math.ceil(ev.t); s <= ev.t + ev.win; s++) { const x = L + (s * sf - x0) * px; g.strokeStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.moveTo(x, top - 6); g.lineTo(x, H - 14); g.stroke(); g.fillStyle = '#8b8b92'; g.fillText(`${(R.t0 || 0) + s} s`, x + 3, H - 7); }
   if (R.onset) for (const m of [R.onset, R.end]) { const x = L + ((m - R.t0) * sf - x0) * px; if (x >= L && x <= W) { g.strokeStyle = 'rgba(255,255,255,.85)'; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(x, top - 10); g.lineTo(x, H - 14); g.stroke(); g.setLineDash([]); g.fillStyle = '#fff'; g.fillText(m === R.onset ? 'Seizure onset' : 'End', x + 4, top - 12); } }
   for (let r = 0; r < rows; r++) {
@@ -154,7 +154,7 @@ function micro(v) {
     const n = ms.seq.length, mxg = Math.max(...ms.gfp);
     for (let i = 0; i < n; i++) { g.fillStyle = MSC[ms.seq[i]]; g.fillRect(i / n * W, 0, W / n + 1, H - 18); }
     g.strokeStyle = '#111'; g.lineWidth = 1.5; g.beginPath(); for (let i = 0; i < n; i++) { const x = i / n * W, y = (H - 18) - ms.gfp[i] / mxg * (H - 26); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
-    g.fillStyle = '#a3a3a8'; g.font = '11px Plus Jakarta Sans, system-ui'; for (let s = 0; s <= 4; s++) g.fillText(`${s} s`, Math.min(W - 22, s / 4 * W + 2), H - 4);
+    g.fillStyle = '#a3a3a8'; g.font = '11px Schibsted Grotesk, system-ui'; for (let s = 0; s <= 4; s++) g.fillText(`${s} s`, Math.min(W - 22, s / 4 * W + 2), H - 4);
     $('#msstat').textContent = `In this recording the four maps explain ${Math.round(ms.gev * 100)}% of the variance at GFP peaks (global explained variance), and each microstate lasts on average ${Math.round(ms.meandur)} ms.`;
     $('#msmeth').textContent = `Method: ${ms.method} Maps are numbered by how much of the time they cover; matching them to the canonical classes A–D needs a template and was not done here.`;
   });
