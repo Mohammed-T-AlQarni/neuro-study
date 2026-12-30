@@ -1,7 +1,7 @@
 /* Offline support: pages and scripts are stored on install; scans, EEG and images are stored the first time you open them. */
-const V = 'neurostudy-v2';
+const V = 'neurostudy-v3';
 const CORE = ['./', 'index.html', 'stroke.html', 'brain.html', 'ms.html', 'periph.html', 'epi.html', 'study.html', 'club.html',
-  'anat.html', 'ui.css', 'ui.js', 'anat.css', 'stroke.css', 'anat.js', 'anat3d.js', 'anat-content.js', 'anat-phys.js', 'lib/three.min.js', 'lib/fonts/sg.woff2',
+  'course.html', 'course.css', 'course.js', 'figs.js', 'c-anat.js', 'c-stroke.js', 'c-ms.js', 'c-epi.js', 'c-periph.js', 'anat.html', 'ui.css', 'ui.js', 'anat.css', 'stroke.css', 'anat.js', 'anat3d.js', 'anat-content.js', 'anat-phys.js', 'lib/three.min.js', 'lib/fonts/sg.woff2',
   'app.js', 'content.js', 'plates.js', 'stroke-scans.js', 'brain.js', 'brain-data.js', 'ms.js', 'ms-content.js', 'ms-scans.js',
   'periph.js', 'periph-content.js', 'epi.js', 'epi-content.js', 'review.js', 'pwa.js', 'study.js', 'club.js', 'lib/niivue.umd.js', 'manifest.json', 'img/icon-192.png', 'img/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });

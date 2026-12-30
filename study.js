@@ -36,7 +36,9 @@ function review(v) {
 function progress(v) {
   const st = get('strokeloc:v1'), pn = get('pn:v1'), ep = get('epi:v1'), an = get('an:v1'), cards = NSR.list();
   const stCases = Object.keys(st.cases || {}).length, stScans = Object.keys(st.scans || {}).length, stStud = Object.keys(st.studied || {}).length;
+  const co = get('ns:course').done || {}, cn = k => Object.keys(co).filter(x => x.startsWith(k + '/')).length;
   const rows = [
+    ['Courses', 'index.html', [['Anatomy and physiology', cn('anat'), 21], ['Stroke', cn('stroke'), 9], ['Multiple sclerosis', cn('ms'), 7], ['Epilepsy', cn('epi'), 8], ['Peripheral', cn('periph'), 7]], ''],
     ['Anatomy and physiology', 'anat.html', [['Pathways followed', Object.keys(an.seen || {}).filter(k => k.startsWith('p:')).length, 11]], an.quiz && an.quiz.n ? `Brainstem quiz: ${an.quiz.ok} of ${an.quiz.n} right` : ''],
     ['Stroke', 'stroke.html', [[`Cases`, stCases, 16], ['Real scans read', stScans, 8], ['Syndromes studied', stStud, 25]], st.drills && st.drills.total ? `Drills: ${st.drills.right} of ${st.drills.total} right` : ''],
     ['Peripheral', 'periph.html', [['Cases', Object.keys(pn.cases || {}).length, 12]], ''],

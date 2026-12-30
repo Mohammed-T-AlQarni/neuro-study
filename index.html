@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuro study</title>
-<meta name="claude:search" content="Neuro study home page. Modules: anatomy and physiology (3D nervous system, brainstem slices, spinal cord, pathways), stroke localizer, peripheral localization, multiple sclerosis, epilepsy and EEG, review deck, Neurology Club. Dark black, white and grey design.">
+<meta name="claude:search" content="Neuro study home page. Modules: courses with 52 lectures; anatomy and physiology (3D nervous system, brainstem slices, spinal cord, pathways), stroke localizer, peripheral localization, multiple sclerosis, epilepsy and EEG, review deck, Neurology Club. Dark black, white and grey design.">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0b"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="stylesheet" href="ui.css">
 <style>
@@ -18,6 +18,9 @@ body{background:#0a0a0b}
 .go a,.mod,.row a{text-decoration:none;border:1px solid var(--line);background:var(--s1);border-radius:var(--r);transition:border-color .15s,background .15s}.go a:hover,.mod:hover,.row a:hover{border-color:#fff;background:var(--s2)}
 .go a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding:10px}.go img,.go .ph{width:104px;height:84px;object-fit:cover;border-radius:8px;background:#000}
 .go b,.row b{display:block;font-size:17px;font-weight:650}.go span,.row span{font-size:14.5px;color:var(--mute);line-height:1.4;display:block}
+.crs{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}.crs a{grid-column:span 2;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;border:1px solid var(--line);background:var(--s1);border-radius:var(--r);transition:border-color .15s,background .15s}.crs a:nth-child(-n+2){grid-column:span 3}.crs a:hover{border-color:#fff;background:var(--s2)}.crs img{width:100%;height:210px;object-fit:cover;background:#000;display:block}.crs a:last-child img{object-position:top}.crs a>div{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.crs h3{font-size:22px;margin:0 0 8px}.crs p{font-size:15.5px;color:#c9c9cf;margin:0 0 14px;line-height:1.45}.crs .st{margin-top:auto;font-size:14px;color:var(--mute)}.crs .bar2{height:4px;border-radius:2px;background:var(--s3);margin-top:8px;overflow:hidden}.crs .bar2 i{display:block;height:100%;background:#fff}
+@media(max-width:980px){.crs{grid-template-columns:repeat(2,minmax(0,1fr))}.crs a,.crs a:nth-child(-n+2){grid-column:auto}}
+@media(max-width:640px){.crs{grid-template-columns:1fr}.crs img{height:170px}}
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .mod{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);overflow:hidden;min-height:230px}
 .mod .pic{background:#000;overflow:hidden;position:relative}.mod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -31,29 +34,32 @@ footer{max-width:1320px;margin:0 auto;padding:36px 20px 50px;color:var(--mute);f
 <body>
 <header class="top"></header>
 <section class="hero">
-  <div><h1>Learn the wiring. Then find the lesion.</h1><p>Start with the nervous system itself, on real slices and scans. Then use it at the bedside for stroke, MS, nerve disease and epilepsy.</p>
-  <div class="acts"><a class="btn" href="anat.html">Start with the anatomy</a><a class="btn ghost" id="due" href="study.html" hidden></a></div></div>
+  <div><h1>Learn the wiring. Then find the lesion.</h1><p>Five neurology courses that go from understanding to diagnosis to treatment, taught on real slices, scans and EEG.</p>
+  <div class="acts"><a class="btn" id="cont" href="course.html#anat">Start the first course</a><a class="btn ghost" id="due" href="study.html" hidden></a></div></div>
   <a href="anat.html#paths" aria-label="Follow a pathway"><img src="img/hero.webp" width="980" height="1090" alt="Real fibre tracts inside a glass brain, continuing into the spinal cord"></a>
 </section>
-<section class="sec"><h2>Anatomy and physiology</h2><p>Go from the whole system down to one tract in one slice.</p>
+<section class="sec"><h2>Courses</h2><p>Each lecture is reading with the picture beside it, questions as you go, a task in the matching tool, and a short test.</p>
+  <div class="crs" id="crs">
+    <a href="course.html#anat" data-k="anat" data-n="21"><img src="img/home_3d.webp" alt=""><div><h3>Anatomy and physiology</h3><p>Neurons, brain, brainstem, cord, pathways, special senses, consciousness. Start here.</p><span class="st">21 lectures</span></div></a>
+    <a href="course.html#stroke" data-k="stroke" data-n="9"><img src="img/stroke_card.webp" alt=""><div><h3>Stroke</h3><p>Penumbra and causes, localising, reading the scan, thrombolysis, thrombectomy, haemorrhage, prevention.</p><span class="st">9 lectures</span></div></a>
+    <a href="course.html#ms" data-k="ms" data-n="7"><img src="img/ms_card.png" alt=""><div><h3>Multiple sclerosis</h3><p>Plaques and attacks, MRI, the 2024 criteria, mimics, relapses, long-term drugs and pregnancy.</p><span class="st">7 lectures</span></div></a>
+    <a href="course.html#epi" data-k="epi" data-n="8"><img src="img/epi_card.png" alt=""><div><h3>Epilepsy and EEG</h3><p>Seizure types, signs to lobe, first seizure, EEG, syndromes, medicines, status epilepticus.</p><span class="st">8 lectures</span></div></a>
+    <a href="course.html#periph" data-k="periph" data-n="7"><img src="img/co/os-nerve.webp" alt=""><div><h3>Peripheral nerve and muscle</h3><p>Root, plexus, nerve, nerve studies, Guillain-Barré, myasthenia, myopathy, motor neuron disease.</p><span class="st">7 lectures</span></div></a>
+  </div></section>
+<section class="sec"><h2>Tools</h2><p>The lectures send you into these. You can also open them directly.</p>
   <div class="go">
-    <a href="anat.html#body"><img src="img/home_3d.webp" alt=""><div><b>3D map</b><span>Turn it, tap it, go into any part</span></div></a>
-    <a href="brain.html#atlas"><img src="img/home_mri.webp" alt=""><div><b>Brain MRI</b><span>51 regions per side, with a quiz</span></div></a>
-    <a href="anat.html#stem"><img src="img/home_stem.webp" alt=""><div><b>Brainstem</b><span>45 real slices, nuclei and tracts outlined</span></div></a>
+    <a href="anat.html#body"><img src="img/home_3d.webp" alt=""><div><b>3D nervous system</b><span>Turn it, tap it, go into any part</span></div></a>
+    <a href="brain.html#atlas"><img src="img/home_mri.webp" alt=""><div><b>Brain MRI atlas</b><span>51 regions per side, with a quiz</span></div></a>
+    <a href="anat.html#stem"><img src="img/home_stem.webp" alt=""><div><b>Brainstem slices</b><span>45 real slices, nuclei and tracts outlined</span></div></a>
     <a href="anat.html#cord"><img src="img/home_cord.webp" alt=""><div><b>Spinal cord</b><span>Level by level, and cut it to see what is lost</span></div></a>
     <a href="anat.html#paths"><img src="img/home_path.webp" alt=""><div><b>Pathways</b><span>Ride 11 tracts from end to end</span></div></a>
-    <a href="anat.html#phys"><img src="img/home_phys.webp" alt=""><div><b>Physiology</b><span>Fire a neuron and block its channels</span></div></a>
-  </div></section>
-<section class="sec"><h2>At the bedside</h2><p>Each one works from what the patient tells you and shows you.</p>
-  <div class="mods">
-    <a class="mod" href="stroke.html"><div class="pic"><img src="img/stroke_card.webp" alt="Real diffusion MRI of a left middle cerebral artery stroke"></div><div class="tx"><h3>Stroke localizer</h3><p>Signs to syndrome to artery. 16 cases, 8 real acute scans, an exam lab and drills.</p><span class="st" id="s1"></span></div></a>
-    <a class="mod" href="periph.html"><div class="pic" style="background:#0b0b0c"><img src="img/pn_bplexus.svg" alt="Brachial plexus" style="filter:invert(1) hue-rotate(180deg);object-fit:contain;padding:8px"></div><div class="tx"><h3>Peripheral localization</h3><p>Anterior horn, root, plexus, nerve, junction or muscle. 12 cases and nerve conduction.</p><span class="st" id="s2"></span></div></a>
-    <a class="mod" href="ms.html"><div class="pic"><img src="img/ms_card.png" alt="Real MRI with multiple sclerosis lesions"></div><div class="tx"><h3>Multiple sclerosis</h3><p>Real lesions, old against new scans, the 2024 McDonald criteria step by step, and mimics.</p></div></a>
-    <a class="mod" href="epi.html"><div class="pic"><img src="img/epi_card.png" alt="Real EEG at the start of a seizure"></div><div class="tx"><h3>Epilepsy and EEG</h3><p>From the first symptom to the lobe, a real recorded seizure, and EEG microstates.</p><span class="st" id="s4"></span></div></a>
-  </div></section>
-<section class="sec"><div class="row">
-    <a href="study.html"><b>My study</b><span id="rv">Every question you miss comes back on a spaced schedule.</span></a>
-    <a href="club.html"><b>Neurology Club</b><span>A shared case each week and a full-screen team quiz.</span></a>
+    <a href="anat.html#phys"><img src="img/home_phys.webp" alt=""><div><b>Neuron model</b><span>Fire a neuron and block its channels</span></div></a>
+    <a href="stroke.html"><img src="img/stroke_card.webp" alt=""><div><b>Stroke localizer</b><span id="s1">16 cases, 8 real scans, exam lab, drills</span></div></a>
+    <a href="ms.html"><img src="img/ms_card.png" alt=""><div><b>MS scans and criteria</b><span>Real lesions, old against new, McDonald step by step</span></div></a>
+    <a href="epi.html"><img src="img/epi_card.png" alt=""><div><b>Seizure and EEG lab</b><span>Signs to lobe, a real recorded seizure, microstates</span></div></a>
+    <a href="periph.html"><img src="img/co/os-derm.webp" alt=""><div><b>Nerve localizer</b><span id="s2">Level finder, root and nerve tables, 12 cases</span></div></a>
+    <a href="study.html"><img src="img/co/shot-review.webp" alt=""><div><b>My study</b><span id="rv">Every question you miss comes back on a schedule</span></div></a>
+    <a href="club.html"><img src="img/co/shot-club.webp" alt=""><div><b>Neurology Club</b><span>A shared case each week and a team quiz</span></div></a>
   </div></section>
 <footer>For learning only, not for clinical decisions. Sources are credited inside each module.</footer>
 <script src="ui.js"></script>
@@ -63,6 +69,8 @@ footer{max-width:1320px;margin:0 auto;padding:36px 20px 50px;color:var(--mute);f
 { const get = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }, $ = i => document.getElementById(i);
   const n = Object.keys(get('strokeloc:v1').cases || {}).length; if (n) $('s1').textContent = `${n} of 16 cases done`;
   const p = Object.keys(get('pn:v1').cases || {}).length; if (p) $('s2').textContent = `${p} of 12 cases done`;
+  const C = get('ns:course'), dn = C.done || {}; document.querySelectorAll('#crs a').forEach(a => { const t = +a.dataset.n, q = Object.keys(dn).filter(x => x.startsWith(a.dataset.k + '/')).length; if (q) { a.querySelector('.st').textContent = `${q} of ${t} lectures done`; a.querySelector('div').insertAdjacentHTML('beforeend', `<span class="bar2"><i style="width:${100 * q / t}%"></i></span>`); } });
+  if (C.at) { $('cont').href = 'course.html#' + C.at; $('cont').textContent = 'Continue where you stopped'; }
   const d = window.NSR ? NSR.due().length : 0; if (d) { $('due').hidden = false; $('due').textContent = `Review ${d} card${d > 1 ? 's' : ''}`; $('rv').textContent = `${d} card${d > 1 ? 's' : ''} due today.`; } }
 </script>
 </body>

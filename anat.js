@@ -301,5 +301,20 @@ function tools() {
   ${window.TOOLS.map(g => `<h3 style="margin:26px 0 12px;font-size:20px">${g[0]}</h3><div class="cards">${g[1].map(t => `<a class="card tool" href="${t[1]}" target="_blank" rel="noopener"><h3 style="margin:0">${esc(t[0])}</h3><p class="small" style="margin:0">${esc(t[2])}</p><span class="u">${esc(t[1].replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</span></a>`).join('')}</div>`).join('')}
   <div class="card" style="margin-top:28px"><h3>What this module is built from</h3><ul class="small tight">${window.CREDITS.map(c => `<li>${c}</li>`).join('')}</ul></div></section>`;
 }
-addEventListener('hashchange', route); route();
+/* the course pages reuse these views beside the reading */
+window.ANVIS = {
+  getBS, getCD, sliceHtml: (n, ks) => { const o = BS[n - 1], cnt = sd => o.L.filter(l => l[1] === sd && ks.includes(l[0])).length, only = sd => ks.some(k => o.L.some(l => l[0] === k && l[1] === sd) && !o.L.some(l => l[0] === k && l[1] !== sd)), sd = !ks.length ? [1] : only(1) && only(0) ? [1, 0] : only(0) ? [0] : cnt(1) >= cnt(0) ? [1] : [0]; return sliceHtml(o, ks, sd); }, cordSvg, nameOf, colOf,
+  cutHtml(seg, k) { const c = A.CORDSYN.find(x => x.k === k), all = Object.keys(A.CT), S2 = v => new Set(v[0] === '*' ? all : v), cut = {L: S2(c.L), R: S2(c.R)}, d = deficits(seg, cut); return {svg: cordSvg(seg, [], {cut}), n: c.n, d}; },
+  async scene(host, v) { /* v: {g: focus} | {ctx: [regions], c} | {path, i} */
+    const msg = document.createElement('p'); msg.className = 'glmsg'; host.appendChild(msg); const g = await stage3d(host, msg); if (!host.isConnected) return;
+    if (v.path) { const p = A.PATHS.find(x => x.k === v.path), c = A.SYS[p.s].c, s = v.s || 'L', VW = {cord: [[0, -30, -200], 620, [-1, .9, .1]], stem: [[0, -26, 0], 190, [-.9, .8, .15]], brain: [[0, -20, 5], 185, [-.75, .9, .5]]};
+      g.clear(); shell({cord: p.cam === 'cord' ? 1 : 0}); const both = p.k === 'opt' || p.k === 'aud';
+      p.trk.forEach(t => ['', '_L', '_R'].forEach(z => { if (CNS3D.man.trk[t + z]) g.lines(t + z, c, z === '_' + s || both || !z ? .15 : .04); }));
+      p.cord.forEach(x => { const cr = ['lcs', 'gr', 'cu'].includes(x); A.CT[x].i.forEach(j => { const sd = j % 2 ? 'R' : 'L'; if (cr ? sd !== s : sd === s) g.solid('c' + j, c, {transparent: true, opacity: .55}); }); });
+      const r = routeOf(p, s); if (r.length) g.route(r, c, p.st.map(x => x.z)); const w = VW[p.cam];
+      if (v.i === undefined || !g.at) g.look(w[0], w[1], w[2], 900); else { const z = p.st[v.i].z; g.look(g.at(z), z < -66 ? 74 : z < 0 ? 86 : 130, w[2], 900); g.dots && g.dots.forEach((d, j) => d.scale.setScalar(j === v.i ? 1.7 : 1)); }
+    } else if (v.ctx) { g.clear(); const on = hex(v.c || '#ffb13d'), off = hex('#5b5b63'); g.paint('cortex', l => { const r = B.regions[l]; return r && v.ctx.includes(r.n) && (!v.side || r.s === v.side) ? on : off; }); g.solid('cerebellum', '#4a4a51'); g.solid('brainstem', '#55555d'); g.look([0, -18, 12], 182, v.dir || [-1, .35, .3], 900); }
+    else setFocus(v.g);
+  }};
+if (!document.body.dataset.course) { addEventListener('hashchange', route); route(); }
 })();
