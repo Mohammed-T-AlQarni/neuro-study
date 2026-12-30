@@ -125,3 +125,11 @@ table{border-collapse:collapse;width:100%}
 .taskbar p{margin:0;flex:1;font-size:15px;line-height:1.4}.taskbar b{display:block;font-size:13px;font-weight:600;color:#55555c}.taskbar .btn{background:#0d0d0e;color:#fff;border-color:#0d0d0e;flex:none}.taskbar .x2{border:0;background:none;font-size:22px;width:40px;height:40px;cursor:pointer;color:#0d0d0e}
 body.hastask main{padding-bottom:130px}.nav a.crs{color:#fff;font-weight:650}
 @media(max-width:560px){.taskbar{flex-wrap:wrap;padding:12px 14px}.taskbar p{flex:1 0 calc(100% - 60px)}.taskbar .x2{order:2;margin-left:auto}}
+
+/* mouse or laser pointer switch */
+.ptr{position:fixed;z-index:96;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:none;gap:3px;padding:4px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);box-shadow:0 8px 28px rgba(0,0,0,.55)}
+.ptr button{width:40px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}.ptr button:hover{background:var(--s3);color:#fff}.ptr button.on{background:#fff;color:#0d0d0e}.ptr button.on[data-ptr=laser]{color:#e01226}.ptr button:focus-visible{outline:2px solid #fff;outline-offset:2px}.ptr svg{width:21px;height:21px}
+.laserc{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}.laserc[hidden]{display:none}
+html.laser,html.laser *{cursor:none!important}html.laser .ptr,html.laser .ptr *{cursor:pointer!important}
+@media(any-pointer:fine){.ptr{display:flex}main{padding-bottom:84px}.stage2{padding-bottom:76px}}
+@media(any-pointer:fine) and (max-width:1010px){body:has(.taskbar) .ptr{bottom:calc(104px + env(safe-area-inset-bottom))}}

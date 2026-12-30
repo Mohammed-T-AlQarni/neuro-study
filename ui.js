@@ -109,3 +109,47 @@
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5l-7 7 7 7M4.500 12H20"/></svg><span>Back</span>';
   btn.onclick = NB.go; document.body.prepend(btn); paint();
 })();
+
+/* ---------- mouse or laser pointer ----------
+   The switch stays on every page, above everything. With the laser on, clicks do nothing except on the switch; the wheel still works.
+   L turns the laser on and off, Esc brings the mouse back. */
+(() => {
+  const LIFE = 380, root = document.documentElement, box = document.createElement('div'), cv = document.createElement('canvas'), cx = cv.getContext('2d');
+  box.className = 'ptr'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Pointer');
+  box.innerHTML = `<button type="button" data-ptr="mouse" aria-pressed="true" aria-label="Mouse: select and press" title="Mouse (Esc)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.500 2.800v15.600l4.100-3.700 2.500 5.900 2.700-1.150-2.500-5.750h5.500z"/></svg></button><button type="button" data-ptr="laser" aria-pressed="false" aria-label="Laser pointer" title="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.500 20.500L12.500 11.500" /><circle cx="16.500" cy="7.500" r="3.400" fill="currentColor" stroke="none"/><path d="M16.500 1.300v.8M22.700 7.500h-.8M20.900 3.100l-.6.6M20.900 11.900l-.6-.6"/></svg></button>`;
+  cv.className = 'laserc'; cv.hidden = true; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv, box);
+  let on = false, pts = [], head = null, raf = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+  /* one ribbon that narrows to nothing at the old end */
+  const ribbon = (p, now, w, col) => {
+    const L = [], R = [];
+    for (let i = 0; i < p.length; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, h = w / 2 * Math.max(0, 1 - (now - p[i].t) / LIFE); L.push([p[i].x - dy / d * h, p[i].y + dx / d * h]); R.push([p[i].x + dy / d * h, p[i].y - dx / d * h]); }
+    cx.beginPath(); [...L, ...R.reverse()].forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = col; cx.fill();
+  };
+  const frame = () => {
+    raf = 0; const now = performance.now(); while (pts.length && now - pts[0].t > LIFE) pts.shift();
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight); if (!on) return;
+    if (pts.length > 1) [[17, 'rgba(255,30,45,.16)'], [10, 'rgba(255,30,45,.34)'], [5.5, 'rgba(255,45,60,.95)'], [2, 'rgba(255,215,215,.95)']].forEach(k => ribbon(pts, now, k[0], k[1]));
+    if (head) { const g = cx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 17); g.addColorStop(0, '#fff'); g.addColorStop(.17, '#ffd9d9'); g.addColorStop(.3, 'rgba(255,40,55,1)'); g.addColorStop(.48, 'rgba(255,30,45,.4)'); g.addColorStop(1, 'rgba(255,30,45,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(head.x, head.y, 17, 0, 7); cx.fill(); }
+    if (pts.length) raf = requestAnimationFrame(frame);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const set = (v, e) => {
+    on = v; root.classList.toggle('laser', on); cv.hidden = !on; pts = []; head = null; if (on) size();
+    box.querySelectorAll('button').forEach(b => { const a = (b.dataset.ptr === 'laser') === on; b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); kick();
+  };
+  const mine = e => e.target instanceof Node && box.contains(e.target);
+  box.onclick = e => { const b = e.target.closest('[data-ptr]'); if (b) { set(b.dataset.ptr === 'laser'); b.blur(); } };
+  addEventListener('pointermove', e => {
+    if (!on) return; if (mine(e)) { head = null; return kick(); }
+    const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [], now = performance.now(), n = ev.length || 1; (ev.length ? ev : [e]).forEach((q, i) => { const l = pts[pts.length - 1]; if (!l || Math.hypot(q.clientX - l.x, q.clientY - l.y) > 1.5) pts.push({x: q.clientX, y: q.clientY, t: now - (n - 1 - i)}); });
+    head = {x: e.clientX, y: e.clientY}; kick();
+  }, {capture: true, passive: true});
+  root.addEventListener('pointerleave', () => { if (on) { head = null; kick(); } });
+  ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick', 'auxclick', 'contextmenu', 'dragstart'].forEach(t => addEventListener(t, e => { if (on && !mine(e) && (e.isTrusted || t !== 'click')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || (e.target.matches && e.target.matches('input:not([type=range]):not([type=checkbox]), textarea, select, [contenteditable]'))) return;
+    if (e.key === 'l' || e.key === 'L') set(!on); else if (e.key === 'Escape' && on) { e.stopImmediatePropagation(); set(false); }
+  }, true);
+  addEventListener('resize', () => { if (on) { size(); kick(); } }); set(false);
+})();

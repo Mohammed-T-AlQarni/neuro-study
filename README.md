@@ -25,6 +25,10 @@ It is a plain static site with no build step. Open it through GitHub Pages, or s
 - Then open **My study > App** inside the installed app and press **Save everything** (about 60 MB). After that it works with no internet.
 - Progress stays on each device. **My study > Progress** has Export and Import to move it.
 
+### Mouse and laser pointer
+
+The switch at the bottom right turns the mouse into a laser pointer with a short trail, and back. Keys: **L** for the laser, **Esc** for the mouse. It shows only on devices with a mouse, trackpad or pen.
+
 ### After changing any file
 
 Run `node build-offline.js` before you commit. It updates `files.json` and the version in `sw.js`, which is how installed apps know there is something new.
