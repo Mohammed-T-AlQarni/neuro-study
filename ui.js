@@ -117,14 +117,15 @@ if (PEEKED) { document.documentElement.classList.add('peek');
 })();
 
 /* ---------- mouse or laser pointer ----------
-   The switch stays on every page, above everything. With the laser on, clicks do nothing except on the switch; the wheel still works.
+   The switch stays on every page, above everything. In laser mode the light shows only while the button is held down;
+   clicks do nothing except on the switch, and the wheel still works.
    L turns the laser on and off, Esc brings the mouse back. */
 if (!PEEKED) (() => {
   const LIFE = 380, root = document.documentElement, box = document.createElement('div'), cv = document.createElement('canvas'), cx = cv.getContext('2d');
   box.className = 'ptr'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Pointer');
   box.innerHTML = `<button type="button" data-ptr="mouse" aria-pressed="true" aria-label="Mouse: select and press" title="Mouse (Esc)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.500 2.800v15.600l4.100-3.700 2.500 5.900 2.700-1.150-2.500-5.750h5.500z"/></svg></button><button type="button" data-ptr="laser" aria-pressed="false" aria-label="Laser pointer" title="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.500 20.500L12.500 11.500" /><circle cx="16.500" cy="7.500" r="3.400" fill="currentColor" stroke="none"/><path d="M16.500 1.300v.8M22.700 7.500h-.8M20.900 3.100l-.6.6M20.900 11.900l-.6-.6"/></svg></button>`;
   cv.className = 'laserc'; cv.hidden = true; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv, box);
-  let on = false, pts = [], head = null, raf = 0, dpr = 1;
+  let on = false, held = false, pts = [], head = null, raf = 0, dpr = 1;
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
   /* one ribbon that narrows to nothing at the old end */
   const ribbon = (p, now, w, col) => {
@@ -140,18 +141,21 @@ if (!PEEKED) (() => {
     if (pts.length) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const hold = v => { held = v; root.classList.toggle('beam', v); if (!v) { head = null; kick(); } };
   const set = (v, e) => {
-    on = v; root.classList.toggle('laser', on); cv.hidden = !on; pts = []; head = null; if (on) size();
+    on = v; hold(false); root.classList.toggle('laser', on); cv.hidden = !on; pts = []; head = null; if (on) size();
     box.querySelectorAll('button').forEach(b => { const a = (b.dataset.ptr === 'laser') === on; b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); kick();
   };
   const mine = e => e.target instanceof Node && box.contains(e.target);
   box.onclick = e => { const b = e.target.closest('[data-ptr]'); if (b) { set(b.dataset.ptr === 'laser'); b.blur(); } };
   addEventListener('pointermove', e => {
-    if (!on) return; if (mine(e)) { head = null; return kick(); }
+    if (!held) return; if (!(e.buttons & 1)) return hold(false); /* let go outside the window */
     const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [], now = performance.now(), n = ev.length || 1; (ev.length ? ev : [e]).forEach((q, i) => { const l = pts[pts.length - 1]; if (!l || Math.hypot(q.clientX - l.x, q.clientY - l.y) > 1.5) pts.push({x: q.clientX, y: q.clientY, t: now - (n - 1 - i)}); });
     head = {x: e.clientX, y: e.clientY}; kick();
   }, {capture: true, passive: true});
-  root.addEventListener('pointerleave', () => { if (on) { head = null; kick(); } });
+  addEventListener('pointerdown', e => { if (!on || mine(e) || e.button !== 0 || e.pointerType === 'touch') return; hold(true); pts = [{x: e.clientX, y: e.clientY, t: performance.now()}]; head = {x: e.clientX, y: e.clientY}; kick(); }, true);
+  ['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, () => { if (held) hold(false); }, true));
+  addEventListener('touchmove', e => { if (held && e.cancelable) e.preventDefault(); }, {capture: true, passive: false}); /* a pen points instead of scrolling */
   ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick', 'auxclick', 'contextmenu', 'dragstart'].forEach(t => addEventListener(t, e => { if (on && !mine(e) && (e.isTrusted || t !== 'click')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target.matches && e.target.matches('input:not([type=range]):not([type=checkbox]), textarea, select, [contenteditable]'))) return;

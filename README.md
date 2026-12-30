@@ -27,7 +27,7 @@ It is a plain static site with no build step. Open it through GitHub Pages, or s
 
 ### Mouse and laser pointer
 
-The switch at the bottom right turns the mouse into a laser pointer with a short trail, and back. Keys: **L** for the laser, **Esc** for the mouse. It shows only on devices with a mouse, trackpad or pen.
+The switch at the bottom right turns the mouse into a laser pointer with a short trail, and back. The light shows only while you press and hold. Keys: **L** for the laser, **Esc** for the mouse. It shows only on devices with a mouse, trackpad or pen.
 
 ### After changing any file
 
