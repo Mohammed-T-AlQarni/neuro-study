@@ -2,7 +2,7 @@
 (() => {
 const A = window.ANAT, B = window.BRAIN, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const app = $('#app'), KEY = 'an:v1';
+const app = $('#app'), KEY = 'an:v1', NB = window.NSBack || {push() {}, once() {}};
 let S = {quiz: {ok: 0, n: 0}, seen: {}}; try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const sysOf = k => (A.K[k] || [0, 'other'])[1], colOf = k => A.SYS[sysOf(k)].c, nameOf = k => (A.K[k] || [A.N[k] || k])[0];
@@ -20,7 +20,7 @@ function route() {
   if (stop) { stop(); stop = null; }
   scrollTo({top: 0}); Promise.resolve(VIEWS[v](a, b)).then(r => { if (typeof r === 'function') stop = r; }).catch(e => { console.error(e); app.innerHTML = `<div class="card"><h3>This part did not load</h3><p class="mute">Check your connection and reload the page.</p></div>`; });
 }
-const setHash = h => history.replaceState(null, '', '#' + h);
+const setHash = h => history.replaceState(history.state, '', '#' + h);
 const head = (t, p, right = '') => `<div class="vh"><div><h2>${t}</h2><p class="mute" style="margin:0">${p}</p></div>${right}</div>`;
 
 /* ---------------- slice drawings (published plates with the authors' outlines) ---------------- */
@@ -101,7 +101,8 @@ async function body(foc) {
   const g = await stage3d($('#gl'), $('#glm')); if (!$('#info')) return;
   const info = $('#info'), lab = $('#lab'); let base = {};
   const tell = (h, l) => { info.innerHTML = h; lab.hidden = !l; lab.textContent = l || ''; };
-  const go = (k, ms) => { foc = k; setHash('body/' + k); $$('.foc .chip').forEach(b => b.classList.toggle('on', b.dataset.f === k)); setFocus(k); base = {}; const f = FOC.find(x => x.k === k);
+  let card3 = null; const step = f => { const o = card3, k0 = foc; NB.push(() => { if (foc !== k0 || !o) go(k0); card3 = o; if (o) o(); }); card3 = f; if (f) f(); };
+  const go = (k, ms) => { foc = k; card3 = null; setHash('body/' + k); $$('.foc .chip').forEach(b => b.classList.toggle('on', b.dataset.f === k)); setFocus(k); base = {}; const f = FOC.find(x => x.k === k);
     const more = {all: `<div class="seg"><a class="btn" href="#paths">Follow a pathway</a></div>`, brain: `<div class="legend">${Object.entries(LOBE).map(([a, c]) => `<span><i class="sw" style="background:${c}"></i>${esc(B.groups[a])}</span>`).join('')}</div><div class="seg" style="margin-top:14px"><a class="btn" href="brain.html#atlas">See it on MRI</a></div>`,
       deep: `<div class="legend">${Object.values(DEEP).map(([n, c]) => `<span><i class="sw" style="background:${c}"></i>${n.replace(' Area', '')}</span>`).join('')}</div>`,
       white: `<div class="seg">${BUND.map(([b, n, , c]) => `<button class="chip" data-b="${b}"><i class="sw" style="background:${c}"></i>${n}</button>`).join('')}</div>`,
@@ -111,8 +112,8 @@ async function body(foc) {
       cn: `<div class="legend">${[['II', '#c9a7ff', 'optic'], ['III', '#ffd166', 'oculomotor'], ['V', '#ff9e6d', 'trigeminal'], ['VII', '#8be28b', 'facial'], ['VIII', '#7fe0e6', 'vestibulocochlear']].map(([n, c, t]) => `<span><i class="sw" style="background:${c}"></i>${n} ${t}</span>`).join('')}</div>`,
       cord: `<div class="legend">${['lcs', 'gr', 'st', 'vsc'].map(x => `<span><i class="sw" style="background:${A.SYS[A.CT[x].s].c}"></i>${x === 'gr' ? 'Dorsal columns' : A.CT[x].n.replace(' (anterolateral system)', '')}</span>`).join('')}</div><div class="seg" style="margin-top:14px"><a class="btn" href="#cord">Open the slices</a></div>`}[k];
     tell(`<div class="under"><h3 style="margin-top:0">${f.n}</h3><p>${f.t}</p>${more}</div>`); };
-  const partCard = p => { const r = REGN[p]; tell(`<div class="under"><span class="pill" style="background:${STEMC[p]};color:#0b0b0c">Brainstem</span><h3>${p}</h3><dl class="kv"><dt>What is here</dt><dd>${r[0]}</dd><dt>If damaged</dt><dd>${r[1]}</dd></dl><div class="seg" style="margin-top:14px"><a class="btn" href="#stem/${r[2]}">Open its real slices</a></div></div>`, p); };
-  const regCard = (n, side) => { const d = B.info[n]; if (!d) return; tell(`<div class="under"><span class="pill">${esc(B.groups[d.g])}</span><h3>${esc(side + n.toLowerCase())}</h3><dl class="kv"><dt>Job</dt><dd>${esc(d.f)}</dd><dt>If damaged</dt><dd>${esc(d.d)}</dd><dt>Artery</dt><dd>${esc(d.a)}</dd></dl><div class="seg" style="margin-top:14px"><a class="chip" href="brain.html#atlas/${encodeURIComponent(n)}">See it on MRI</a></div></div>`, side + n.toLowerCase()); };
+  const partCard = p => step(() => { const r = REGN[p]; tell(`<div class="under"><span class="pill" style="background:${STEMC[p]};color:#0b0b0c">Brainstem</span><h3>${p}</h3><dl class="kv"><dt>What is here</dt><dd>${r[0]}</dd><dt>If damaged</dt><dd>${r[1]}</dd></dl><div class="seg" style="margin-top:14px"><a class="btn" href="#stem/${r[2]}">Open its real slices</a></div></div>`, p); });
+  const regCard = (n, side) => B.info[n] && step(() => { const d = B.info[n]; tell(`<div class="under"><span class="pill">${esc(B.groups[d.g])}</span><h3>${esc(side + n.toLowerCase())}</h3><dl class="kv"><dt>Job</dt><dd>${esc(d.f)}</dd><dt>If damaged</dt><dd>${esc(d.d)}</dd><dt>Artery</dt><dd>${esc(d.a)}</dd></dl><div class="seg" style="margin-top:14px"><a class="chip" href="brain.html#atlas/${encodeURIComponent(n)}">See it on MRI</a></div></div>`, side + n.toLowerCase()); });
   const tap = h => { if (!h) return; const side = h.mm[0] < 0 ? 'Left ' : 'Right ';
     if (h.k === 'cortex') { const r = B.regions[h.lab]; if (r) regCard(r.n, side); }
     else if (h.k === 'brainstem') partCard(stemPart(h.mm[2]));
@@ -120,10 +121,10 @@ async function body(foc) {
     else if (h.k === 'ventricles') regCard(h.mm[2] < -14 ? 'Fourth Ventricle' : Math.abs(h.mm[0]) < 5 && h.mm[2] < 12 ? 'Third Ventricle' : 'Lateral Ventricle', '');
     else if (h.k === 'chiasm') regCard('Optic Chiasm', '');
     else if (h.k === 'cord' || h.k === 'cordgm') { const z = h.mm[2], s = Object.entries(CNS3D.man.seg).find(([, [a, b]]) => z >= a - .5 && z <= b + .5); if (s) segCard(s[0]); }
-    else if (/^c\d/.test(h.k)) { const i = +h.k.slice(1), k = Object.keys(A.CT).find(x => A.CT[x].i.includes(i)); tell(`<div class="under"><span class="pill" style="background:${A.SYS[A.CT[k].s].c};color:#0b0b0c">${A.SYS[A.CT[k].s].n}</span><h3>${A.CT[k].n}</h3><p>${A.CT[k].t}</p><a class="chip" href="#cord">Open the slices</a></div>`, A.CT[k].n); }
+    else if (/^c\d/.test(h.k)) { const i = +h.k.slice(1), k = Object.keys(A.CT).find(x => A.CT[x].i.includes(i)); step(() => tell(`<div class="under"><span class="pill" style="background:${A.SYS[A.CT[k].s].c};color:#0b0b0c">${A.SYS[A.CT[k].s].n}</span><h3>${A.CT[k].n}</h3><p>${A.CT[k].t}</p><a class="chip" href="#cord">Open the slices</a></div>`, A.CT[k].n)); }
     else { const d = h.k.replace(/_[LR]$/, ''); if (DEEP[d]) regCard(DEEP[d][0], side); } };
-  const segCard = s => { const e = A.SEG[s]; tell(`<div class="under"><span class="pill">Spinal cord</span><h3>Segment ${s}</h3><dl class="kv"><dt>Moves</dt><dd>${e[0]}</dd><dt>Feels</dt><dd>${e[1]}</dd>${e[2] ? `<dt>Reflex</dt><dd>${e[2]}</dd>` : ''}</dl><div class="seg" style="margin-top:14px"><a class="btn" href="#cord/${s}">Open this slice</a></div></div>`, 'Segment ' + s); };
-  $('.foc').onclick = e => { const b = e.target.closest('[data-f]'); if (b) go(b.dataset.f); };
+  const segCard = s => step(() => { const e = A.SEG[s]; tell(`<div class="under"><span class="pill">Spinal cord</span><h3>Segment ${s}</h3><dl class="kv"><dt>Moves</dt><dd>${e[0]}</dd><dt>Feels</dt><dd>${e[1]}</dd>${e[2] ? `<dt>Reflex</dt><dd>${e[2]}</dd>` : ''}</dl><div class="seg" style="margin-top:14px"><a class="btn" href="#cord/${s}">Open this slice</a></div></div>`, 'Segment ' + s); });
+  $('.foc').onclick = e => { const b = e.target.closest('[data-f]'); if (!b || (b.dataset.f === foc && !card3)) return; const o = card3, k0 = foc; NB.push(() => { go(k0); card3 = o; if (o) o(); }); go(b.dataset.f); };
   info.onclick = e => { const b = e.target.closest('[data-b]'), p = e.target.closest('[data-p]'); if (p) return partCard(p.dataset.p);
     if (b) { const on = b.classList.contains('on'), row = BUND.find(x => x[0] === b.dataset.b); $$('[data-b]', info).forEach(x => x.classList.toggle('on', x === b && !on)); BUND.forEach(([k]) => ['', '_L', '_R'].forEach(s => { const m = cns.parts['t:' + k + s]; if (m) m.material.opacity = on ? (k === 'CC' ? .09 : .17) : k === row[0] ? .45 : .02; })); cns.redraw();
       let d = $('#bd', info); if (!d) { d = document.createElement('p'); d.id = 'bd'; d.className = 'fb'; info.firstElementChild.appendChild(d); } d.hidden = on; d.textContent = row[2]; } };
@@ -160,9 +161,10 @@ async function stem(a, b) {
     if (sel.length) { const k = sel[0], r = range(k), here = ks.includes(k), pp = pathsOf(k); top = card(k, {more: `<p class="small mute" style="margin:12px 0 0">${here ? '' : 'Not on this slice. '}Labelled on slices ${r[0]} to ${r[1]}.</p><div class="seg" style="margin-top:12px">${here ? '' : `<button class="chip" data-n="${Math.max(r[0], Math.min(r[1], n))}">Go to it</button>`}${pp.map(p => `<a class="chip" href="#paths/${p.k}">${esc(p.n)}</a>`).join('')}</div>`}); }
     side.innerHTML = top + `<div class="card"><h3>On this slice</h3>${by.map(([s, v]) => `<div class="kgrp"><p><i class="sw" style="background:${A.SYS[s].c}"></i>${A.SYS[s].n}</p><div class="seg">${v.map(k => `<button class="chip${sel.includes(k) ? ' on' : ''}" data-k="${esc(k)}">${esc(nameOf(k))}</button>`).join('')}</div></div>`).join('')}${rest.length ? `<details class="g" style="margin-top:10px"><summary>Smaller nuclei (${rest.length})</summary><div class="list">${rest.map(k => `<button class="chip" data-k="${esc(k)}">${esc(nameOf(k))}</button>`).join('')}</div></details>` : ''}</div>`;
   }
-  const setN = m => { n = Math.min(45, Math.max(1, m)); draw(); };
+  const mem = t => { const o = [n, sel, both], f = () => { halt(); qz = null; [n, sel, both] = o; draw(); }; t ? NB.once(t, f) : NB.push(f); };
+  const setN = m => { m = Math.min(45, Math.max(1, m)); if (m === n && !qz) return draw(); n = m; draw(); };
   const halt = () => { clearInterval(timer); timer = null; const p = $('#pl'); if (p) p.textContent = 'Play'; };
-  function ask(first) {
+  function ask(first) { if (first) mem();
     const lv = A.LV[Math.floor(Math.random() * A.LV.length)]; n = Math.min(lv.b, Math.max(lv.a, lv.best + Math.round(Math.random() * 2 - 1)));
     const o = BS[n - 1], pool = o.L.filter(l => l[6] && A.K[l[0]] && !['tfp', 'Pn'].includes(l[0])), k = pool[Math.floor(Math.random() * pool.length)][0]; qz = {k, done: 0}; draw();
     side.innerHTML = `<div class="quiz"><span class="pill">Quiz ${S.quiz.n ? `${S.quiz.ok} of ${S.quiz.n} right so far` : ''}</span><p class="q">Tap the ${esc(nameOf(k).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()))}</p><p class="small mute">${esc(lv.n)}. Printed names are covered. Fibre tracts are on the blue slice, nuclei on the violet one.</p><div id="qf"></div><div class="seg"><button class="chip" id="qs">Show me</button><button class="chip" id="qe">End quiz</button></div></div>`;
@@ -171,14 +173,14 @@ async function stem(a, b) {
   const reveal = (ok, k2) => { if (qz.done) return; qz.done = 1; S.quiz.n++; if (ok) S.quiz.ok++; save(); const k = qz.k; $$(`.rg[data-k="${CSS.escape(k)}"]`, sl).forEach(e => e.classList.add('on')); $$('.cov', sl).forEach(e => e.remove());
     if (!ok) window.NSR && NSR.add({m: 'Anatomy', q: `Brainstem: what does the ${nameOf(k)} do, and what if it is damaged?`, a: A.K[k][2], why: 'If damaged: ' + A.K[k][3]});
     $('#qf').innerHTML = `<div class="fb"><b>${ok ? 'Right.' : k2 ? `That is the ${esc(nameOf(k2))}.` : 'Here it is.'}</b> ${esc(A.K[k][2])} If damaged: ${esc(A.K[k][3])}</div><button class="btn" id="qn" style="margin:12px 0">Next</button>`; $('#qs').hidden = true; };
-  sl.onclick = e => { const r = e.target.closest('.rg'); if (!r) return; const k = r.dataset.k; if (qz) { reveal(k === qz.k, k); return; } sel = sel.includes(k) ? [] : [k]; draw(); };
-  sl.addEventListener('wheel', e => { if (!e.ctrlKey && Math.abs(e.deltaY) > 20 && !qz && e.shiftKey) { e.preventDefault(); setN(n + Math.sign(e.deltaY)); } }, {passive: false});
-  side.onclick = e => { const k = e.target.closest('[data-k]'), m = e.target.closest('[data-n]'); if (m) return setN(+m.dataset.n); if (e.target.id === 'qn') return ask(); if (e.target.id === 'qs') return reveal(false); if (e.target.id === 'qe') { qz = null; return draw(); } if (k) { sel = sel.includes(k.dataset.k) ? [] : [k.dataset.k]; draw(); } };
-  $('#lvl').onclick = e => { const x = e.target.closest('[data-i]'); if (x) { halt(); qz = null; setN(A.LV[x.dataset.i].best); } };
-  rg.oninput = () => { halt(); qz = null; setN(+rg.value); }; $('#pv').onclick = () => { halt(); qz = null; setN(n - 1); }; $('#nx').onclick = () => { halt(); qz = null; setN(n + 1); };
-  $('#pl').onclick = () => { if (timer) return halt(); qz = null; if (n === 45) n = 1; $('#pl').textContent = 'Pause'; timer = setInterval(() => { if (n >= 45) return halt(); setN(n + 1); }, 750); };
-  $('#bt').onclick = () => { both = !both; draw(); }; $('#cl').onclick = () => { sel = []; qz = null; draw(); }; $('#qz').onclick = () => { halt(); ask(1); };
-  const key = e => { if (/INPUT|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); qz = null; setN(n + (e.key === 'ArrowDown' ? 1 : -1)); } };
+  sl.onclick = e => { const r = e.target.closest('.rg'); if (!r) return; const k = r.dataset.k; if (qz) { reveal(k === qz.k, k); return; } mem(); sel = sel.includes(k) ? [] : [k]; draw(); };
+  sl.addEventListener('wheel', e => { if (!e.ctrlKey && Math.abs(e.deltaY) > 20 && !qz && e.shiftKey) { e.preventDefault(); mem('s'); setN(n + Math.sign(e.deltaY)); } }, {passive: false});
+  side.onclick = e => { const k = e.target.closest('[data-k]'), m = e.target.closest('[data-n]'); if (m) { mem(); return setN(+m.dataset.n); } if (e.target.id === 'qn') return ask(); if (e.target.id === 'qs') return reveal(false); if (e.target.id === 'qe') { qz = null; return draw(); } if (k) { mem(); sel = sel.includes(k.dataset.k) ? [] : [k.dataset.k]; draw(); } };
+  $('#lvl').onclick = e => { const x = e.target.closest('[data-i]'); if (x) { mem(); halt(); qz = null; setN(A.LV[x.dataset.i].best); } };
+  rg.oninput = () => { mem('s'); halt(); qz = null; setN(+rg.value); }; $('#pv').onclick = () => { if (n > 1) mem(); halt(); qz = null; setN(n - 1); }; $('#nx').onclick = () => { if (n < 45) mem(); halt(); qz = null; setN(n + 1); };
+  $('#pl').onclick = () => { if (timer) return halt(); mem(); qz = null; if (n === 45) n = 1; $('#pl').textContent = 'Pause'; timer = setInterval(() => { if (n >= 45) return halt(); setN(n + 1); }, 750); };
+  $('#bt').onclick = () => { mem(); both = !both; draw(); }; $('#cl').onclick = () => { if (sel.length || qz) mem(); sel = []; qz = null; draw(); }; $('#qz').onclick = () => { halt(); ask(1); };
+  const key = e => { if (/INPUT|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mem('k'); qz = null; setN(n + (e.key === 'ArrowDown' ? 1 : -1)); } };
   addEventListener('keydown', key); draw(); seen('stem');
   return () => { halt(); removeEventListener('keydown', key); };
 }
@@ -225,12 +227,13 @@ async function cord(a) {
     else { const d = deficits(seg, cut), empty = !cut.L.size && !cut.R.size, li = v => v.length ? `<ul class="tight">${v.map(([s, t]) => `<li><i class="sw" style="background:${A.SYS[s].c}"></i>${t}</li>`).join('')}</ul>` : '<p class="small mute" style="margin:0">Normal</p>', syn = A.CORDSYN.find(x => x.k === cut.name);
       side.innerHTML = empty ? `<div class="under"><h3 style="margin-top:0">Tap regions to cut them</h3><p style="margin:0">Each tap destroys one region on one side. Or start from a known syndrome under the picture.</p></div>` + ctx : `<div class="under"><span class="pill">Lesion at ${seg}</span><h3>${syn ? syn.n : 'What the patient loses'}</h3><div class="lr"><div><h4>Right side of the body</h4>${li(d.out.R)}</div><div><h4>Left side of the body</h4>${li(d.out.L)}</div></div>${d.all.map(x => `<p class="fb">${x}</p>`).join('')}${syn ? `<p class="small mute" style="margin:12px 0 0">Seen in: ${syn.why}</p>` : ''}</div>`; }
   }
-  cs.onclick = e => { const p = e.target.closest('.cr'); if (!p) return; const {k, s} = p.dataset; if (mode === 'cut') { cut.name = null; cut[s].has(k) ? cut[s].delete(k) : cut[s].add(k); } else sel = Array.isArray(sel) && sel.length === 1 && sel[0] === k ? '*' : [k]; draw(); };
-  $('#sag').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { seg = b.dataset.s; if (cut.name === 'hemi' || cut.name === 'all') fill(cut.name); draw(); } };
+  const mem = () => { const o = [seg, sel, mode, {L: new Set(cut.L), R: new Set(cut.R), name: cut.name}]; NB.push(() => { [seg, sel, mode, cut] = o; $$('.bigtog button').forEach(x => x.classList.toggle('on', x.dataset.m === mode)); draw(); }); };
+  cs.onclick = e => { const p = e.target.closest('.cr'); if (!p) return; mem(); const {k, s} = p.dataset; if (mode === 'cut') { cut.name = null; cut[s].has(k) ? cut[s].delete(k) : cut[s].add(k); } else sel = Array.isArray(sel) && sel.length === 1 && sel[0] === k ? '*' : [k]; draw(); };
+  $('#sag').onclick = e => { const b = e.target.closest('[data-s]'); if (b && b.dataset.s !== seg) { mem(); seg = b.dataset.s; if (cut.name === 'hemi' || cut.name === 'all') fill(cut.name); draw(); } };
   const fill = k => { const y = A.CORDSYN.find(x => x.k === k), low = CSEG.indexOf(seg) > CSEG.indexOf('T6'); cut = {L: new Set(), R: new Set(), name: y ? k : null}; if (y) for (const s of ['L', 'R']) (y[s][0] === '*' ? CORDK : y[s]).forEach(x => { if (!(x === 'cu' && low)) cut[s].add(x); }); };
-  $('#cc').onclick = e => { const y = e.target.closest('[data-y]'), q = e.target.closest('[data-a]'); if (y) { fill(y.dataset.y); draw(); } if (q) { const v = q.dataset.a; sel = v === '*' ? '*' : v === '0' ? [] : CORDK.filter(k => A.CT[k].d === v); draw(); } };
-  side.onclick = e => { const k = e.target.closest('[data-k]'); if (k) { sel = Array.isArray(sel) && sel.length === 1 && sel[0] === k.dataset.k ? '*' : [k.dataset.k]; draw(); } };
-  $('.bigtog').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; mode = b.dataset.m; $$('.bigtog button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+  $('#cc').onclick = e => { const y = e.target.closest('[data-y]'), q = e.target.closest('[data-a]'); if (y || q) mem(); if (y) { fill(y.dataset.y); draw(); } if (q) { const v = q.dataset.a; sel = v === '*' ? '*' : v === '0' ? [] : CORDK.filter(k => A.CT[k].d === v); draw(); } };
+  side.onclick = e => { const k = e.target.closest('[data-k]'); if (k) { mem(); sel = Array.isArray(sel) && sel.length === 1 && sel[0] === k.dataset.k ? '*' : [k.dataset.k]; draw(); } };
+  $('.bigtog').onclick = e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === mode) return; mem(); mode = b.dataset.m; $$('.bigtog button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
   $('#extra').innerHTML = `<h2 style="margin-top:44px">Real slices, up close</h2><div class="cards"><article class="card"><div class="lumb"><img src="img/an/lumbar.webp" alt="Human spinal cord slices L1 to S2 at 4.7 tesla" loading="lazy"></div><h3 style="margin-top:14px">L1 to S2 at 4.7 tesla</h3><p class="small" style="margin:0">Human cord after death. Watch the grey matter swell for the leg muscles and the white rim thin out as tracts run dry.</p><p class="src" style="margin:8px 0 0">Toossi et al. 2021, Sci Rep 11:1955, CC BY 4.0.</p></article>
   <article class="card"><img src="img/an/cordhist.webp" alt="Stained cross-section of the spinal cord" loading="lazy" style="background:#fff;border-radius:8px"><h3 style="margin-top:14px">Under the microscope</h3><p class="small" style="margin:0">White matter stains dark because of myelin; the grey H is pale. The thin posterior horns almost reach the surface, the anterior horns are blunt.</p><p class="src" style="margin:8px 0 0">OpenStax Anatomy and Physiology, Fig. 13.13, CC BY 4.0. Micrograph from the University of Michigan.</p></article>
   <article class="card"><h3>Cord level is not bone level</h3><p class="small">The cord stops at about the L1 to L2 vertebra, so segments sit higher than the bones with the same number.</p><table class="ttable"><tr><th>Vertebra</th><th>Cord segment behind it</th></tr>${VERT.map(([v, c]) => `<tr><td>${v}</td><td>${c}</td></tr>`).join('')}</table><p class="src" style="margin:8px 0 0">Read from the PAM50 vertebral and spinal level maps.</p></article></div>`;
@@ -281,9 +284,10 @@ async function paths(k) {
   }
   function cam(ms) { if (!cns) return; const v = VW[p.cam]; if (i < 0 || !cns.at) return cns.look(v[0], v[1], v[2], ms); const q = cns.at(p.st[i].z); cns.pan(q, p.st[i].z < -66 ? 74 : p.st[i].z < 0 ? 86 : 130, ms); cns.dots && cns.dots.forEach((d, j) => d.scale.setScalar(j === i ? 1.7 : 1)); }
   const pickP = q => { p = q; i = -1; setHash('paths/' + p.k); $$('#pl .chip').forEach(b => b.classList.toggle('on', b.dataset.p === p.k)); text(); scene(); cam(900); seen('p:' + p.k); };
-  $('#pl').onclick = e => { const b = e.target.closest('[data-p]'); if (b) pickP(A.PATHS.find(x => x.k === b.dataset.p)); };
-  side.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const j = +b.dataset.i; i = j === i ? -1 : j; text(); cam(); const l = $('#lab'); l.hidden = i < 0; if (i >= 0) { l.textContent = p.st[i].n; const li = $$('.stn li', side)[i]; if (innerWidth < 900) return; li.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } };
-  $('#fit').onclick = () => { i = -1; text(); cam(); $('#lab').hidden = true; }; $('#sd').onclick = () => { s = s === 'L' ? 'R' : 'L'; scene(); cam(0); }; $('#pp').onclick = e => { playing = !playing; cns && cns.play(playing); e.target.textContent = playing ? 'Pause signal' : 'Run signal'; };
+  const goI = j => { i = j; text(); cam(); const l = $('#lab'); l.hidden = i < 0; if (i >= 0) l.textContent = p.st[i].n; }, mem = () => { const o = [p, i]; NB.push(() => { if (p !== o[0]) pickP(o[0]); goI(o[1]); }); };
+  $('#pl').onclick = e => { const b = e.target.closest('[data-p]'); if (b && b.dataset.p !== p.k) mem(), $('#lab').hidden = true, pickP(A.PATHS.find(x => x.k === b.dataset.p)); };
+  side.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const j = +b.dataset.i; mem(); goI(j === i ? -1 : j); if (i >= 0) { const li = $$('.stn li', side)[i]; if (innerWidth < 900) return; li.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } };
+  $('#fit').onclick = () => { if (i >= 0) mem(); i = -1; text(); cam(); $('#lab').hidden = true; }; $('#sd').onclick = () => { const f = () => { s = s === 'L' ? 'R' : 'L'; scene(); cam(0); }; f(); NB.push(f); }; $('#pp').onclick = e => { playing = !playing; cns && cns.play(playing); e.target.textContent = playing ? 'Pause signal' : 'Run signal'; };
   $$('#pl .chip').forEach(b => b.classList.toggle('on', b.dataset.p === p.k)); text();
   await stage3d($('#gl'), $('#glm')); if (!$('#side')) return; pickP(p);
 }

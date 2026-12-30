@@ -18,7 +18,7 @@ const PAD = 3;
 const st = {plane: 0, labels: true, op: 0.45, iso: null, head3d: false, quiz: null, score: {ok: 0, n: 0}};
 
 /* ---------------- router ---------------- */
-const app = $('#app');
+const app = $('#app'), NB = window.NSBack || {push() {}, quiet: f => f()};
 function route() {
   if (location.hash === '#tools') return location.replace('anat.html#tools');
   const r = (location.hash || '#atlas').slice(1).split('/')[0];
@@ -62,11 +62,11 @@ function atlas() {
   app.replaceChildren(v);
   drawGroups(''); drawQuiz();
   $('#q', v).oninput = e => drawGroups(e.target.value.trim().toLowerCase());
-  $('#groups', v).onclick = e => { const b = e.target.closest('[data-n]'); if (b) selectName(b.dataset.n); };
+  $('#groups', v).onclick = e => { const b = e.target.closest('[data-n]'); if (!b || !nv) return; const mm = nv.frac2mm(nv.scene.crosshairPos), t = $('#mlab').textContent, on = document.querySelector('#groups [data-n].on'); NB.push(() => { moveTo([mm[0], mm[1], mm[2]], t); document.querySelectorAll('#groups [data-n]').forEach(x => x.classList.toggle('on', x === on)); }); selectName(b.dataset.n); };
   $('#planes', v).onclick = e => { const b = e.target.closest('[data-k]'); if (!b || !nv) return; v.querySelectorAll('#planes .chip').forEach(c => c.classList.toggle('on', c === b)); st.plane = +b.dataset.k; nv.setSliceType(st.plane); show3dControls(); applyOverlay(); };
   $('#lbl', v).onclick = e => { st.labels = !st.labels; e.target.classList.toggle('on', st.labels); e.target.textContent = st.labels ? 'Colours on' : 'Colours off'; applyOverlay(); };
   $('#op', v).oninput = e => { st.op = e.target.value / 100; applyOverlay(); };
-  $('#iso', v).onclick = () => { st.iso = null; setLut(); $('#iso', v).hidden = true; };
+  $('#iso', v).onclick = () => { const o = st.iso; NB.push(() => { st.iso = o; setLut(); $('#iso').hidden = !o; }); st.iso = null; setLut(); $('#iso', v).hidden = true; };
   $('#h3', v).onclick = e => { st.head3d = !st.head3d; e.target.textContent = st.head3d ? 'Brain only' : 'Show the head'; applyOverlay(); };
   $('#cut', v).onclick = e => { const on = e.target.classList.toggle('on'); e.target.textContent = on ? 'Close the cut' : 'Cut open'; if (on) nv.setClipPlane([0.0, 270, 0]); else nv.setClipPlane([2, 0, 0]); };
   startViewer();
@@ -149,7 +149,7 @@ function report(force) {
   <dl class="kv"><dt>Job</dt><dd>${esc(inf.f)}</dd><dt>If damaged</dt><dd>${esc(inf.d)}</dd><dt>Artery</dt><dd>${esc(inf.a)}</dd></dl>
   <div class="ctl"><button class="chip" data-iso="${esc(r.n)}">Show only this</button></div>`;
   u.classList.remove('flash'); void u.offsetWidth; u.classList.add('flash');
-  u.querySelector('[data-iso]').onclick = e => { st.iso = e.target.dataset.iso; setLut(); $('#iso').hidden = false; };
+  u.querySelector('[data-iso]').onclick = e => { const o = st.iso; NB.push(() => { st.iso = o; setLut(); $('#iso').hidden = !o; }); st.iso = e.target.dataset.iso; setLut(); $('#iso').hidden = false; };
 }
 function selectName(n, side) {
   const hits = byName(n); if (!hits.length) return;
@@ -171,7 +171,7 @@ const QPOOL = NAMES.filter(n => !['Cerebellum White Matter', 'Inferior Lateral V
 function drawQuiz() {
   const z = $('#quiz'); if (!z) return;
   const s = st.score;
-  if (!st.quiz) { z.innerHTML = `<span class="pill">Quiz</span><div class="q">Find it on the MRI</div><p class="small mute" style="margin:0 0 10px">You get a region name. Move the cross onto it in any plane, then press Check. Colours switch off so it is a real test.</p><button class="btn" id="qgo">Start</button>${s.n ? `<span class="small mute" style="margin-left:10px">${s.ok} of ${s.n} so far</span>` : ''}`; $('#qgo').onclick = newQ; return; }
+  if (!st.quiz) { z.innerHTML = `<span class="pill">Quiz</span><div class="q">Find it on the MRI</div><p class="small mute" style="margin:0 0 10px">You get a region name. Move the cross onto it in any plane, then press Check. Colours switch off so it is a real test.</p><button class="btn" id="qgo">Start</button>${s.n ? `<span class="small mute" style="margin-left:10px">${s.ok} of ${s.n} so far</span>` : ''}`; $('#qgo').onclick = () => { if (nv) NB.push(() => { const b = $('#qend'); if (b) b.click(); }); newQ(); }; return; }
   const q = st.quiz;
   z.innerHTML = `<span class="pill">Find · ${s.ok} of ${s.n}</span><div class="q">${esc(q.n)}</div><p class="small mute" style="margin:0 0 10px">Either side counts. Hint: ${esc(B.groups[B.info[q.n].g])}.</p>
   <div class="ctl"><button class="btn" id="qck">Check</button><button class="chip" id="qsk">Show me</button><button class="chip" id="qend">Stop</button></div><div id="qfb"></div>`;

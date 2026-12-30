@@ -27,7 +27,7 @@ function pool() {
   return P;
 }
 const POOL = pool();
-const app = $('#app');
+const app = $('#app'), NB = window.NSBack || {push() {}, depth: () => 0, trim() {}};
 function route() {
   const k = ['week', 'quiz'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'week';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
@@ -44,7 +44,7 @@ function week(v) {
   <div class="card quizc"><span class="pill">${esc(c.mod)} · ${esc(c.title)}</span><p style="font-size:18px;margin:10px 0">${esc(c.story)}</p><h3>${esc(c.q)}</h3>
   <p class="small mute" style="margin:0 0 8px">Tap an option for each vote in the room.</p><div class="choice" id="wv">${c.opts.map(o => `<button data-o="${esc(o)}">${esc(o)} <span class="small mute" data-c></span></button>`).join('')}</div>
   <div class="ctl"><button class="btn" id="wr">Reveal answer</button><button class="chip" id="wcopy">Copy case text</button></div><div id="wfb"></div></div>`;
-  $('#wp').onclick = () => { wkOff--; route(); }; $('#wn').onclick = () => { wkOff++; route(); };
+  const goW = d => { NB.push(() => { wkOff -= d; route(); }); wkOff += d; route(); }; $('#wp').onclick = () => goW(-1); $('#wn').onclick = () => goW(1);
   $('#wv').onclick = e => { const b = e.target.closest('[data-o]'); if (!b || $('#wfb').dataset.done) return; tally[b.dataset.o] = (tally[b.dataset.o] || 0) + 1; $('[data-c]', b).textContent = `· ${tally[b.dataset.o]}`; };
   $('#wr').onclick = () => { $('#wfb').dataset.done = 1; v.querySelectorAll('#wv [data-o]').forEach(x => x.classList.toggle('right', x.dataset.o === c.a)); $('#wfb').innerHTML = `<div class="fb"><b>${esc(c.a)}.</b> ${esc(c.why)}</div>`; };
   $('#wcopy').onclick = async () => { const txt = `Neuro study, case of the week ${w}/${y} (${c.mod})\n\n${c.story}\n\n${c.q}\n${c.opts.map((o, i) => `${'ABCD'[i]}. ${o}`).join('\n')}`; try { await navigator.clipboard.writeText(txt); $('#wcopy').textContent = 'Copied'; } catch (e) { $('#wcopy').textContent = 'Copy not allowed here'; } };
@@ -61,16 +61,17 @@ function quiz(v) {
   </div><div class="ctl" style="margin-top:16px"><button class="btn" id="qgo">Start on full screen</button></div>
   <p class="small mute">Keys while presenting: Space reveals, → next question, Esc ends.</p>`;
   $('#qm').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; Q.mods.has(b.dataset.m) ? Q.mods.delete(b.dataset.m) : Q.mods.add(b.dataset.m); if (!Q.mods.size) Q.mods.add(b.dataset.m); route(); };
-  v.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { Q.n = Math.max(3, Math.min(30, Q.n + (b.dataset.n === '+' ? 1 : -1))); $('#qn').textContent = Q.n; });
-  v.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { Q.secs = Math.max(10, Math.min(180, Q.secs + (b.dataset.s === '+' ? 15 : -15))); $('#qs').textContent = Q.secs; });
+  v.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const o = Q.n; NB.push(() => { Q.n = o; $('#qn').textContent = o; }); Q.n = Math.max(3, Math.min(30, Q.n + (b.dataset.n === '+' ? 1 : -1))); $('#qn').textContent = Q.n; });
+  v.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const o = Q.secs; NB.push(() => { Q.secs = o; $('#qs').textContent = o; }); Q.secs = Math.max(10, Math.min(180, Q.secs + (b.dataset.s === '+' ? 15 : -15))); $('#qs').textContent = Q.secs; });
   $('#qgo').onclick = () => { Q.teams = $('#qt').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 6); if (!Q.teams.length) Q.teams = ['Room']; present(); };
 }
 function present() {
   const qs = shuffle(POOL.filter(p => Q.mods.has(p.mod))).slice(0, Q.n), score = Object.fromEntries(Q.teams.map(t => [t, 0]));
   let i = 0, timer = null, left = 0, shown = false;
   const st = document.createElement('div'); st.className = 'stage2'; document.body.appendChild(st);
-  try { st.requestFullscreen && st.requestFullscreen().catch(() => {}); } catch (e) {}
-  const end = () => { clearInterval(timer); document.removeEventListener('keydown', key); try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} st.remove(); };
+  try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+  const base = NB.depth(), end = () => { NB.trim(base); clearInterval(timer); document.removeEventListener('keydown', key); try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} st.remove(); };
+  NB.push(() => end()); const fwd = () => { if (i >= qs.length) return; NB.push(() => { i--; draw(); }); i++; draw(); };
   const teams = () => `<div class="teams">${Q.teams.map(t => `<div class="team"><b>${esc(t)}</b><span class="timer" style="font-size:28px">${score[t]}</span><button class="chip" data-t="${esc(t)}" data-d="1">+1</button><button class="chip" data-t="${esc(t)}" data-d="-1">−1</button></div>`).join('')}</div>`;
   const draw = () => {
     clearInterval(timer);
@@ -86,10 +87,10 @@ function present() {
   const reveal = () => { if (shown || i >= qs.length) return; shown = true; clearInterval(timer); const c = qs[i]; st.querySelectorAll('[data-o]').forEach(x => x.classList.toggle('right', x.dataset.o === c.a)); $('#pfb', st).innerHTML = `<div class="fb" style="font-size:clamp(16px,1.8vw,22px)"><b>${esc(c.a)}.</b> ${esc(c.why)}</div>`; };
   const bind = () => {
     const e1 = $('#pend', st); if (e1) e1.onclick = end;
-    const r = $('#prev', st); if (r) r.onclick = reveal; const n = $('#pnext', st); if (n) n.onclick = () => { i++; draw(); };
+    const r = $('#prev', st); if (r) r.onclick = reveal; const n = $('#pnext', st); if (n) n.onclick = fwd;
     st.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { score[b.dataset.t] += +b.dataset.d; st.querySelectorAll('.team').forEach((el, k) => { el.querySelector('.timer').textContent = score[Q.teams[k]]; }); });
   };
-  const key = e => { if (e.key === 'Escape') end(); else if (e.key === ' ') { e.preventDefault(); reveal(); } else if (e.key === 'ArrowRight') { i++; draw(); } };
+  const key = e => { if (e.key === 'Escape') end(); else if (e.key === ' ') { e.preventDefault(); reveal(); } else if (e.key === 'ArrowRight') fwd(); };
   document.addEventListener('keydown', key);
   draw();
 }

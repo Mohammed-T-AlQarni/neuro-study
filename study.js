@@ -45,22 +45,60 @@ function progress(v) {
     ['Epilepsy', 'epi.html', [['Semiology cases', Object.keys(ep.cases || {}).length, 5]], ''],
   ];
   const by = {}; cards.forEach(c => { by[c.m] = (by[c.m] || 0) + 1; });
-  v.innerHTML = `<div class="vh"><div><h2>Progress</h2><p class="mute" style="margin:0;max-width:720px">Saved in this browser only. MS and the brain MRI quiz keep no score, but their misses still go to Review.</p></div></div>
+  v.innerHTML = `<div class="vh"><div><h2>Progress</h2><p class="mute" style="margin:0;max-width:720px">Saved on this device only. MS and the brain MRI quiz keep no score, but their misses still go to Review.</p></div></div>
   <div class="cards">${rows.map(([n, href, items, extra]) => `<a class="card tool" href="${href}" style="text-decoration:none;color:inherit"><h3 style="margin:0">${esc(n)}</h3>${items.map(([l, a, b]) => `<div><div class="small" style="display:flex;justify-content:space-between"><span>${esc(l)}</span><span>${a} of ${b}</span></div><div class="bar"><i style="width:${Math.min(100, 100 * a / b)}%"></i></div></div>`).join('')}${extra ? `<p class="small mute" style="margin:0">${esc(extra)}</p>` : ''}</a>`).join('')}
-  <div class="card"><h3>Review cards by module</h3>${Object.keys(by).length ? Object.entries(by).map(([m, n]) => `<p class="small" style="margin:0 0 4px">${esc(m)}: ${n}</p>`).join('') : '<p class="small mute" style="margin:0">None yet.</p>'}<p class="small" style="margin:8px 0 0">${NSR.due().length} due now.</p></div></div>`;
+  <div class="card"><h3>Review cards by module</h3>${Object.keys(by).length ? Object.entries(by).map(([m, n]) => `<p class="small" style="margin:0 0 4px">${esc(m)}: ${n}</p>`).join('') : '<p class="small mute" style="margin:0">None yet.</p>'}<p class="small" style="margin:8px 0 0">${NSR.due().length} due now.</p></div>
+  <div class="card lc"><h3>Move progress to another device</h3><p class="small" style="margin:0">Export a small file here, send it to the other device and import it there. Importing adds to what is already on the device.</p><div class="ctl" style="margin:0"><button class="btn" id="pex">Export</button><button class="btn ghost" id="pim">Import</button><input type="file" id="pif" accept=".json,application/json" hidden></div><p class="small mute" id="pmsg" style="margin:0" aria-live="polite"></p></div></div>`;
+  const say = t => { $('#pmsg').textContent = t; };
+  $('#pex').onclick = async () => say(await exportP()); $('#pim').onclick = () => $('#pif').click();
+  $('#pif').onchange = async e => { const f = e.target.files[0]; if (!f) return; const r = await importP(f); if (r === 'ok') { route(); $('#pmsg').textContent = 'Progress imported.'; } else say(r); };
 }
 
+/* ---------- progress file: move between devices ---------- */
+const KEYS = ['ns:course', 'ns:review', 'strokeloc:v1', 'pn:v1', 'epi:v1', 'an:v1'];
+const exportP = async () => {
+  const d = {app: 'neuro-study', v: 1, saved: new Date().toISOString(), data: {}}; KEYS.forEach(k => { const x = localStorage.getItem(k); if (x) d.data[k] = JSON.parse(x); });
+  const name = `neuro-study-progress-${d.saved.slice(0, 10)}.json`, file = new File([JSON.stringify(d)], name, {type: 'application/json'}), touch = matchMedia('(pointer:coarse)').matches;
+  try { if (touch && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'Neuro study progress'}); return 'Progress file shared.'; } } catch (e) { if (e.name === 'AbortError') return 'Cancelled.'; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return `Saved as ${name}.`;
+};
+/* joining keeps the best of both devices, so importing never loses work */
+const join = (a, b) => { if (a === undefined || a === null) return b; if (b === undefined || b === null) return a; if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b); if (typeof a === 'boolean') return a || b; if (Array.isArray(a) || typeof a !== 'object' || typeof b !== 'object') return a; const o = {...a}; for (const k of Object.keys(b)) o[k] = join(a[k], b[k]); return o; };
+const joinCards = (a, b) => { const m = new Map((a || []).map(c => [c.id, c])); for (const c of b || []) { if (!c || typeof c.id !== 'string' || typeof c.q !== 'string' || typeof c.a !== 'string') continue; const o = m.get(c.id); if (!o || (c.due || 0) > (o.due || 0)) m.set(c.id, {id: c.id, m: String(c.m || ''), q: c.q, a: c.a, why: String(c.why || ''), box: +c.box || 0, due: +c.due || 0, added: +c.added || 0, lapses: +c.lapses || 0}); } return [...m.values()]; };
+const importP = async file => {
+  let d; try { d = JSON.parse(await file.text()); } catch (e) { return 'That file could not be read.'; }
+  if (!d || d.app !== 'neuro-study' || typeof d.data !== 'object') return 'That is not a Neuro study progress file.';
+  let n = 0; for (const k of KEYS) { const b = d.data[k]; if (!b || typeof b !== 'object') continue; let a = null; try { a = JSON.parse(localStorage.getItem(k)); } catch (e) {} 
+    let r; if (k === 'ns:review') r = joinCards(a, Array.isArray(b) ? b : []); else { r = join(a || {}, b); if (k === 'ns:course' && a) for (const l of Object.keys(b.done || {})) { const x = (a.done || {})[l], y = b.done[l]; if (x && y) r.done[l] = (y.n ? y.ok / y.n : -1) > (x.n ? x.ok / x.n : -1) ? y : x; } }
+    localStorage.setItem(k, JSON.stringify(r)); n++; }
+  return n ? 'ok' : 'That file holds no progress.';
+};
+
+/* ---------- install and offline ---------- */
+const MEDIA = 'neurostudy-media', mb = b => (b / 1048576).toFixed(b < 1e7 ? 1 : 0) + ' MB';
+async function offState() { const f = await (await fetch('files.json')).json(), have = new Map(); const c = await caches.open(MEDIA); (await c.keys()).forEach(r => have.set(decodeURIComponent(new URL(r.url).pathname), 1)); const base = new URL('./', location.href).pathname; const miss = f.media.filter(x => !have.has(decodeURIComponent(base) + x[0])); return {f, c, miss, size: miss.reduce((a, x) => a + x[1], 0)}; }
 function offline(v) {
-  v.innerHTML = `<div class="vh"><div><h2>Use it offline</h2><p class="mute" style="margin:0;max-width:720px">Installed from GitHub Pages, the site works without internet: pages are saved straight away, and each scan, EEG or image is saved the first time you open it.</p></div></div>
+  const app1 = matchMedia('(display-mode: standalone)').matches || navigator.standalone, can = 'serviceWorker' in navigator && 'caches' in window && window.self === window.top && (location.protocol === 'https:' || location.hostname === 'localhost');
+  v.innerHTML = `<div class="vh"><div><h2>Use it as an app</h2><p class="mute" style="margin:0;max-width:720px">${app1 ? 'You are in the installed app.' : 'Install it once and it gets its own icon and window.'} Save everything and it also works with no internet.</p></div></div>
   <div class="cards">
-    <div class="card lc"><h3>Install now</h3><p class="small" style="margin:0" id="instx">Your browser has not offered an install button on this page yet.</p><div class="ctl" style="margin:0"><button class="btn" id="inst" hidden>Install Neuro study</button></div></div>
-    <div class="card lc"><h3>iPhone or iPad (Safari)</h3><ul><li>Open the site in Safari.</li><li>Tap the Share button, then <b>Add to Home Screen</b>.</li><li>Open it from the new icon: it runs full screen.</li></ul></div>
-    <div class="card lc"><h3>Android or desktop Chrome</h3><ul><li>Open the site in Chrome.</li><li>Use the install icon in the address bar, or the menu, then <b>Install app</b>.</li><li>Open each module once while online so its scans are saved.</li></ul></div>
-    <div class="card lc"><h3>Good to know</h3><ul><li>Offline saving only works on the GitHub Pages address (or a local server), not inside a preview frame.</li><li>Progress and review cards stay in the browser you used; clearing site data removes them.</li></ul></div>
+    <div class="card lc"><h3>Save everything for offline</h3><p style="margin:0" id="offx">Checking what is saved.</p><div class="bar" id="offb" hidden><i style="width:0"></i></div><div class="ctl" style="margin:0"><button class="btn" id="off" hidden>Save everything</button></div></div>
+    ${app1 ? '' : `<div class="card lc"><h3>On a PC or Mac</h3><p class="small" style="margin:0" id="instx">In Chrome or Edge, press the install icon at the right end of the address bar, then <b>Install</b>.</p><div class="ctl" style="margin:0"><button class="btn" id="inst" hidden>Install Neuro study</button></div></div>
+    <div class="card lc"><h3>On an iPad or iPhone</h3><ol style="margin:0;padding-left:18px"><li>Open the site in Safari.</li><li>Tap Share, then <b>Add to Home Screen</b>.</li><li>Open it from the new icon, come back to this page and press <b>Save everything</b> there. The app keeps its own copy, separate from Safari.</li></ol></div>
+    <div class="card lc"><h3>On Android</h3><p class="small" style="margin:0">Open the site in Chrome, then the menu, then <b>Install app</b>.</p></div>`}
+    <div class="card lc"><h3>Your progress</h3><p class="small" style="margin:0">Each device keeps its own. To move it, use <a href="#progress">Export and Import</a>.</p></div>
   </div>`;
-  const show = () => { if (window.NSInstall) { $('#inst').hidden = false; $('#instx').textContent = 'This browser can install the site as an app.'; } };
+  const tx = $('#offx'), bt = $('#off'), bar = $('#offb');
+  const look = async () => { try { const s = await offState(); if (!s.miss.length) { tx.innerHTML = '<b>Everything is saved.</b> It works with no internet on this device.'; bt.hidden = true; bar.hidden = true; } else { const part = s.miss.length < s.f.media.length; tx.textContent = part ? `${s.f.media.length - s.miss.length} of ${s.f.media.length} files saved. ${mb(s.size)} left.` : `Lectures and pages are saved already. Scans, 3D models and pictures are ${mb(s.size)}.`; bt.textContent = part ? 'Save the rest' : 'Save everything'; bt.hidden = false; } } catch (e) { tx.textContent = 'Could not check. Connect to the internet and reload this page.'; } };
+  if (!can) tx.textContent = 'This works on your GitHub Pages address, not in a preview or from a file on disk.'; else navigator.serviceWorker.ready.then(look);
+  bt.onclick = async () => {
+    bt.disabled = true; bar.hidden = false; try { navigator.storage && navigator.storage.persist && await navigator.storage.persist(); } catch (e) {}
+    const s = await offState(), all = s.size, q = [...s.miss]; let got = 0, bad = 0;
+    const work = async () => { for (let x; (x = q.shift());) { try { const r = await fetch(x[0], {cache: 'no-cache'}); if (!r.ok) throw 0; await s.c.put(x[0], r); } catch (e) { bad++; if (e && e.name === 'QuotaExceededError') { q.length = 0; tx.textContent = 'This device has no room left for the rest.'; return; } } got += x[1]; if (tx.isConnected) { bar.firstElementChild.style.width = 100 * got / all + '%'; tx.textContent = `Saving ${mb(got)} of ${mb(all)}. Keep this page open.`; } } };
+    await Promise.all(Array.from({length: 6}, work)); bt.disabled = false; if (!bad) try { localStorage.setItem('ns:off', '1'); } catch (e) {} await look(); if (bad && tx.isConnected) tx.textContent += ` ${bad} files did not download. Press the button to try them again.`;
+  };
+  const show = () => { if (window.NSInstall && $('#inst')) { $('#inst').hidden = false; $('#instx').textContent = 'Press the button, then Install.'; } };
   show(); document.addEventListener('ns-installable', show);
-  $('#inst').onclick = async () => { if (!window.NSInstall) return; window.NSInstall.prompt(); await window.NSInstall.userChoice; window.NSInstall = null; $('#inst').hidden = true; $('#instx').textContent = 'Done.'; };
+  if ($('#inst')) $('#inst').onclick = async () => { if (!window.NSInstall) return; window.NSInstall.prompt(); const r = await window.NSInstall.userChoice; window.NSInstall = null; $('#inst').hidden = true; $('#instx').textContent = r.outcome === 'accepted' ? 'Installed. Open it from its icon.' : 'Not installed. Reload this page to try again.'; };
 }
 route();
 })();

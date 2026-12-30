@@ -48,7 +48,8 @@ async function show(host, v, live) { /* live: this is the step being read, so it
     fr.classList.add('g3'); src = '3D model from real MRI: ICBM 2009c, PAM50 and HCP1065 tractography (CC BY-SA 4.0). Drag to turn.'; put(); if (!live) return; const t = ++turn; await new Promise(r => setTimeout(r, 60)); if (t !== turn || host.dataset.k !== me) return; await ANVIS.scene(fr, v);
   } catch (e) { console.error(e); fr.className = 'fr'; fr.innerHTML = '<p class="mute" style="padding:20px">This picture did not load. The text still works; reload to try again.</p>'; put(); }
 }
-const go = t => { try { sessionStorage.setItem('ns:lesson', JSON.stringify({f: t.h.split('#')[0], h: 'course.html' + location.hash.split('@')[0] + '@' + (t.i ?? 0), t: t.l || 'Your lesson', d: t.d || ''})); } catch (e) {} location.href = t.h; };
+const setStep = i => { try { history.replaceState(history.state, '', '#' + location.hash.slice(1).split('@')[0] + '@' + i); } catch (e) {} };
+const go = t => { if (t.i !== undefined) setStep(t.i); try { sessionStorage.setItem('ns:lesson', JSON.stringify({i: window.NSBack ? NSBack.index() : null, f: t.h.split('#')[0], h: 'course.html' + location.hash.split('@')[0] + '@' + (t.i ?? 0), t: t.l || 'Your lesson', d: t.d || ''})); } catch (e) {} location.href = t.h; };
 
 /* ---------- pages ---------- */
 const all = c => c.units.flatMap(u => u.l);
@@ -74,7 +75,7 @@ function lesson(k, c, n, at) {
   const vis = $('.vis'), els = $$('.stp'); let cur = -1;
   const vOf = i => { for (let j = i; j >= 0; j--) if (l.s[j].v) return l.s[j].v; return null; }, tk = v => v && v.tool ? Object.assign({}, v, {tool: Object.assign({l: l.t}, v.tool)}) : v;
   const is3 = v => v && (v.g || v.path || v.ctx);
-  const activate = i => { if (i === cur) return; const old = cur; cur = i; if (narrow.matches) { const v = l.s[i].v; if (is3(v)) show($('.slot', els[i]), v, true); } else { const v = vOf(i); if (old < 0 || v !== vOf(old)) show(vis, tk(v), true); } };
+  const activate = i => { if (i === cur) return; const old = cur; cur = i; if (old >= 0) setStep(i); if (narrow.matches) { const v = l.s[i].v; if (is3(v)) show($('.slot', els[i]), v, true); } else { const v = vOf(i); if (old < 0 || v !== vOf(old)) show(vis, tk(v), true); } };
   const fill = () => { if (narrow.matches) els.forEach((e, i) => { const v = l.s[i].v; if (v) show($('.slot', e), tk(v), false); }); };
   if (obs) obs.disconnect(); const seen = new Map();
   obs = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting ? e.boundingClientRect.top : null)); const vis2 = els.filter(e => seen.get(e) !== null && seen.get(e) !== undefined); if (vis2.length) activate(+vis2[vis2.length - 1].dataset.i); }, {rootMargin: '-30% 0px -55% 0px'});

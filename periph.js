@@ -9,7 +9,7 @@ let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e)
 S.cases = S.cases || {}; S.missed = S.missed || [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const LV = id => P.levels.find(l => l.id === id);
-const app = $('#app');
+const app = $('#app'), NB = window.NSBack || {push() {}};
 function route() {
   const k = ['where', 'atlas', 'cases', 'ncs', 'drills'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'where';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
@@ -56,7 +56,7 @@ function where(v) {
   </div>
   <h3 style="margin-top:8px">The seven levels</h3><div class="ladder" id="lad"></div>
   <div class="card" style="margin-top:16px;overflow-x:auto"><h3>Upper vs lower motor neuron</h3><table class="ttable"><thead><tr><th></th><th>Upper (brain, cord)</th><th>Lower (anterior horn to nerve)</th></tr></thead><tbody>${P.umn.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
-  v.querySelectorAll('.opt').forEach(b => b.onclick = () => { F[b.dataset.f] = b.dataset.id; syncF(); });
+  v.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (F[b.dataset.f] === b.dataset.id) return; const o = {...F}; NB.push(() => { F = o; syncF(); }); F[b.dataset.f] = b.dataset.id; syncF(); });
   drawLadder(); syncF();
 }
 function syncF() {
@@ -72,7 +72,7 @@ function syncF() {
 function drawLadder() {
   const L = $('#lad'); if (!L) return;
   L.innerHTML = P.levels.map(l => `<button class="rung ${l.id === openLv ? 'on' : ''}" data-l="${l.id}"><b>${esc(l.n)}</b><span class="small">${l.id === openLv ? `<b>Weakness:</b> ${esc(l.w)}<br><b>Sensation:</b> ${esc(l.s)}<br><b>Reflexes:</b> ${esc(l.r)}<br><b>Clues:</b> ${esc(l.x)}<br><b>Tests:</b> ${esc(l.ncs)}<br><b>Examples:</b> ${esc(l.e)}` : esc(l.w)}</span></button>`).join('');
-  L.onclick = e => { const b = e.target.closest('[data-l]'); if (b) { openLv = b.dataset.l; drawLadder(); } };
+  L.onclick = e => { const b = e.target.closest('[data-l]'); if (b && b.dataset.l !== openLv) { const o = openLv; NB.push(() => { openLv = o; drawLadder(); }); openLv = b.dataset.l; drawLadder(); } };
 }
 
 /* ---------- Roots and nerves ---------- */
@@ -88,12 +88,13 @@ function atlas(v) {
 
 /* ---------- Cases ---------- */
 let ci = 0;
+const goC = i => { const o = ci; NB.push(() => { ci = o; route(); }); ci = i; route(); };
 function cases(v) {
   const done = Object.keys(S.cases).length, ok = Object.values(S.cases).filter(x => x === 2).length;
   v.innerHTML = `<div class="vh"><div><h2>Bedside cases</h2><p class="mute" style="margin:0;max-width:720px">Read the story, choose the level, then see which structure and why. ${done ? `${ok} of ${done} done right on this device.` : ''}</p></div>
   <div class="seg" id="cl">${P.cases.map((c, i) => `<button class="chip ${i === ci ? 'on' : ''}" data-i="${i}">${i + 1}${S.cases[i] === 2 ? ' ✓' : ''}</button>`).join('')}</div></div>
   <div class="card quizc" id="cbox"></div>`;
-  v.querySelector('#cl').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { ci = +b.dataset.i; route(); } };
+  v.querySelector('#cl').onclick = e => { const b = e.target.closest('[data-i]'); if (b && +b.dataset.i !== ci) goC(+b.dataset.i); };
   const c = P.cases[ci], box = $('#cbox');
   box.innerHTML = `<span class="pill">Case ${ci + 1} · ${esc(c.t)}</span><p class="q">${esc(c.s)}</p><h3 style="margin:4px 0 10px">Which level?</h3><div class="choice" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${P.levels.map(l => `<button data-o="${l.id}">${esc(l.n)}</button>`).join('')}</div><div id="cfb"></div>`;
   let done1 = false;
@@ -103,7 +104,7 @@ function cases(v) {
     box.querySelectorAll('[data-o]').forEach(x => x.classList.toggle('right', x.dataset.o === c.a)); if (!right) b.classList.add('wrong');
     S.cases[ci] = right ? 2 : 1; if (!right) { window.NSR && NSR.add({m: 'Peripheral', q: c.s, a: c.which, why: c.why}); } save();
     $('#cfb').innerHTML = `<div class="fb">${right ? '<b style="color:var(--ok)">Right level.</b> ' : `<b>Level: ${esc(LV(c.a).n)}.</b> `}<br><b>${esc(c.which)}.</b> ${esc(c.why)}</div><div class="ctl">${ci < P.cases.length - 1 ? '<button class="btn" id="cn">Next case</button>' : ''}</div>`;
-    const n = $('#cn'); if (n) n.onclick = () => { ci++; route(); };
+    const n = $('#cn'); if (n) n.onclick = () => goC(ci + 1);
   };
 }
 
@@ -118,7 +119,7 @@ function ncs(v) {
 function drawN() {
   const c = P.ncsCases[nOrder[ni % nOrder.length]];
   const others = shuffle(P.ncsCases.filter(x => x !== c).map(x => x.a)).slice(0, 3);
-  quiz($('#nq'), c.s, shuffle([c.a, ...others]), c.a, c.why, () => { ni++; drawN(); }, `Read the report · ${ni % nOrder.length + 1} of ${nOrder.length}`);
+  quiz($('#nq'), c.s, shuffle([c.a, ...others]), c.a, c.why, () => { NB.push(() => { ni--; drawN(); }); ni++; drawN(); }, `Read the report · ${ni % nOrder.length + 1} of ${nOrder.length}`);
 }
 
 /* ---------- Drills ---------- */
@@ -127,7 +128,7 @@ function makeDrill() {
   const qs = [];
   for (const r of shuffle(P.roots).slice(0, 5)) { const opts = shuffle([r.r, ...shuffle(P.roots.filter(x => x.r !== r.r && x.r[0] === r.r[0])).slice(0, 3).map(x => x.r)]); qs.push({q: `Which root? ${r.m}. Reflex: ${r.x}. Skin: ${r.s}.`, opts, a: r.r, why: `${r.r}: ${r.m}.`}); }
   for (const n of shuffle(P.nerves).slice(0, 5)) { const opts = shuffle([n.n, ...shuffle(P.nerves.filter(x => x !== n)).slice(0, 3).map(x => x.n)]); qs.push({q: `Which nerve? ${n.t}.`, opts, a: n.n, why: `${n.n} (${n.root}): ${n.site}.`}); }
-  return {qs: shuffle(qs), i: 0, ok: 0};
+  return {qs: shuffle(qs), i: 0, r: []};
 }
 function drills(v) {
   if (!dr || dr.i >= dr.qs.length) dr = dr && dr.i >= dr.qs.length ? dr : makeDrill();
@@ -136,9 +137,9 @@ function drills(v) {
 }
 function drawD() {
   const box = $('#dq');
-  if (dr.i >= dr.qs.length) { box.innerHTML = `<span class="pill">Round done</span><div class="q">${dr.ok} of ${dr.qs.length}</div><div class="ctl"><button class="btn" id="dnew">New round</button></div>`; $('#dnew').onclick = () => { dr = makeDrill(); drawD(); }; return; }
+  if (dr.i >= dr.qs.length) { box.innerHTML = `<span class="pill">Round done</span><div class="q">${dr.r.filter(Boolean).length} of ${dr.qs.length}</div><div class="ctl"><button class="btn" id="dnew">New round</button></div>`; $('#dnew').onclick = () => { const o = dr; NB.push(() => { dr = o; drawD(); }); dr = makeDrill(); drawD(); }; return; }
   const q = dr.qs[dr.i];
-  quiz(box, q.q, q.opts, q.a, q.why, right => { if (right) dr.ok++; dr.i++; drawD(); }, `Question ${dr.i + 1} of ${dr.qs.length} · ${dr.ok} right`);
+  quiz(box, q.q, q.opts, q.a, q.why, right => { dr.r[dr.i] = right; NB.push(() => { dr.i--; drawD(); }); dr.i++; drawD(); }, `Question ${dr.i + 1} of ${dr.qs.length} · ${dr.r.filter(Boolean).length} right`);
 }
 
 route();

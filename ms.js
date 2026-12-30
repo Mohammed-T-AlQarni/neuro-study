@@ -8,7 +8,7 @@ const fetchB64 = async (url, onp) => { const res = await fetch(url); if (!res.ok
 const LOCS = ['pv', 'jc', 'it', 'dw'], LV = {pv: 1, jc: 2, it: 3, dw: 4}, VL = {1: 'pv', 2: 'jc', 3: 'it', 4: 'dw'};
 const PAD = 3; /* see brain.js: keeps label 0 transparent in NiiVue's colour table */
 
-const app = $('#app');
+const app = $('#app'), NB = window.NSBack || {push() {}};
 function route() {
   const k = ['mri', 'compare', 'cord', 'criteria', 'mimics', 'learn'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'mri';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
@@ -100,6 +100,7 @@ function jump(k) {
   const list = SC[st.scan].les.filter(l => l.c === k);
   const u = $('#under');
   if (!list.length) { u.innerHTML = `<span class="pill">${esc(M.loc[k].n)}</span><h3>None on this scan</h3><p class="small" style="margin:0">${k === 'it' ? 'No brainstem or cerebellar lesions were marked here, so this location does not count for this person.' : 'No lesion of this kind was marked on this scan.'}</p>`; return; }
+  { const m = nv.frac2mm(nv.scene.crosshairPos), o = [m[0], m[1], m[2]]; NB.push(() => { st.idx[k]--; moveTo(o); }); }
   st.idx[k] = (st.idx[k] + 1) % list.length;
   moveTo(list[st.idx[k]].mm);
 }
@@ -147,7 +148,7 @@ function compare() {
   $('#flick', v).onclick = e => { if (cs.flick) { clearInterval(cs.flick); cs.flick = null; e.target.classList.remove('on'); e.target.textContent = 'Flicker'; } else { cs.flick = setInterval(() => setWhen(cs.when === 1 ? 2 : 1), 700); e.target.classList.add('on'); e.target.textContent = 'Stop flicker'; } };
   $('#planes2', v).onclick = e => { const b = e.target.closest('[data-k]'); if (!b || !nv2) return; v.querySelectorAll('#planes2 .chip').forEach(c => c.classList.toggle('on', c === b)); nv2.setSliceType(+b.dataset.k); };
   $('#rev', v).onclick = e => { cs.reveal = !cs.reveal; e.target.classList.toggle('on', cs.reveal); e.target.textContent = cs.reveal ? 'Hide expert marks' : 'Reveal expert marks'; chgOverlay(); };
-  $('#nxt', v).onclick = () => { const L = PR[cs.pair].les; if (!L.length || !nv2) return; cs.idx = (cs.idx + 1) % L.length; const l = L[cs.idx]; if (!cs.reveal) $('#rev').click(); moveTo2(l.mm); $('#cinfo').textContent = `Change ${cs.idx + 1} of ${L.length}: ${l.t === 'grow' ? 'brighter on the new scan (new or enlarging lesion)' : 'marked change that is not brighter now (often a lesion shrinking as it heals)'}, about ${l.vol >= 1000 ? (l.vol / 1000).toFixed(1) + ' mL' : l.vol + ' mm³'}.`; };
+  $('#nxt', v).onclick = () => { const L = PR[cs.pair].les; if (!L.length || !nv2) return; { const m = nv2.frac2mm(nv2.scene.crosshairPos), o = [m[0], m[1], m[2]], i0 = cs.idx, r0 = cs.reveal, t0 = $('#cinfo').textContent; NB.push(() => { cs.idx = i0; moveTo2(o); $('#cinfo').textContent = t0; if (cs.reveal !== r0) $('#rev').click(); }); } cs.idx = (cs.idx + 1) % L.length; const l = L[cs.idx]; if (!cs.reveal) $('#rev').click(); moveTo2(l.mm); $('#cinfo').textContent = `Change ${cs.idx + 1} of ${L.length}: ${l.t === 'grow' ? 'brighter on the new scan (new or enlarging lesion)' : 'marked change that is not brighter now (often a lesion shrinking as it heals)'}, about ${l.vol >= 1000 ? (l.vol / 1000).toFixed(1) + ' mL' : l.vol + ' mm³'}.`; };
   drawPair();
   loadScript('lib/niivue.umd.js').then(async () => {
     nv2 = new niivue.Niivue({backColor: [0, 0, 0, 1], crosshairColor: [0.95, 0.95, 0.95, 0.9], crosshairWidth: 0.4, crosshairGap: 12, isResizeCanvas: true, isRadiologicalConvention: true});
@@ -176,7 +177,7 @@ function chgAt(mm) {
 }
 function mark() {
   if (!nv2) return;
-  const mm = nv2.frac2mm(nv2.scene.crosshairPos), p = PR[cs.pair], hit = chgAt(mm);
+  const mm = nv2.frac2mm(nv2.scene.crosshairPos), p = PR[cs.pair], hit = chgAt(mm); { const o = new Set(cs.found), h = $('#mfb') ? $('#mfb').innerHTML : ''; NB.push(() => { cs.found = o; drawHunt(); if ($('#mfb')) $('#mfb').innerHTML = h; }); }
   let msg;
   if (hit === 1) {
     const i = p.les.findIndex(l => l.t === 'grow' && Math.hypot(...l.mm.map((c, j) => c - mm[j])) < 25 && !cs.found.has(l.mm.join()));
@@ -250,7 +251,7 @@ function drawCq() {
     if (!right && window.NSR) NSR.add({m: 'MS', q: q.s, a: q.a, why: q.why});
     $('.pill', box).textContent = `Which disease? · ${cqS.ok} of ${cqS.n}`;
     $('#cfb').innerHTML = `<div class="fb">${right ? '<b style="color:var(--ok)">Right.</b> ' : `<b>It's ${esc(q.a)}.</b> `}${esc(q.why)}</div><div class="ctl"><button class="btn" id="cnext">Next</button></div>`;
-    $('#cnext').onclick = () => { cqI++; drawCq(); };
+    $('#cnext').onclick = () => { NB.push(() => { cqI--; box.dataset.done = ''; drawCq(); }); cqI++; drawCq(); };
   };
 }
 
@@ -307,7 +308,9 @@ function criteria() {
   sync();
 }
 function opt(p, kind, g) { return `<button class="opt ${kind}" data-g="${g}" data-id="${p.id}"><span class="box"></span><span><b>${esc(p.n)}</b>${p.d ? `<small>${esc(p.d)}</small>` : ''}</span></button>`; }
+const memW = () => { const o = {pres: W.pres, pl: [...W.pl], sc2: W.sc2, ex: [...W.ex], flags: [...W.flags], pc: W.pc}; NB.push(() => { if (o.pc === null) { W.pc = null; $('#pcbox').innerHTML = ''; document.querySelectorAll('.pcase').forEach(b => b.classList.remove('on')); } else if (o.pc !== W.pc) loadCase(o.pc, 1); W.pres = o.pres; W.sc2 = o.sc2; W.pl = new Set(o.pl); W.ex = new Set(o.ex); W.flags = new Set(o.flags); sync(); }); };
 function toggle(g, id) {
+  if (g === 'pres' && W.pres === id) return; memW();
   if (g === 'pres') W.pres = id;
   else if (g === 'sc2') W.sc2 = !W.sc2;
   else { const s = W[g]; s.has(id) ? s.delete(id) : s.add(id); }
@@ -331,15 +334,16 @@ function sync() {
   document.querySelectorAll('[data-row]').forEach(tr => tr.classList.toggle('hit', tr.dataset.row === r.row));
   if (W.pc !== null) caseCheck(false);
 }
-function loadCase(i) {
+function loadCase(i, quiet) {
+  if (!quiet) memW();
   W.pc = i; W.pres = null; W.pl.clear(); W.ex.clear(); W.flags.clear(); W.sc2 = false;
   document.querySelectorAll('.pcase').forEach(b => b.classList.toggle('on', +b.dataset.p === i));
   const p = M.practice[i];
   $('#pcbox').innerHTML = `<div class="rule" style="margin-top:12px"><b>${esc(p.t)}.</b> ${esc(p.s)}<div class="ctl"><button class="btn" id="pcheck">Check my answer</button><button class="chip" id="pshow">Show me</button></div><div id="pfb"></div></div>`;
   $('#pcheck').onclick = () => caseCheck(true);
-  $('#pshow').onclick = () => { const s = p.set; W.pres = s.pres; s.pl.forEach(x => W.pl.add(x)); (s.ex || []).forEach(x => W.ex.add(x)); (s.flags || []).forEach(x => W.flags.add(x)); W.sc2 = !!s.sc2; sync(); caseCheck(true); };
+  $('#pshow').onclick = () => { memW(); const s = p.set; W.pres = s.pres; s.pl.forEach(x => W.pl.add(x)); (s.ex || []).forEach(x => W.ex.add(x)); (s.flags || []).forEach(x => W.flags.add(x)); W.sc2 = !!s.sc2; sync(); caseCheck(true); };
   sync();
-  $('#pcbox').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  if (!quiet) $('#pcbox').scrollIntoView({behavior: 'smooth', block: 'nearest'});
 }
 function caseCheck(show) {
   const p = M.practice[W.pc], s = p.set, fb = $('#pfb'); if (!fb || (!show && !fb.dataset.shown)) return;
@@ -382,7 +386,7 @@ function drawSpot() {
     if (!right && window.NSR) NSR.add({m: 'MS', q: q.s, a: q.a, why: q.why});
     $('.pill', box).textContent = `Spot the mimic · ${spotScore.ok} of ${spotScore.n}`;
     $('#sfb').innerHTML = `<div class="fb">${right ? '<b style="color:var(--ok)">Right.</b> ' : `<b>It's ${esc(q.a)}.</b> `}${esc(q.why)}</div><div class="ctl"><button class="btn" id="snext">Next case</button></div>`;
-    $('#snext').onclick = () => { spotI++; drawSpot(); };
+    $('#snext').onclick = () => { NB.push(() => { spotI--; box.dataset.done = ''; drawSpot(); }); spotI++; drawSpot(); };
   };
 }
 

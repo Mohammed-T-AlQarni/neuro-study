@@ -7,7 +7,7 @@ const KEY = 'epi:v1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 S.missed = S.missed || []; S.cases = S.cases || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const app = $('#app');
+const app = $('#app'), NB = window.NSBack || {push() {}, once() {}, skip() {}};
 function route() {
   const k = ['semio', 'eeg', 'syn', 'micro'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'semio';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === k));
@@ -52,6 +52,7 @@ function drawSc() {
   const opts = [...new Set(Object.keys(E.lobes).filter(k => k !== 'hyp'))];
   box.innerHTML = `<span class="pill">Case ${sci % E.semioCases.length + 1} of ${E.semioCases.length}</span><p class="q">${esc(c.s)}</p><h3 style="margin:4px 0 8px">Lobe</h3><div class="choice" id="cl">${opts.map(k => `<button data-l="${k}">${esc(E.lobes[k])}</button>`).join('')}</div><h3 style="margin:12px 0 8px">Side</h3><div class="choice" id="cs"><button data-s="left">Left</button><button data-s="right">Right</button></div><div id="sfb"></div>`;
   let L = null, Sd = null;
+  const undoPick = (a, set) => { if (L || Sd) NB[(a === 'l' ? L : Sd) ? 'push' : 'skip'](back(a, a === 'l' ? L : Sd, set)); else NB.push(back(a, null, set)); }, back = (a, old, set) => () => { set(old); box.querySelectorAll(`[data-${a}]`).forEach(x => x.classList.toggle('on', x.dataset[a] === old)); };
   const check = () => {
     if (!L || !Sd) return;
     const ok = L === c.lobe && Sd === c.side;
@@ -60,10 +61,10 @@ function drawSc() {
     if (!ok) { window.NSR && NSR.add({m: 'Epilepsy', q: c.s, a: `${E.lobes[c.lobe]}, ${c.side}`, why: c.why}); }
     S.cases[sci % E.semioCases.length] = ok ? 2 : 1; save();
     $('#sfb').innerHTML = `<div class="fb">${ok ? '<b style="color:var(--ok)">Right.</b> ' : `<b>${esc(E.lobes[c.lobe])}, ${c.side}.</b> `}${esc(c.why)}</div><div class="ctl"><button class="btn" id="snx">Next case</button></div>`;
-    $('#snx').onclick = () => { sci++; drawSc(); };
+    $('#snx').onclick = () => { NB.push(() => { sci--; drawSc(); }); sci++; drawSc(); };
   };
-  $('#cl').onclick = e => { const b = e.target.closest('[data-l]'); if (!b || $('#snx')) return; L = b.dataset.l; box.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x === b)); check(); };
-  $('#cs').onclick = e => { const b = e.target.closest('[data-s]'); if (!b || $('#snx')) return; Sd = b.dataset.s; box.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('on', x === b)); check(); };
+  $('#cl').onclick = e => { const b = e.target.closest('[data-l]'); if (!b || $('#snx') || b.dataset.l === L) return; undoPick('l', x => { L = x; }); L = b.dataset.l; box.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x === b)); check(); };
+  $('#cs').onclick = e => { const b = e.target.closest('[data-s]'); if (!b || $('#snx') || b.dataset.s === Sd) return; undoPick('s', x => { Sd = x; }); Sd = b.dataset.s; box.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('on', x === b)); check(); };
 }
 
 /* ---------- Real EEG viewer ---------- */
@@ -78,15 +79,16 @@ function eeg(v) {
   v.innerHTML = `<div class="vh"><div><h2>Real EEG</h2><p class="mute" style="margin:0;max-width:720px">Three real scalp recordings in a longitudinal bipolar ("double banana") montage, filtered 1–40 Hz. Drag the slider or use the buttons to page through time.</p></div>
   <div class="seg" id="recs">${Object.entries(REC).map(([k, n]) => `<button class="chip ${k === ev.rec ? 'on' : ''}" data-r="${k}">${n}</button>`).join('')}</div></div>
   <div class="card" style="padding:12px"><canvas class="eegc" id="ec"></canvas>
-    <div class="ctl"><button class="chip" id="eb">◀ Back</button><input type="range" id="et" min="0" max="10" step="0.5" value="0" style="flex:1;accent-color:#fff" aria-label="Time"><button class="chip" id="ef">Forward ▶</button><button class="chip" id="eg1">Gain −</button><button class="chip" id="eg2">Gain +</button><button class="chip" id="ew">Window ${ev.win} s</button></div>
+    <div class="ctl"><button class="chip" id="eb">◀ Earlier</button><input type="range" id="et" min="0" max="10" step="0.5" value="0" style="flex:1;accent-color:#fff" aria-label="Time"><button class="chip" id="ef">Later ▶</button><button class="chip" id="eg1">Gain −</button><button class="chip" id="eg2">Gain +</button><button class="chip" id="ew">Window ${ev.win} s</button></div>
     <p class="small" id="enote" style="margin:10px 4px 0"></p></div>
   <h3 style="margin-top:16px">Reading EEG</h3><div class="cards">${E.eegLearn.map(c => `<article class="card lc"><h3>${esc(c.t)}</h3><ul>${c.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
   <div class="card" style="margin-top:16px"><h3>Sources</h3><ul class="small" style="margin:0;padding-left:18px">${E.sources.map(s => `<li style="margin-bottom:6px"><a href="${s.u}" target="_blank" rel="noopener">${esc(s.r)}</a></li>`).join('')}</ul></div>`;
-  v.querySelector('#recs').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; ev.rec = b.dataset.r; ev.t = ev.rec === 'seizure' ? 15 : 0; v.querySelectorAll('#recs .chip').forEach(c => c.classList.toggle('on', c === b)); drawE(); };
-  $('#et').oninput = e => { ev.t = +e.target.value; drawE(false); };
-  $('#eb').onclick = () => { ev.t = Math.max(0, ev.t - ev.win / 2); drawE(); }; $('#ef').onclick = () => { ev.t += ev.win / 2; drawE(); };
-  $('#eg1').onclick = () => { ev.gain /= 1.4; drawE(); }; $('#eg2').onclick = () => { ev.gain *= 1.4; drawE(); };
-  $('#ew').onclick = e => { ev.win = ev.win === 10 ? 5 : ev.win === 5 ? 20 : 10; e.target.textContent = `Window ${ev.win} s`; drawE(); };
+  v.querySelector('#recs').onclick = e => { const b = e.target.closest('[data-r]'); if (!b || b.dataset.r === ev.rec) return; mem(); ev.rec = b.dataset.r; ev.t = ev.rec === 'seizure' ? 15 : 0; v.querySelectorAll('#recs .chip').forEach(c => c.classList.toggle('on', c === b)); drawE(); };
+  const mem = t => { const o = {...ev}, f = () => { Object.assign(ev, o); v.querySelectorAll('#recs .chip').forEach(c => c.classList.toggle('on', c.dataset.r === ev.rec)); $('#ew').textContent = `Window ${ev.win} s`; drawE(); }; t ? NB.once(t, f) : NB.push(f); };
+  $('#et').oninput = e => { mem('s'); ev.t = +e.target.value; drawE(false); };
+  $('#eb').onclick = () => { mem(); ev.t = Math.max(0, ev.t - ev.win / 2); drawE(); }; $('#ef').onclick = () => { mem(); ev.t += ev.win / 2; drawE(); };
+  $('#eg1').onclick = () => { mem(); ev.gain /= 1.4; drawE(); }; $('#eg2').onclick = () => { mem(); ev.gain *= 1.4; drawE(); };
+  $('#ew').onclick = e => { mem(); ev.win = ev.win === 10 ? 5 : ev.win === 5 ? 20 : 10; e.target.textContent = `Window ${ev.win} s`; drawE(); };
   window.addEventListener('resize', () => drawE(false));
   (segs ? Promise.resolve() : getJSON('data/eeg_segments.json').then(d => { segs = d; })).then(() => { if (ev.rec === 'seizure' && !ev.t) ev.t = 15; drawE(); });
 }

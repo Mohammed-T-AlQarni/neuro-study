@@ -34,8 +34,10 @@ const toastEl = $('#toast'); let tT;
 const toast = m => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => toastEl.classList.remove('show'), 1700); };
 
 const sheet = $('#sheet'), sheetBg = $('#sheetBg'), sheetBody = $('#sheetBody');
-const openSheet = html => { sheetBody.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add('open'); sheetBg.classList.add('open'); };
-const closeSheet = () => { sheet.classList.remove('open'); sheetBg.classList.remove('open'); };
+const NB = window.NSBack || {push() {}, depth: () => 0, trim() {}};
+let shAgain = null, shBase = 0;
+const openSheet = (html, again) => { if (sheet.classList.contains('open')) { const o = shAgain; if (o) NB.push(o); } else { shBase = NB.depth(); NB.push(closeSheet); } shAgain = again || null; sheetBody.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add('open'); sheetBg.classList.add('open'); };
+const closeSheet = () => { if (sheet.classList.contains('open')) NB.trim(shBase); shAgain = null; sheet.classList.remove('open'); sheetBg.classList.remove('open'); };
 sheetBg.onclick = closeSheet; $('#sheetX').onclick = closeSheet;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
@@ -45,7 +47,7 @@ const animateRings = () => requestAnimationFrame(() => requestAnimationFrame(() 
 /* ---------- depth switch ---------- */
 const depthEl = $('#depth'), pill = $('#pill');
 const placePill = () => { const b = depthEl.querySelector(`[data-lv="${S.depth}"]`); depthEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; };
-depthEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.depth = +b.dataset.lv; save(); placePill(); toast(`${LVN[S.depth]} depth`); render(); });
+depthEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || +b.dataset.lv === S.depth) return; const set = d => { S.depth = d; save(); placePill(); toast(`${LVN[S.depth]} depth`); render(); }, o = S.depth; closeSheet(); NB.push(() => set(o)); set(+b.dataset.lv); });
 addEventListener('resize', placePill);
 
 /* =====================================================================
@@ -78,6 +80,10 @@ let P = null;            // active case player state
 let DR = null;           // active drill round
 let nv = null;           // NiiVue instance
 
+/* everything a view can change, so Back can restore it */
+const cp = x => x ? structuredClone(x) : x;
+function step() { const o = {P: cp(P), DR: cp(DR), mapView, mapSel: cp(mapSel), bsLevel, bsMode, bsSel: cp(bsSel), synTab, synGrp, exTab, scn: {i: SCN.i, seq: SCN.seq, guess: SCN.guess, side: SCN.side, shown: SCN.shown}, hints: {...hints}, nih: {...nih}};
+  NB.push(() => { P = o.P; DR = o.DR; mapView = o.mapView; mapSel = o.mapSel; bsLevel = o.bsLevel; bsMode = o.bsMode; bsSel = o.bsSel; synTab = o.synTab; synGrp = o.synGrp; exTab = o.exTab; hints = o.hints; nih = o.nih; Object.assign(SCN, o.scn); pending = {}; render(); }); }
 function render() {
   const r = (location.hash || '#home').slice(1).split('-')[0];
   const f = routes[r] || home;
@@ -129,7 +135,7 @@ function map(v) {
   <div class="vh"><div><h2>Brain map</h2><p class="mute" style="margin:0">Real plates and a real territory atlas. Tap a coloured area to see what a stroke there does; the rings are key areas.</p></div>
   <div class="seg" id="mv">${views.map(([k, n]) => `<button class="chip ${mapView === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div></div>
   <div class="stage"><div class="canvas" id="cv"></div><aside class="panel"><div class="card info" id="info"></div></aside></div>`;
-  v.querySelector('#mv').onclick = e => { const b = e.target.closest('button'); if (!b) return; mapView = b.dataset.k; mapSel = null; render(); };
+  v.querySelector('#mv').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.k === mapView) return; step(); mapView = b.dataset.k; mapSel = null; render(); };
   const cv = v.querySelector('#cv'), info = v.querySelector('#info');
   if (mapView === 'mri') return mriView(cv, info);
   const key = mapView === 'side' ? 'lat' : mapView === 'inner' ? 'med' : 'willis';
@@ -139,7 +145,7 @@ function map(v) {
   svg.addEventListener('click', e => {
     const h = e.target.closest('.hot'); if (h) return structSheet(h.dataset.s);
     const t = e.target.closest('.terr'); if (!t) return;
-    mapSel = {v: t.dataset.v, side: 'L'}; showSel(); vesselInfo(info, mapSel);
+    if (mapSel && mapSel.v === t.dataset.v) return; step(); mapSel = {v: t.dataset.v, side: 'L'}; showSel(); vesselInfo(info, mapSel);
   });
   showSel();
   if (key === 'willis') info.innerHTML = `<h3>Where the territories come from</h3><p class="mute">The two internal carotids and the basilar artery meet in the circle of Willis around the pituitary. The anterior and middle cerebral arteries leave it from each carotid; the posterior cerebral arteries leave the top of the basilar.</p><div class="hint">Open <b>MRI territories</b> to see each artery's area on real brain slices.</div>`;
@@ -168,7 +174,7 @@ function structSheet(id) {
   const s = ST(id); if (!s) return;
   openSheet(`<h2>${esc(s.name)}</h2>${lvTag(s.lv)}
   <dl class="kv" style="margin-top:16px"><dt>Job</dt><dd>${esc(s.job)}</dd><dt>Stroke here</dt><dd>${esc(s.lesion)}</dd><dt>Fed by</dt><dd>${s.supply.map(x => `<span class="chip" style="margin:2px" data-v="${x}"><i class="dot" style="background:${vcol(x)}"></i>${esc(V(x).short)}</span>`).join('')}</dd></dl>
-  ${s.mni ? `<button class="btn" style="margin-top:18px" id="onMri">Find it on a real MRI</button>` : ''}`);
+  ${s.mni ? `<button class="btn" style="margin-top:18px" id="onMri">Find it on a real MRI</button>` : ''}`, () => structSheet(id));
   sheetBody.querySelectorAll('[data-v]').forEach(c => c.onclick = () => { pending = {v: c.dataset.v}; mapView = 'side'; location.hash === '#map' ? (closeSheet(), render()) : (location.hash = 'map'); });
   const b = sheetBody.querySelector('#onMri'); if (b) b.onclick = () => { pending = {mri: id}; mapView = 'mri'; location.hash === '#map' ? (closeSheet(), render()) : (location.hash = 'map'); };
 }
@@ -197,7 +203,7 @@ function mriView(cv, info) {
     if (!vid) { under.innerHTML = `<b>No arterial territory here</b><p class="small mute" style="margin:6px 0 0">Outside the brain, or a ventricle.</p>`; return; }
     const ve = V(vid), side = mm[0] < 0 ? 'left' : 'right';
     under.innerHTML = `<div class="vname"><i class="dot" style="background:rgb(${ATLCOL[vid]})"></i><b>${side[0].toUpperCase() + side.slice(1)} ${esc(ATLNAME[vid] || ve.name)}</b></div><p class="small" style="margin:6px 0 8px">${esc(ve.deficit)}</p><button class="chip" id="uv">What a stroke here does</button>`;
-    under.querySelector('#uv').onclick = () => { const box = document.createElement('div'); info.prepend(box); mapSel = {v: vid, side: side === 'left' ? 'L' : 'R'}; vesselInfo(box, mapSel); box.className = 'card'; box.style.marginBottom = '14px'; box.querySelector('#simB')?.click(); };
+    under.querySelector('#uv').onclick = () => { const box = document.createElement('div'); info.prepend(box); NB.push(() => box.remove()); mapSel = {v: vid, side: side === 'left' ? 'L' : 'R'}; vesselInfo(box, mapSel); box.className = 'card'; box.style.marginBottom = '14px'; box.querySelector('#simB')?.click(); };
   };
   info.querySelector('#find').onclick = e => { const b = e.target.closest('[data-s]'); if (b) go(b.dataset.s); };
   cv.querySelector('#planes').onclick = e => {
@@ -233,8 +239,8 @@ function brainstem(v) {
   <div class="seg"><div class="seg" id="lvls">${[['midbrain','Midbrain'],['pons','Pons'],['medulla','Medulla']].map(([k, n]) => `<button class="chip ${bsLevel === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div>
   <div class="seg" id="modes">${[['parts','Structures'],['supply','Blood supply']].map(([k, n]) => `<button class="chip ${bsMode === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div></div></div>
   <div class="stage"><div class="canvas" id="bcv"></div><aside class="panel"><div class="card info" id="binfo"></div></aside></div>`;
-  v.querySelector('#lvls').onclick = e => { const b = e.target.closest('button'); if (!b) return; bsLevel = b.dataset.k; bsSel = null; render(); };
-  v.querySelector('#modes').onclick = e => { const b = e.target.closest('button'); if (!b) return; bsMode = b.dataset.k; bsSel = null; render(); };
+  v.querySelector('#lvls').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.k === bsLevel) return; step(); bsLevel = b.dataset.k; bsSel = null; render(); };
+  v.querySelector('#modes').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.k === bsMode) return; step(); bsMode = b.dataset.k; bsSel = null; render(); };
   const cv = v.querySelector('#bcv'), info = v.querySelector('#binfo');
   cv.innerHTML = bsPlate(bsLevel, bsMode) + (bsMode === 'supply' ? `<div class="legend"><span><i class="dot" style="background:var(--zm)"></i>Medial zone (paramedian branches)</span><span><i class="dot" style="background:var(--zl)"></i>Lateral zone (circumferential branches)</span></div>` : `<div class="legend"><span><i class="dot" style="background:#fff;border:2px solid var(--pink)"></i>Labelled on the plate</span><span><i class="dot" style="background:rgba(255,255,255,.6);border:2px dashed var(--pink)"></i>Approximate position, not labelled</span></div>`) + `<p class="hint">Back of the brainstem at the top, front at the bottom. Zones are drawn on one half; the other half mirrors it.</p>`;
   const svg = cv.querySelector('svg');
@@ -244,8 +250,8 @@ function brainstem(v) {
   };
   svg.addEventListener('click', e => {
     const p = e.target.closest('.part'), z = e.target.closest('.zone');
-    if (p) { bsSel = {p: p.dataset.p, ap: p.dataset.ap === '1'}; paint(); partInfo(info); }
-    else if (z) { bsSel = {z: z.dataset.z}; paint(); zoneInfo(info); }
+    if (p) { step(); bsSel = {p: p.dataset.p, ap: p.dataset.ap === '1'}; paint(); partInfo(info); }
+    else if (z) { step(); bsSel = {z: z.dataset.z}; paint(); zoneInfo(info); }
   });
   paint();
   if (bsSel?.p) partInfo(info); else if (bsSel?.z) zoneInfo(info);
@@ -273,7 +279,7 @@ function syndromes(v) {
   <div class="seg" id="st">${[['cards','Syndrome cards'],['signs','Sign → lesion']].map(([k, n]) => `<button class="chip ${synTab === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px"><input class="search" id="q" type="search" placeholder="Search" value="${esc(synQ)}" aria-label="Search">${synTab === 'cards' ? `<div class="seg" id="sg">${GRP.map(([k, n]) => `<button class="chip ${synGrp === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div>` : ''}</div>
   <div id="list"></div>`;
-  v.querySelector('#st').onclick = e => { const b = e.target.closest('button'); if (!b) return; synTab = b.dataset.k; render(); };
+  v.querySelector('#st').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.k === synTab) return; step(); synTab = b.dataset.k; render(); };
   const sg = v.querySelector('#sg'); if (sg) sg.onclick = e => { const b = e.target.closest('button'); if (!b) return; synGrp = b.dataset.k; sg.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); draw(); };
   const q = v.querySelector('#q'); q.oninput = () => { synQ = q.value; draw(); };
   const list = v.querySelector('#list');
@@ -286,7 +292,8 @@ function syndromes(v) {
     } else {
       const items = D.signs.filter(s => ok(s) && (!ql || (s.s + s.to).toLowerCase().includes(ql)));
       list.innerHTML = `<div class="stagger">${items.map((s, i) => `<div class="sign" data-i="${D.signs.indexOf(s)}"><div><b>${esc(s.s)}</b></div><div>${esc(s.to)}</div><div class="mute small">${esc(s.side)}</div></div>`).join('')}</div>`;
-      list.querySelectorAll('.sign').forEach(r => r.onclick = () => { const s = D.signs[r.dataset.i]; const syn = s.syn.map(SY).filter(x => x && ok(x)); openSheet(`<h2>${esc(s.s)}</h2><p>Points to <b>${esc(s.to)}</b>. Side of lesion: ${esc(s.side)}.</p><h3 style="margin-top:16px">Seen in</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${syn.map(x => `<button class="chip" data-syn="${x.id}">${esc(x.name)}</button>`).join('')}</div>`); sheetBody.querySelectorAll('[data-syn]').forEach(b => b.onclick = () => synSheet(b.dataset.syn)); });
+      const signSheet = s => { const syn = s.syn.map(SY).filter(x => x && ok(x)); openSheet(`<h2>${esc(s.s)}</h2><p>Points to <b>${esc(s.to)}</b>. Side of lesion: ${esc(s.side)}.</p><h3 style="margin-top:16px">Seen in</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${syn.map(x => `<button class="chip" data-syn="${x.id}">${esc(x.name)}</button>`).join('')}</div>`, () => signSheet(s)); sheetBody.querySelectorAll('[data-syn]').forEach(b => b.onclick = () => synSheet(b.dataset.syn)); };
+      list.querySelectorAll('.sign').forEach(r => r.onclick = () => signSheet(D.signs[r.dataset.i]));
     }
   };
   draw();
@@ -300,7 +307,7 @@ function synSheet(id) {
   <h2 style="margin-top:10px">${esc(s.name)}</h2><p class="mute">Artery: <b style="color:var(--ink)">${esc(V(s.vessel).name)}</b></p>
   <div class="sides">${col('i') ? `<div class="side i"><h4>Same side as the lesion</h4><ul>${col('i')}</ul></div>` : ''}${col('c') ? `<div class="side c"><h4>Opposite side</h4><ul>${col('c')}</ul></div>` : ''}${col('n') ? `<div class="side"><h4>Not one-sided</h4><ul>${col('n')}</ul></div>` : ''}</div>
   <p><b>Telling feature:</b> ${esc(s.tell)}</p>${s.pearl && S.depth > 1 ? `<p class="mute"><b style="color:var(--pink2)">Pearl.</b> ${esc(s.pearl)}</p>` : ''}
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${s.level ? `<button class="btn" id="goBs">See it in the brainstem</button>` : `<button class="btn" id="goMap">See it on the brain map</button>`}${rel.map(c => `<button class="chip" data-c="${c.id}">Case: ${esc(c.title)}</button>`).join('')}</div>`);
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${s.level ? `<button class="btn" id="goBs">See it in the brainstem</button>` : `<button class="btn" id="goMap">See it on the brain map</button>`}${rel.map(c => `<button class="chip" data-c="${c.id}">Case: ${esc(c.title)}</button>`).join('')}</div>`, () => synSheet(id));
   const gb = sheetBody.querySelector('#goBs'), gm = sheetBody.querySelector('#goMap');
   if (gb) gb.onclick = () => { pending = {level: s.level, zone: s.zone}; location.hash === '#brainstem' ? (closeSheet(), render()) : (location.hash = 'brainstem'); };
   if (gm) gm.onclick = () => { pending = {v: s.vessel}; location.hash === '#map' ? (closeSheet(), render()) : (location.hash = 'map'); };
@@ -308,7 +315,7 @@ function synSheet(id) {
 }
 
 /* ---------- cases ---------- */
-function startCase(id) { P = {id, rev: [], stage: 'gather', step: 0, res: []}; if (location.hash !== '#cases') location.hash = 'cases'; else render(); }
+function startCase(id) { if (location.hash === '#cases') step(); P = {id, rev: [], stage: 'gather', step: 0, res: []}; if (location.hash !== '#cases') location.hash = 'cases'; else render(); }
 function cases(v) {
   if (P) return player(v);
   const all = D.cases, vis = all.filter(ok), hidden = all.length - vis.length;
@@ -358,11 +365,11 @@ function player(v) {
       <div class="log" id="log">${P.rev.length ? P.rev.map(k => clueHtml(all.find(x => x[0] === k), P.stage === 'done')).join('') : `<p class="mute">Tap a question or an exam step to reveal what you find.</p>`}</div>
     </div>
   </div>`;
-  v.querySelector('#back').onclick = () => { P = null; render(); };
+  v.querySelector('#back').onclick = () => { step(); P = null; render(); };
   const reveal = e => { const b = e.target.closest('[data-k]'); if (!b || P.rev.includes(b.dataset.k)) return; P.rev.push(b.dataset.k); b.classList.add('used'); const log = v.querySelector('#log'); if (P.rev.length === 1) log.innerHTML = ''; log.insertAdjacentHTML('beforeend', clueHtml(all.find(x => x[0] === b.dataset.k), false)); v.querySelector('.vh .mute').textContent = `${P.rev.length} of ${all.length} clues checked`; };
   if (P.stage === 'gather') {
     v.querySelector('#dh').onclick = reveal; v.querySelector('#de').onclick = reveal;
-    v.querySelector('#callB').onclick = () => { if (P.rev.length < 2) toast('Gather a few clues first'); P.stage = 'call'; render(); };
+    v.querySelector('#callB').onclick = () => { if (P.rev.length < 2) toast('Gather a few clues first'); step(); P.stage = 'call'; render(); };
   } else callUi(v.querySelector('#call'), c, keyN, found);
 }
 const clueHtml = (x, showKey) => `<div class="clue ${showKey && x[3] ? 'key' : ''}"><small>${x[0][0] === 'h' ? 'History' : 'Exam'} · ${esc(x[1])}${showKey && x[3] ? ' · key clue' : ''}</small>${esc(x[2])}</div>`;
@@ -382,22 +389,23 @@ function callUi(box, c, keyN, found) {
   box.innerHTML = `<div class="card call"><div style="display:flex;justify-content:space-between" class="small mute"><span>Step ${P.step + 1} of ${st.length}</span><span>${P.res.filter(Boolean).length} right so far</span></div>
   <div class="progress"><i style="width:${100 * P.step / st.length}%"></i></div>
   <h3 style="margin-top:12px">${esc(s.q)}</h3><div class="opts">${s.o.map(([k, n], i) => `<button class="opt" data-k="${esc(k)}"><span class="mute small">${i + 1}</span> ${esc(n)}</button>`).join('')}</div><div id="fb"></div></div>`;
-  const answer = b => {
+  const answer = (b, again) => {
     if (box.querySelector('.opt[disabled]')) return;
-    const good = b.dataset.k === s.a; P.res[P.step] = good;
+    const good = b.dataset.k === s.a; P.res[P.step] = good; P.pk = P.pk || []; P.pk[P.step] = b.dataset.k;
     box.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.k === s.a) o.classList.add('right'); });
     if (!good) b.classList.add('wrong');
     const name = (s.o.find(o => o[0] === s.a) || [])[1];
-    if (!good && window.NSR) NSR.add({m: 'Stroke', q: `${c.title}: ${c.stem} — ${s.q}`, a: name, why: s.why});
+    if (!good && !again && window.NSR) NSR.add({m: 'Stroke', q: `${c.title}: ${c.stem} — ${s.q}`, a: name, why: s.why});
     box.querySelector('#fb').innerHTML = `<div class="why">${good ? '<b style="color:var(--ok)">Right.</b> ' : `<b style="color:var(--bad)">Not quite.</b> It's <b>${esc(name)}</b>. `}${esc(s.why)}</div><button class="btn" id="go" style="margin-top:12px">${P.step + 1 < st.length ? 'Next step' : 'See the verdict'}</button>`;
     const go = box.querySelector('#go'); go.focus({preventScroll: true});
     go.onclick = () => {
-      P.step++;
+      step(); P.step++;
       if (P.step >= st.length) { P.stage = 'done'; S.cases[c.id] = {right: P.res.filter(Boolean).length, total: st.length}; save(); render(); return; }
       box.firstElementChild.style.animation = 'none'; callUi(box, c, keyN, found); box.firstElementChild.style.animation = 'card .4s cubic-bezier(.2,1.1,.3,1) both';
     };
   };
   box.querySelector('.opts').onclick = e => { const b = e.target.closest('.opt'); if (b) answer(b); };
+  if (P.pk && P.pk[P.step] !== undefined) { const b = [...box.querySelectorAll('.opt')].find(x => x.dataset.k === P.pk[P.step]); if (b) answer(b, true); }
   box.onkeydown = null;
   window.onkeydown = e => { if (location.hash !== '#cases' || !P || P.stage !== 'call') return; const n = +e.key; const opts = box.querySelectorAll('.opt'); if (n >= 1 && n <= opts.length) answer(opts[n - 1]); };
 }
@@ -409,7 +417,7 @@ function exam(v) {
   if (!tabs.find(t => t[0] === exTab)) exTab = 'exam';
   v.innerHTML = `<div class="vh"><div><h2>Exam lab</h2><p class="mute" style="margin:0">What to ask, what to examine, and what each finding means.</p></div>
   <div class="seg" id="et">${tabs.map(([k, n]) => `<button class="chip ${exTab === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div></div><div id="eb"></div>`;
-  v.querySelector('#et').onclick = e => { const b = e.target.closest('button'); if (!b) return; exTab = b.dataset.k; render(); };
+  v.querySelector('#et').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.k === exTab) return; step(); exTab = b.dataset.k; render(); };
   const eb = v.querySelector('#eb');
   if (exTab === 'exam') eb.innerHTML = `<div class="grid stagger">${D.exam.filter(ok).map(x => `<div class="card ex"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">${esc(x.m)}</h3>${lvTag(x.lv)}</div><p class="mute small" style="margin:0">${esc(x.how)}</p><p style="margin:0">${esc(x.mean)}</p>${x.video ? `<a class="small" href="${x.video}" target="_blank" rel="noopener">Watch a normal exam (University of Utah) ↗</a>` : ''}</div>`).join('')}</div>`;
   if (exTab === 'hx') eb.innerHTML = `<div class="grid stagger">${D.history.filter(ok).map(x => `<div class="card ex"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">${esc(x.q)}</h3>${lvTag(x.lv)}</div><p style="margin:0" class="mute">${esc(x.why)}</p></div>`).join('')}</div>`;
@@ -425,7 +433,7 @@ function exam(v) {
     <div class="result" style="background:${!done ? 'rgba(255,255,255,.06)' : central ? 'rgba(255,107,107,.2)' : 'rgba(62,224,168,.18)'}">${!done ? 'Set all three findings' : central ? 'Central pattern: treat as stroke' : 'Peripheral pattern: vestibular neuritis likely'}</div></div>
     <div class="card"><h3>How to read HINTS</h3><p class="mute">Use only for acute, continuous vertigo with nystagmus. Any one of a normal head impulse, direction-changing nystagmus or skew deviation is a central sign.</p><p class="mute">In 101 high-risk patients, that rule was 100% sensitive and 96% specific for stroke, and early diffusion MRI missed 12% of strokes in the first 48 hours (Kattah 2009).</p></div></div>`;
     eb.onclick = e => {
-      const b = e.target.closest('[data-k]'); if (!b) return;
+      const b = e.target.closest('[data-k]'); if (!b) return; step();
       hints[b.dataset.k] = b.dataset.val;
       eb.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(c => c.classList.toggle('on', c === b));
       const done = hints.hi && hints.ny && hints.sk, central = done && (hints.hi === 'normal' || hints.ny === 'changing' || hints.sk === 'present');
@@ -449,6 +457,7 @@ function exam(v) {
     };
     eb.onclick = e => {
       const b = e.target.closest('[data-id]');
+      if (b || e.target.id === 'rs') step();
       if (b) { nih[b.dataset.id] = +b.dataset.i; eb.querySelectorAll(`[data-id="${b.dataset.id}"]`).forEach(c => c.classList.toggle('on', c === b)); upd(); }
       if (e.target.id === 'rs') { nih = {}; eb.querySelectorAll('[data-id].on').forEach(c => c.classList.remove('on')); upd(); }
     };
@@ -475,7 +484,7 @@ function drills(v) {
     <div class="flash"><span class="lv">${LVN[S.depth]} depth</span><div class="q">Ready for a round?</div><p class="mute">Questions come from the same map as the syndromes and cases, filtered to your depth.</p><button class="btn" id="start">Start round</button></div>
     ${S.drills.rounds ? `<p class="mute small" style="margin-top:14px">${S.drills.rounds} round${S.drills.rounds > 1 ? 's' : ''} done · ${S.drills.right} of ${S.drills.total} right overall</p>` : ''}</div>`;
     v.querySelector('#dm').onclick = e => { const b = e.target.closest('button'); if (!b) return; drMode = b.dataset.k; v.querySelectorAll('#dm .chip').forEach(c => c.classList.toggle('on', c === b)); };
-    v.querySelector('#start').onclick = () => { const seen = new Set(), qs = []; let guard = 0; while (qs.length < 10 && guard++ < 200) { const q = makeQ(drMode); if (!seen.has(q.q)) { seen.add(q.q); qs.push(q); } } DR = {qs, i: 0, res: []}; render(); };
+    v.querySelector('#start').onclick = () => { step(); const seen = new Set(), qs = []; let guard = 0; while (qs.length < 10 && guard++ < 200) { const q = makeQ(drMode); if (!seen.has(q.q)) { seen.add(q.q); qs.push(q); } } DR = {qs, i: 0, res: []}; render(); };
     return;
   }
   if (DR.i >= DR.qs.length) {
@@ -483,8 +492,8 @@ function drills(v) {
     const miss = DR.qs.filter((q, i) => !DR.res[i]);
     v.innerHTML = `<div class="drill"><div class="flash" style="text-align:center"><div class="q">${right} of ${DR.qs.length}</div><p class="mute">${right === 10 ? 'Clean round.' : right >= 7 ? 'Solid. Review the misses below.' : 'Good practice. The misses are below.'}</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="again">Another round</button><button class="btn ghost" id="done">Change type</button></div></div>
     ${miss.length ? `<h3 style="margin-top:22px">To review</h3>${miss.map(q => `<div class="card" style="margin-bottom:10px"><span class="mute small">${esc(q.tag)}</span><p style="margin:4px 0"><b>${esc(q.q)}</b></p><p style="margin:0">${esc(q.a)}</p></div>`).join('')}` : ''}</div>`;
-    v.querySelector('#again').onclick = () => { DR = null; render(); v.ownerDocument.querySelector('#start')?.click(); };
-    v.querySelector('#done').onclick = () => { DR = null; render(); };
+    v.querySelector('#again').onclick = () => { step(); const f = () => { DR = null; render(); $('#start')?.click(); }; window.NSBack ? NSBack.quiet(f) : f(); };
+    v.querySelector('#done').onclick = () => { step(); DR = null; render(); };
     return;
   }
   const q = DR.qs[DR.i];
@@ -492,17 +501,18 @@ function drills(v) {
   <div class="progress"><i style="width:${100 * DR.i / DR.qs.length}%"></i></div>
   <div class="flash" style="margin-top:14px"><span class="lv">${esc(q.tag)}</span><div class="q">${esc(q.q)}</div><p class="mute" style="margin:0">${esc(q.sub)}</p>
   <div class="opts" style="grid-template-columns:1fr">${q.o.map((o, i) => `<button class="opt" data-i="${i}"><span class="mute small">${i + 1}</span> ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div></div>`;
-  v.querySelector('#quit').onclick = () => { DR = null; render(); };
-  const ans = b => {
+  v.querySelector('#quit').onclick = () => { step(); DR = null; render(); };
+  const ans = (b, again) => {
     if (v.querySelector('.opt[disabled]')) return;
-    const good = q.o[b.dataset.i] === q.a; DR.res[DR.i] = good; S.drills.total++; if (good) S.drills.right++;
+    const good = q.o[b.dataset.i] === q.a; DR.res[DR.i] = good; DR.pk = DR.pk || []; DR.pk[DR.i] = b.dataset.i; if (!again) { S.drills.total++; if (good) S.drills.right++; }
     v.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (q.o[o.dataset.i] === q.a) o.classList.add('right'); }); if (!good) b.classList.add('wrong');
-    if (!good && window.NSR) NSR.add({m: 'Stroke', q: q.q + (q.sub ? ' ' + q.sub : ''), a: q.a, why: q.why});
+    if (!good && !again && window.NSR) NSR.add({m: 'Stroke', q: q.q + (q.sub ? ' ' + q.sub : ''), a: q.a, why: q.why});
     v.querySelector('#fb').innerHTML = `<div class="why">${good ? '<b style="color:var(--ok)">Right.</b> ' : '<b style="color:var(--bad)">Not quite.</b> '}${esc(q.why)}</div><button class="btn" id="nx" style="margin-top:12px;width:100%">${DR.i + 1 < DR.qs.length ? 'Next' : 'Finish'}</button>`;
     const nx = v.querySelector('#nx'); nx.focus({preventScroll: true});
-    nx.onclick = () => { DR.i++; if (DR.i >= DR.qs.length) { S.drills.rounds++; } save(); render(); };
+    nx.onclick = () => { step(); DR.i++; if (DR.i >= DR.qs.length && !DR.end) { DR.end = 1; S.drills.rounds++; } save(); render(); };
   };
   v.querySelector('.opts').onclick = e => { const b = e.target.closest('.opt'); if (b) ans(b); };
+  if (DR.pk && DR.pk[DR.i] !== undefined) ans(v.querySelector(`.opt[data-i="${DR.pk[DR.i]}"]`), true);
   window.onkeydown = e => { if (location.hash !== '#drills' || !DR) return; const n = +e.key, os = v.querySelectorAll('.opt'); if (n >= 1 && n <= os.length) ans(os[n - 1]); };
 }
 
@@ -526,7 +536,7 @@ function scans(v) {
       <div class="card" id="scq"></div>
     </div>
   </div>`;
-  v.querySelector('#scs').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; SCN = {...SCN, i: +b.dataset.i, guess: null, side: null, shown: false, seq: 'dwi'}; render(); };
+  v.querySelector('#scs').onclick = e => { const b = e.target.closest('[data-i]'); if (!b || +b.dataset.i === SCN.i) return; step(); SCN = {...SCN, i: +b.dataset.i, guess: null, side: null, shown: false, seq: 'dwi'}; render(); };
   v.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { SCN.seq = b.dataset.q; v.querySelectorAll('[data-q]').forEach(x => x.classList.toggle('on', x === b)); loadScanVol(c); });
   v.querySelector('#scup').onclick = () => stepSlice(1); v.querySelector('#scdn').onclick = () => stepSlice(-1);
   drawScanQ(c);
@@ -560,8 +570,8 @@ function drawScanQ(c) {
     q.innerHTML = `<h3 style="margin-bottom:8px">Which artery?</h3><div style="display:flex;flex-wrap:wrap;gap:8px" id="sct">${TERR.map(([k, n]) => `<button class="chip ${SCN.guess === k ? 'on' : ''}" data-t="${k}">${esc(n)}</button>`).join('')}</div>
     <h3 style="margin:14px 0 8px">Which side?</h3><div style="display:flex;flex-wrap:wrap;gap:8px" id="scsd">${['left', 'right', 'both'].map(k => `<button class="chip ${SCN.side === k ? 'on' : ''}" data-s="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>
     <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="scgo" ${SCN.guess && SCN.side ? '' : 'disabled style="opacity:.5"'}>Reveal</button><button class="chip" id="scskip">Just show me</button></div>`;
-    q.querySelector('#sct').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { SCN.guess = b.dataset.t; drawScanQ(c); } };
-    q.querySelector('#scsd').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { SCN.side = b.dataset.s; drawScanQ(c); } };
+    q.querySelector('#sct').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { const o = SCN.guess; NB.push(() => { SCN.guess = o; drawScanQ(c); }); SCN.guess = b.dataset.t; drawScanQ(c); } };
+    q.querySelector('#scsd').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { const o = SCN.side; NB.push(() => { SCN.side = o; drawScanQ(c); }); SCN.side = b.dataset.s; drawScanQ(c); } };
     q.querySelector('#scgo').onclick = () => reveal(c, true); q.querySelector('#scskip').onclick = () => reveal(c, false);
     return;
   }
@@ -571,11 +581,12 @@ function drawScanQ(c) {
   <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="chip" id="scsyn">Open the syndrome</button>${SCN.i < window.STSCANS.length - 1 ? '<button class="btn" id="scnext">Next patient</button>' : ''}</div>
   <p class="small mute" style="margin:10px 0 0">The outline is the dataset's expert lesion mask; the artery reading is this site's.</p>`;
   q.querySelector('#scsyn').onclick = () => synSheet(c.syn);
-  const nx = q.querySelector('#scnext'); if (nx) nx.onclick = () => { SCN = {...SCN, i: SCN.i + 1, guess: null, side: null, shown: false, seq: 'dwi'}; render(); };
+  const nx = q.querySelector('#scnext'); if (nx) nx.onclick = () => { step(); SCN = {...SCN, i: SCN.i + 1, guess: null, side: null, shown: false, seq: 'dwi'}; render(); };
 }
 function reveal(c, tried) {
   if (!tried) { SCN.guess = null; SCN.side = null; }
   if (tried && !(SCN.guess === c.terr && SCN.side === c.side) && window.NSR) NSR.add({m: 'Stroke', q: `Real scan: ${c.sex === 'M' ? 'man' : 'woman'}, ${c.age}, NIHSS ${c.nihss ?? '?'}. Which artery and side?`, a: `${c.t} (${c.side})`, why: c.where});
+  { const o = [SCN.guess, SCN.side]; NB.push(() => { SCN.shown = false; [SCN.guess, SCN.side] = o; if (SCN.nvs && SCN.nvs.volumes.length > 1) { SCN.nvs.volumes[1].opacity = 0; SCN.nvs.updateGLVolume(); } drawScanQ(c); }); }
   SCN.shown = true; S.scans = S.scans || {}; S.scans[c.key] = tried ? (SCN.guess === c.terr && SCN.side === c.side ? 2 : 1) : 1; save();
   const nvs = SCN.nvs; if (nvs && nvs.volumes.length > 1) { nvs.volumes[1].opacity = 0.55; nvs.scene.crosshairPos = nvs.mm2frac(c.mm); nvs.updateGLVolume(); nvs.drawScene(); }
   drawScanQ(c);

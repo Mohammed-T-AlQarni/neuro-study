@@ -1,22 +1,70 @@
 {
+ "id": "neuro-study",
  "name": "Neuro study",
  "short_name": "Neuro study",
+ "description": "Neurology lectures, 3D anatomy, real scans and EEG, cases and review.",
  "start_url": "index.html",
+ "scope": "./",
  "display": "standalone",
  "background_color": "#0a0a0b",
  "theme_color": "#0a0a0b",
- "description": "Neuroanatomy, physiology, stroke, MS, peripheral nerve and epilepsy study modules.",
+ "categories": [
+  "education",
+  "medical"
+ ],
  "icons": [
   {
    "src": "img/icon-192.png",
    "sizes": "192x192",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "img/icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Continue a lecture",
+   "url": "index.html",
+   "icons": [
+    {
+     "src": "img/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Stroke course",
+   "url": "course.html#stroke",
+   "icons": [
+    {
+     "src": "img/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "My study",
+   "url": "study.html#review",
+   "icons": [
+    {
+     "src": "img/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
   }
  ]
 }

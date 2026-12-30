@@ -18,11 +18,24 @@ For learning only, not for clinical decisions.
 
 It is a plain static site with no build step. Open it through GitHub Pages, or serve the folder locally, for example `python3 -m http.server`, then visit `http://localhost:8000`. Opening `index.html` directly from disk will not load the MRI viewer or EEG, because browsers block those file reads. On GitHub Pages the site can be installed as an app and used offline.
 
+### Install it as an app
+
+- **PC or Mac**: open the site in Chrome or Edge and press the install icon in the address bar.
+- **iPad or iPhone**: open it in Safari, tap Share, then Add to Home Screen.
+- Then open **My study > App** inside the installed app and press **Save everything** (about 60 MB). After that it works with no internet.
+- Progress stays on each device. **My study > Progress** has Export and Import to move it.
+
+### After changing any file
+
+Run `node build-offline.js` before you commit. It updates `files.json` and the version in `sw.js`, which is how installed apps know there is something new.
+
+The pages ask search engines not to list them (`noindex`).
+
 ## Sources and licences
 
 - Brainstem slices: Coulombe V, et al. 2021, CC BY 4.0. Outlines were traced for this site from the labels printed on each plate, so a few structures may be missing one.
 - Brainstem photographs: John A. Beal, CC BY 2.5, via Wikimedia Commons.
-- Spinal cord MRI and tract atlas: PAM50 template, [Spinal Cord Toolbox](https://spinalcordtoolbox.com) (De Leener et al. 2018). Lumbosacral slices: Toossi A, et al. 2021, CC BY 4.0.
+- Spinal cord MRI and tract atlas: PAM50 template, [Spinal Cord Toolbox](https://spinalcordtoolbox.com) (De Leener et al. 2018). The template's build repository, neuropoly/template, is under the MIT licence; the PAM50 data repository itself states none. Lumbosacral slices: Toossi A, et al. 2021, CC BY 4.0.
 - 3D fibre tracts: HCP1065 population tractography atlas (Yeh 2022), CC BY-SA 4.0. The tract data in `data/cns.b64.txt` stays under that licence.
 - Course figures: OpenStax Anatomy and Physiology 2e, taken from the edition released under CC BY 4.0 (repository commit b0058a7, 11 March 2026), and open-access journal articles under CC BY 3.0 or 4.0. Each figure shows its source and DOI on the page; the full list is in `figs.js`. Some are cropped.
 - Treatment lectures: AHA/ASA guidelines (ischaemic stroke 2026, intracerebral haemorrhage 2022, subarachnoid haemorrhage 2023), 2024 McDonald criteria, ILAE 2025 seizure classification, American Epilepsy Society status epilepticus algorithm, and the 2019 ten-step Guillain-Barré guideline.
