@@ -1,0 +1,137 @@
+# HANDOFF: Neuro study
+
+**For any Claude picking this up.** The owner will say **"run next prompt"**. Then:
+
+1. `git pull --rebase`. Read this file, then only the docs your prompt names.
+2. In the table (section 4), finish any `PARTIAL` row first. Otherwise take the first `TODO`.
+3. Set it to `IN PROGRESS (date)`, commit and push **before** working, so two sessions never take the same prompt.
+4. Do that one prompt, following sections 2 and 3.
+5. Test, build, commit, push, check it is live. Set the row to `DONE` with one line: what was made, what was skipped, commit.
+6. Tell the owner in 2 or 3 simple lines what is new and what the next prompt is. **One prompt per run** unless asked for more.
+
+If the usage limit is close: commit what builds, set `PARTIAL: what is left`, push, stop. Never continue on paid extra usage. Do not start helper agents unless the owner says so.
+
+## 1. What this is
+
+A static neurology learning site for a 4th-year medical student: 15 courses, 119 lectures, hands-on tools, search, works offline as an app.
+Live: https://mohammed-t-alqarni.github.io/neuro-study/ (GitHub Pages, branch `main`, root). No build step except `node build-offline.js`.
+
+| File | What it does |
+|---|---|
+| `ui.js`, `ui.css` | Header, menu, Back button (`NSBack`), search button, laser pointer, shared look |
+| `course.html`, `course.js`, `c-*.js` | Lectures. `links.js` = words in the old courses that open something |
+| `lab.html`, `lab.js`, `l-*.js` | Shared tools for the ten newer courses |
+| `peek.js` | Slide-over panel that opens a picture, scan or tool beside the text |
+| `search.js`, `build-search.js`, `search-data.js` | Search. The data file is generated: never edit it |
+| `study.js`, `review.js`, `pwa.js`, `sw.js`, `files.json` | Progress, review cards, app and offline. `files.json` and the version in `sw.js` are generated |
+| `figs.js`, `img/co/` | Published pictures with credits |
+| `docs/` | Guides and sources. `tools/` = tests. Neither is part of the site |
+
+## 2. The owner's rules
+
+- **English only.** Simple, short sentences. No hype.
+- **Only real, openly licensed pictures, scans, recordings and data, with credit.** Never draw anatomy, never invent figures or numbers. Practice patients may be invented and must be called practice cases.
+- **Look:** plain dark black and grey, white text and headers, only small green accents. **No gold, no gradients.** Use the variables in `ui.css`.
+- On iPad (landscape 1148x802) the picture or video stays **beside** the text on the right and does not scroll away. On a phone (390 wide) it goes above the text.
+- Feels smooth like a game, but has no points, badges or streaks.
+- Back always undoes the last step. The laser shows only while pressing. Tapping must not select text.
+- Every medical fact needs a source. Say what is uncertain. No neurologist has reviewed the site: do not claim it.
+- Some data is non-commercial (CC BY-NC-SA), so the site must stay free.
+- The OSCE repo is for checking only: never copy it over or change it.
+- Never touch accounts or other repos. No secrets or personal data in the repo: it is public.
+
+## 3. Work, test, publish
+
+```
+python3 -m http.server 8765            # from the repo root, in the background
+node tools/check.js headache           # one of the ten newer courses
+node tools/test_links.js               # links of the older courses
+python3 tools/test_search.py           # search at three sizes
+python3 tools/test_back.py             # Back button journeys
+python3 tools/test_tools.py http://localhost:8765/ 390 844 headache
+python3 tools/test_offline.py          # save everything, cut the server, use the site
+node build-offline.js                  # ALWAYS last, before every commit
+git add -A && git commit -m "..." && git push
+```
+
+The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (change `executable_path` if yours is elsewhere). They were moved here from another folder: `check.js` and `test_links.js` were rerun after the move, the Python ones were not. After a push, wait until the live `sw.js` shows the new `VERSION`. The offline helper only runs on `https` or `localhost`, not on `127.0.0.1`.
+
+## 4. Progress
+
+| # | Prompt | Status |
+|---|---|---|
+| N0 | Find content, write the plan | **DONE** 31 Dec 2026. `docs/neurosce/SOURCES.md` |
+| N1 | Search the whole site | **DONE** 31 Dec 2026, live, e41d4a8 |
+| N2 | NeurOSCE page and first station (upper limb) | TODO |
+| N3 | Exams: lower limb, cranial nerves, speech and higher functions, gait | TODO |
+| N4 | Exams: cerebellar, Parkinson, neck stiffness, unconscious patient | TODO |
+| N5 | Exams: back and nerve roots, hand nerves, dizziness, eyes | TODO |
+| N6 | Signs library: normal beside abnormal | TODO |
+| N7 | History: general structure, headache, weakness, seizure or blackout | TODO |
+| N8 | History: dizziness, numbness, vision loss, double vision | TODO |
+| N9 | History: tremor, memory loss, back pain with leg symptoms, head injury, fever with confusion | TODO |
+| N10 | Practice station | TODO |
+| N11 | Join it to the site: search, home, backup, full test | TODO |
+| N12 | Independent fact check | TODO |
+
+Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
+
+## 5. NeurOSCE: the plan the owner approved
+
+A new tab for clinical skills with four parts. **Examination and signs first, then History, then Practice.** Each part goes live before the next starts.
+
+1. **History.** A general structure (opening, presenting complaint, presenting illness, past, drugs, family, social, ideas and concerns, summary). Then by complaint, and inside each complaint by disease: what to ask, why, the answer that fits, red flags, how to present it in 30 seconds.
+2. **Examination.** One station per exam. Each step: the video starting at that step, how to do it, what to say to the patient.
+3. **Signs.** What a positive sign means: normal clip beside abnormal clip, where the lesion is, causes, common mistakes, link to the 3D tract, and how much to trust it, only where a study exists.
+4. **Practice.** A timer, a patient who answers, then a checklist of what was missed, then findings, site of the lesion and diagnosis.
+
+### Files and data shape (keep to this so every session fits together)
+
+- `osce.html`, `osce.css`, `osce.js`: the page. Addresses: `#exam`, `#exam/ul/drift`, `#signs`, `#signs/drift`, `#history`, `#history/headache/migraine`, `#practice`, `#practice/p1`. Each step has its own address, so Back works by itself.
+- `o-ex.js` exams, `o-sg.js` signs, `o-hx.js` histories, `o-pr.js` practice. Each fills `window.OSC = window.OSC || {}`.
+
+```js
+// clip: YouTube {y:'4uAAjYzi7SY', t:47, ch:'Geeky Medics', n:'Pronator drift'}
+//       Utah    {k:'0_bcb3hac4', n:'Drift in a patient', w:'what to watch'}
+//       local   {f:'data/lab/vt_dh-film.mp4', n:'...', cr:'credit'}
+OSC.ex = [{id:'ul', n:'Upper limb', time:8, door:'the task on the door', came:['216'], kit:['hammer'],
+  watch:[/* whole-exam clips */],
+  steps:[{id:'drift', ph:'Inspection', t:'Pronator drift', do:'...', say:'words to the patient', ok:'normal finding',
+    pos:[['what you see','what it means']], tip:'common mistake', stop:'safety', sg:['drift'], v:[/* clips */]}],
+  fin:{norm:'how to present a normal exam', abn:'how to present an abnormal one'}, ask:[['examiner question','answer']], miss:['...'], src:['...']}];
+OSC.sg = [{id:'drift', g:'Motor', n:'Pronator drift', norm:[/* clips */], abn:[/* clips */], see:'...', site:'...',
+  why:['causes'], trap:'...', ev:{t:'numbers in plain words', r:'source', u:'https://doi.org/...'}, go:[['Corticospinal tract','anat.html#paths/cst']]}];
+OSC.hx = [{id:'headache', n:'Headache', first:'opening question', core:[['question','why']], red:[['red flag','think of']], v:[],
+  dz:[{id:'migraine', n:'Migraine', ask:[['question','why','the answer that fits']], not:'what argues against it', next:'first tests and treatment', say:'30-second presentation', go:[['Lecture','course.html#headache/2']]}]}];
+OSC.pr = [{id:'p1', kind:'hx', door:'...', who:'...', open:'first words', ans:[['Onset','what the patient answers']],
+  check:[['item','why',1]], dx:'...', site:'...', model:'model presentation', ask:[['examiner question','answer','source']]}];
+```
+
+3D and pathway addresses that work: see the `s` list in `search-data.js`.
+
+## 6. The prompts
+
+**N2. Page and first station.** Read `docs/neurosce/SOURCES.md`. Make `osce.html/.css/.js` with four tabs (parts that are empty say "Coming next"). In `ui.js` add the page to `MODS` and `TABS`; note that the header adds a "Course" link to every page with tabs, so skip it here. Station screen: steps in a row at the top, text on the left, video fixed on the right with buttons "How to do it" and "What positive looks like". Two views: step by step, and full checklist with ticks saved in `localStorage` under `ns:osce`. A video loads only when tapped; when offline show "This video needs internet". First check that a Utah clip plays through its embed address. Write one full station: **upper limb** (inspection, drift, tone, power by root, reflexes with Hoffmann, sensation, coordination, Spurling). Compare with `nr-ex-ul` in the OSCE repo so nothing that is marked is missing. Test at 1148x802 and 390x844.
+
+**N3. Four exams.** Lower limb, cranial nerves I to XII, speech and higher functions, gait. Same shape. Compare with `nr-ex-ll`, `nr-ex-cn`, `nr-ex-speech`, `nr-ex-gait`.
+
+**N4. Four exams.** Cerebellar (came in 220 and 221: include gait, balance, speech, nystagmus), Parkinson, neck stiffness, unconscious patient (GCS, pupils, eye movements, motor response, breathing). Check embedding of the videos marked "not checked".
+
+**N5. Four exams.** Back and nerve roots (straight leg raise, crossed, slump, femoral stretch, perianal sensation), hand nerves, dizziness (HINTS only when dizziness is constant and present now; Dix-Hallpike only when it comes in attacks), eyes (acuity, fields, pupils, movements, fundus).
+
+**N6. Signs.** About 45 signs in groups: eyes, face and throat, motor, reflexes, sensation, coordination, gait, higher functions, neck, roots, dizziness. Pick clips by reading `utah-clips.json`. Accuracy numbers only from the table in `SOURCES.md` or a new source you read. Link signs from the exam steps (`sg`).
+
+**N7, N8, N9. Histories.** Read the matching lectures first (`c-headache.js` and so on) and stay consistent with them. Per complaint: opening question, core questions with the reason, red flags, then 3 or 4 diseases each. Compare N7 and back pain with `90-neuro-hx.js`. Guidelines for red flags and first treatment.
+
+**N10. Practice.** About 12 new practice patients, history and exam, covering the complaints above. The patient answers only what is asked. Timer 8 minutes, can be switched off. Then self-marking checklist, missed items first, model presentation, two examiner questions (tests, management). Do not copy the patients from the OSCE repo.
+
+**N11. Join it up.** Add stations, signs and histories to `build-search.js` (group "Clinical skills"). Big card near the top of the home page, link in the home menu. Add `ns:osce` to `KEYS` in `study.js`. Link signs from the lectures where it helps. Run all tests in section 3, including Back and offline.
+
+**N12. Fact check.** Use a fresh session that wrote none of it. Follow `docs/CHECK_GUIDE.md` for everything in `o-*.js`: sides, roots, nerves, numbers, drugs, that each video shows what the text says. Correct mistakes and list them here.
+
+## 7. Known limits
+
+- Tested in Chrome only, never on a real iPad or in Safari.
+- Some guidelines were read as abstracts (for example migraine prevention 2026). Saudi rules on brain death and on reporting infections are only partly confirmed.
+- The licences of the PAM50 cord template and the stroke artery atlas are not confirmed.
+- An older copy of the site exists as a Claude artifact. It is not updated: GitHub is the real one.

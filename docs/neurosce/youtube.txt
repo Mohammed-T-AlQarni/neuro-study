@@ -1,0 +1,54 @@
+# id http channel | title  (31 Dec 2026: all allow embedding)
+4uAAjYzi7SY 200 Geeky Medics | Upper Limb Neurological Examination | OSCE Guide | NEW | UKMLA | CPSA | PLAB 2
+IdmQSVZN05I 200 Geeky Medics | Lower Limb Neurological Examination | OSCE Guide | NEW | UKMLA | CPSA | PLAB 2
+yZ5kV7dJoZw 200 Geeky Medics | Cranial Nerve Examination | OSCE Guide | NEW | UKMLA | CPSA | PLAB 2
+4Ii_lFmd7hw 200 Geeky Medics | Cerebellar Examination - OSCE Guide | UKMLA | CPSA | PLAB 2
+esRIQcxal6s 200 Geeky Medics | Gait Assessment & Romberg's Test | OSCE Clip | UKMLA | CPSA | PLAB 2
+Ak_cB8EfrTU 200 Geeky Medics | Headache History | OSCE Guide | UKMLA | CPSA | PLAB 2
+G2b8VZK9jRk 200 Geeky Medics | Loss of Vision History | OSCE Guide | UKMLA | CPSA | PLAB 2
+XHSXpVgj3_E 200 Geeky Medics | Back Pain History | OSCE Guide | UKMLA | CPSA | PLAB 2
+KRkW3CKt-f0 200 Geeky Medics | Seizure History Taking - OSCE Tips | UKMLA AKT CPSA
+z4GyUtFtNls 200 Geeky Medics | Dizziness History Taking - OSCE Tips | UKMLA AKT CPSA
+LD3edC0v50k 200 Geeky Medics | Using SOCRATES in History Taking | OSCE | Communication Skills | SCA | UKMLA | CPSA | PLAB 2
+0HL0Xql_zqs 200 Geeky Medics | Ideas, Concerns & Expectations (ICE) Examples | History Taking | OSCE Guide | UKMLA | CPSA | PLAB 2
+6hHC98lLEyI 200 Geeky Medics | Sensory Examination of the Upper Limbs | OSCE Clip | UKMLA | CPSA | PLAB 2
+4SDJJviPvMI 200 Geeky Medics | Sensory Assessment of the Lower Limbs - OSCE Clip | UKMLA | CPSA | PLAB 2
+Nd1YTagM1rs 200 Geeky Medics | Reflexes of the Lower Limbs | OSCE Clip | UKMLA | CPSA | PLAB 2
+LA042jJcR1Q 200 Geeky Medics | Optic Nerve Assessment | CN II | OSCE Clip | UKMLA | CPSA | PLAB 2
+pVMfqdXhDmM 200 Geeky Medics | Eye Movements & Cover Test | CN III, IV, VI | OSCE Clip | UKMLA | CPSA | PLAB 2
+CUlN8bQ7tNk 200 Geeky Medics | Facial Nerve Examination | CN VII | OSCE Clip | UKMLA | CPSA | PLAB 2
+OZ7dxqU7aB8 200 Geeky Medics | Trigeminal Nerve Assessment | CN V | OSCE Clip | UKMLA | CPSA | PLAB 2
+H-DVuHM0Bpo 200 Geeky Medics | Hearing & Balance Assessment | CN VIII | Rinne's | Weber's | OSCE Clip | UKMLA | CPSA | PLAB 2
+LH-HuLSGNC8 200 Geeky Medics | Motor Assessment of the Lower Limbs - OSCE Guide | UKMLA | CPSA | PLAB 2
+cWny0fOW8Tk 200 Geeky Medics | Motor Examination of the Upper Limbs | OSCE Clip | UKMLA | CPSA | PLAB 2
+ml4YGKoCXy4 200 Elsevier Australia | Examination 6: Neurology Examination OSCE - Talley & O'Connor's Clinical Examination
+sfkOEteIZFY 200 Elsevier Australia | Examination 8: Hands Examination OSCE - Talley & O'Connor's Clinical Examination
+gVS9PCZ83eE 200 Elsevier Australia | Examination 7: Mental State Examination OSCE - Talley + O'Connor's Clinical Examination
+iV_a2WSbdM8 200 Physiotutors | The Babinski Sign or Reflex | Upper Motor Neuron Lesion
+uVI55amnVuk 200 Physiotutors | Hoffmann's Sign or Reflex | Upper Motor Neuron Lesion
+JW3jyUkFVdA 200 Physiotutors | Clonus Assessment | Upper Motor Neuron Lesion
+xG6c4xRYN3Y 200 Physiotutors | Tromner Sign | Upper Motor Neuron Lesion / Degenerative Cervical Myelopathy
+_H5Pv8istcI 200 Physiotutors | Inverted Supinator Sign | Upper Motor Neuron Lesion
+kPuQPqBMGj0 200 Physiotutors | Myotomes Upper Limb | Peripheral Neurological Examination
+ptO9ZvsUPDg 200 Physiotutors | Myotomes Lower Limb | Peripheral Neurological Examination
+VlPpdRTGH-o 200 Physiotutors | Dermatomes Upper Limb | Peripheral Neurological Examination
+SzAyUsA25MQ 200 Physiotutors | Dermatomes Lower Limb | Peripheral Neurological Examination
+FZsexSwddc0 200 Physiotutors | Upper Limb Deep Tendon Reflexes | Peripheral Neurological Examination
+kFkRa17hlVc 200 Physiotutors | Lower Limb Deep Tendon Reflexes | Peripheral Neurological Examination
+CnITUzAD1SE 200 Physiotutors | Straight Leg Raise (SLR) Test / Lasègue Test | Lumbar Radicular Syndrome
+HFGfP84uwEo 200 Physiotutors | The SLUMP Test | Neurodynamic Testing
+3ZSNdv0o0yk 200 Physiotutors | Spurling's Test | Cervical Radicular Syndrome
+7wMvTUPaNPo 200 Physiotutors | Dix Hallpike Test | Posterior BPPV
+u23Wuj6zVLM 200 Physiotutors | Modified Epley Maneuver | Posterior BPPV Treatment
+DrA4ERU2aG8 200 Physiotutors | Head Impulse Test | Peripheral Vestibular Dysfunction
+0sqCIzuotWo 200 Stanford Medicine 25 | Deep Tendon Reflexes (Stanford Medicine 25)
+FFki8FtaByw 200 Stanford Medicine 25 | Gaits Examination (Stanford Medicine 25)
+Imu1kk_gOKA 200 Stanford Medicine 25 | Cerebellum Examination (Stanford Medicine 25)
+cxHpFWKIfGw 200 Stanford Medicine 25 | Stanford Neurologist: Parkinson's Disease Physical Exam
+myQdK6BuBws 200 Stanford Medicine 25 | The Approach to Tremor
+gLZoYLxdXCQ 200 Stanford Medicine 25 | Spasticity versus Rigidity (Stanford 25 Skills Symposium, 2015)
+q1gX9hORtLY 200 Stanford Medicine 25 | Approach to Low Back Pain Physical Exam - Stanford Medicine 25
+BH7goJNAvMo 200 Eccles Health Sciences Library Digital Publishing | Cranial Nerve Exam: Abnormal Examples
+QRWXruKbwTk 200 Eccles Health Sciences Library Digital Publishing | Sensory Exam: Abnormal Examples
+AyJXUMFQvls 200 Eccles Health Sciences Library Digital Publishing | Motor Exam: Abnormal Examples
+Gey0yB6QIrA 200 Eccles Health Sciences Library Digital Publishing | Gait Exam: Abnormal Examples
