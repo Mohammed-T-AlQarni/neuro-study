@@ -246,7 +246,7 @@ OSC.ex.push(
   pos: [['Better through the pinhole', 'She needs glasses: not the nerve.'], ['Reduced, red looks pale', 'Optic nerve.']],
   tip: 'Skipping colour. In optic neuritis it is often worse than the letters.',
   ck: ['Each eye alone, with glasses, then pinhole', 'Colour or red pin'],
-  v: [y('LA042jJcR1Q', 0, G, 'Optic nerve'), k('0_93sz5kjj', 'Acuity, normal'), k('0_jhjtcoae', 'pos', 'Reduced acuity', 'He wears his glasses. The left eye is worse than the right.')]},
+  v: [y('LA042jJcR1Q', 0, G, 'Optic nerve'), k('0_jhjtcoae', 'pos', 'Reduced acuity', 'He wears his glasses. The left eye is worse than the right.')]},
  {id: 'fld', c: 'Fields', ph: 'Optic nerve', t: 'Visual fields',
   do: 'Sit 1 metre away. She covers one eye, and you close your opposite eye. Use a **red pin** or a moving finger, halfway between you, from each corner. Then the blind spot and the centre.',
   tb: {h: ['She does not see', 'Where'], r: [['One whole eye', 'Eye or optic nerve'], ['The centre of one eye', 'Optic nerve or macula'], ['Both outer halves', 'Chiasm'], ['The same half in both eyes', 'Behind the chiasm, opposite side'], ['The same upper quarter', 'Temporal lobe, opposite side'], ['The same lower quarter', 'Parietal lobe, opposite side']]},

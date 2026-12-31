@@ -153,7 +153,7 @@ OSC.ex.push(
   more: '**What 6/12 means.** She reads at 6 metres what a normal eye reads at 12 metres.', mt: 'Reading the numbers',
   tip: 'Testing both eyes together. One good eye hides a blind one.',
   ck: ['Each eye alone, with glasses', 'Offers colour vision'], go: [['Optic neuritis', 'course.html#ms/2']],
-  v: [y(CN, 43, G, 'Acuity, fields and pupils'), k('0_93sz5kjj', 'Acuity, normal'), k('0_jhjtcoae', 'pos', 'Reduced acuity', 'He wears his glasses, and still the left eye reads less than the right. The optic nerves are damaged.')]},
+  v: [y(CN, 43, G, 'Acuity, fields and pupils'), k('0_jhjtcoae', 'pos', 'Reduced acuity', 'He wears his glasses, and still the left eye reads less than the right. The optic nerves are damaged.')]},
  {id: 'fields', c: 'Fields (II)', ph: 'Eyes', t: 'Visual fields (II)',
   do: 'Sit 1 metre away. She covers one eye, and you close yours **opposite** to it. Hold your finger halfway between you and bring it in from each of the four corners. Then test **both eyes together** for neglect: move a finger on the left, on the right, and on both sides.',
   say: 'Look at my nose all the time. Say “now” when you see my finger move.',

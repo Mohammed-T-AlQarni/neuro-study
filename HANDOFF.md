@@ -74,7 +74,7 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N9 | History: tremor, memory loss, back pain with leg symptoms, head injury, fever with confusion | **DONE** 31 Dec 2026, live, a136f12. `o-hx3.js`: tremor, memory loss, back pain with leg symptoms, head injury, fever with confusion, 4 each. All 12 complaints are ready |
 | N10 | Practice station | DONE. `o-pr.js` (14 invented patients: 9 history, 5 examination; two shared question lists), practice mode in `osce.js`. 5123ba5 |
 | N11 | Join it to the site: search, home, backup, full test | DONE. Home card and menu, search group, "At the bedside" in 62 lectures, backup, all tests of section 3 good. 3d0dd76 |
-| N12 | Independent fact check | TODO |
+| N12 | Independent fact check | TODO. Needs a new chat: the chat that wrote N2 to N11 must not check itself. Start with "Run next prompt" |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
@@ -122,6 +122,7 @@ Added in N2 (use the same in every station):
 - Histories: `o-hx.js` (also `OSC.gen`, the general structure at `#history/general`), `o-hx2.js`, `o-hx3.js`. Ticks for core questions: `hx/<id>/<n>`.
 - Practice: `OSC.bank.hx` and `OSC.bank.ex` in `o-pr.js` are the **same lists for every patient**, so the list gives no hint. A key that is missing in `ans` gets "No, nothing like that." or "Normal." `check` is in order of importance. Saved in `ns:osce` as `p: {p1: {m: missed, of: all}}`.
 - Joined in N11: `BED` at the top of `links.js` puts "At the bedside" at the end of 62 lectures (`address=label; ...`); search takes everything from `o-*.js` by itself (`build-search.js`, group "Clinical skills"); the four numbers on the home card are written by hand and checked by `test_osce.py`.
+- 31 Dec 2026: all 54 YouTube, 135 Utah and 13 local clips were checked in a real browser. Utah had deleted one (0_93sz5kjj, normal acuity); it was taken out. The others exist.
 - Real playback can only be checked in a real browser: the test uses stand-ins for the video sites.
 
 3D and pathway addresses that work: see the `s` list in `search-data.js`.
