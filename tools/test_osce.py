@@ -30,7 +30,7 @@ async def main():
       T(f'{tag} in the menu', await g.locator('.modlist a[aria-current]').get_attribute('href') == 'osce.html')
       await g.locator('.modmenu summary').click(); await wait(100); await g.locator('.modlist a').last.scroll_into_view_if_needed(); r = await g.locator('.modlist a').last.bounding_box(); T(f'{tag} last menu entry can be reached', r and r['y'] + r['height'] <= h, str(r)); await shot('menu'); await g.keyboard.press('Escape'); await shot('list')
       for k in ('signs', 'history', 'practice'):
-        await g.locator(f'.nav a[data-r={k}]').click(); await wait(150); full = await g.evaluate("k=>!!({signs:OSC.sg,history:OSC.hx,practice:OSC.pr})[k]", k); T(f'{tag} {k} ' + ('is filled' if full else 'says Coming next'), ('Coming next' in await g.locator('#app').inner_text()) != full)
+        await g.locator(f'.nav a[data-r={k}]').click(); await wait(150); full = await g.evaluate("k=>!!({signs:OSC.sg,history:OSC.hx,practice:OSC.pr})[k]", k); T(f'{tag} {k} ' + ('is filled' if full else 'says Coming next'), ('not ready yet' in await g.locator('#app').inner_text()) != full)
       await back(); await wait(200); T(f'{tag} Back to history', g.url.endswith('#history'))
       ex = await g.evaluate("OSC.ex.map(x=>({id:x.id,s:x.steps.map(s=>s.id)}))")
       links = set()
@@ -57,6 +57,14 @@ async def main():
         await go('#signs/drift'); await wait(200); await g.locator('.osl.p .ovp').click(); await wait(150); T(f'{tag} sign plays', await g.locator('.osl.p iframe').count() == 1)
         if w < 900: await g.locator('[data-vd=n]').click(); await wait(100); T(f'{tag} Normal on the phone', await g.locator('.osl.n .ovf').is_visible() and not await g.locator('.osl.p').is_visible()); await back(); await wait(100); T(f'{tag} Back to the patient', await g.locator('.osl.p').is_visible())
         await go('#exam/ul/drift'); await wait(150); await g.locator('.ogo a[href="#signs/drift"]').click(); await wait(200); T(f'{tag} step to sign', g.url.endswith('#signs/drift')); await back(); await wait(200); T(f'{tag} Back to the step', g.url.endswith('#exam/ul/drift'))
+      # histories: general structure, every complaint and every disease
+      hx = await g.evaluate("(OSC.hx||[]).flatMap(x=>[x.id,...x.dz.map(d=>x.id+'/'+d.id)])"); bads = []
+      for k in (['general'] + hx if hx else []):
+        await go('#history/' + k); await wait(300 if OUT else 60); o = await over(); links |= set(await g.evaluate("[...document.querySelectorAll('.ogo a, .osrc a')].map(a=>a.getAttribute('href')).filter(h=>!/^(#|http)/.test(h))"))
+        if o > 0 or await g.locator('#app h2').count() != 1 or await g.locator('iframe').count(): bads.append((k, o))
+        if OUT: await shot('hx_' + k.replace('/', '_'), True)
+      if hx:
+        T(f'{tag} {len(hx)} history pages', not bads, str(bads[:4])); await go('#history/headache'); await wait(150); await g.locator('[data-ck]').first.click(); T(f'{tag} question ticked', (await g.locator('#cn').inner_text()).startswith('Tick what you asked: 1 of')); await back(); await wait(100); T(f'{tag} Back undoes it', await g.locator('[data-ck].on').count() == 0)
       # videos, Back
       await go('#exam/ul/drift'); await wait(300); await g.locator('.ovp').click(); await wait(300); src = await g.locator('iframe').get_attribute('src')
       T(f'{tag} tap plays YouTube at the step', 'youtube-nocookie.com/embed/4uAAjYzi7SY?start=45' in src, src)

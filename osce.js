@@ -64,7 +64,6 @@ function videos(host, clips, nov) {
 
 /* ---------- examination ---------- */
 const SOON = {
-  history: ['History', 'What to ask for each complaint, why you ask it, the red flags, and how to present it in 30 seconds.'],
   practice: ['Practice', 'A timer, a patient who answers your questions, and then a checklist of what you missed.']};
 const soon = (v, k) => { v.innerHTML = `<div class="vh"><div><h2>${SOON[k][0]}</h2><p class="olead">${SOON[k][1]}</p></div></div><div class="card"><h3>Coming next</h3><p style="margin:0">This part is not ready yet. Start with the examination of the upper limb.</p><div class="ctl"><a class="btn" href="#exam/ul">Open upper limb</a></div></div>`; };
 
@@ -149,6 +148,49 @@ function sign(v, s) {
   const a = $('.ov', v); $$('[data-vd]', v).forEach(b => { b.onclick = () => { $$('[data-vd]', v).forEach(x => x.classList.toggle('on', x === b)); a.classList.toggle('sn', b.dataset.vd === 'n'); }; });
 }
 
+/* ---------- history ---------- */
+const hids = x => x.core.map((_, i) => `hx/${x.id}/${i}`);
+function hxList(v) {
+  const next = (O.hxnext || []).filter(n => !O.hx.some(x => x.n === n));
+  v.innerHTML = `<div class="vh"><div><h2>History</h2><p class="olead">Start with the general structure. Then each complaint has the questions and why you ask them, the red flags, and for each disease the answers that fit, the next step and a 30-second presentation.</p></div></div>
+  <div class="cards"><a class="card ocard" href="#history/general"><h3>${esc(O.gen.n)}</h3><p>Nine parts, what to say in each, and how to present.</p></a>${O.hx.map(x => { const a = hids(x), n = num(a); return `<a class="card ocard" href="#history/${x.id}"><h3>${esc(x.n)}</h3><p>${x.dz.map(d => esc(d.n)).join(', ')}.</p><div class="bar"><i style="width:${100 * n / a.length}%"></i></div><p class="small mute">${n ? `${n} of ${a.length} questions ticked` : `${a.length} questions`}</p></a>`; }).join('')}</div>
+  ${next.length ? `<h3 style="margin:30px 0 10px">Coming next</h3><ul class="osoon">${next.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+  <p class="small mute" style="margin:26px 0 0;max-width:80ch">The patients in the tasks and presentations are invented for practice. Doses and rules differ by country: follow local guidance.</p>`;
+}
+function hxGen(v) {
+  const g = O.gen;
+  v.innerHTML = `<div class="ogrid"><div class="ot"><p class="ph"><a href="#history">History</a></p><h2>${esc(g.n)}</h2><p>${inl(g.idea)}</p>
+  ${g.parts.map(([t, d, say, why], i) => `<h3>${i + 1}. ${esc(t)}</h3><p>${inl(d)}</p><div class="osay"><span>Say</span><p>“${esc(say)}”</p></div><p class="mute" style="font-size:15px">${inl(why)}</p>`).join('')}
+  <h3>How to talk</h3><ul>${g.talk.map(t => `<li>${inl(t)}</li>`).join('')}</ul>
+  <h3>How to present: a practice case</h3><div class="osay"><span>Say</span><p>“${esc(g.pres)}”</p></div>
+  <div class="onext"><a class="btn" href="#history/${O.hx[0].id}">Next: ${esc(O.hx[0].n)}</a><a class="btn ghost" href="#history">All complaints</a></div></div><aside class="ov hi"></aside></div>`;
+  videos($('.ov', v), g.v);
+}
+const hrow = (x, k) => `<nav class="orow" aria-label="Diseases"><a class="tx${k ? '' : ' on'}" href="#history/${x.id}">${esc(x.n)}</a>${x.dz.map(d => `<a class="tx${d.id === k ? ' on' : ''}" href="#history/${x.id}/${d.id}"${d.id === k ? ' aria-current="step"' : ''}>${esc(d.n)}</a>`).join('')}</nav>`;
+const redT = x => table({h: ['Red flag', 'Think of'], r: x.red}, 'tp');
+function hx(v, x) {
+  const side = !x.v.length, i = O.hx.indexOf(x), n = O.hx[i + 1];
+  v.innerHTML = `${hrow(x, '')}<div class="ogrid"><div class="ot"><p class="ph"><a href="#history">History</a></p><h2>${esc(x.n)}</h2>
+  <div class="odoor"><span>Practice task on the door</span><p>${esc(x.door)}</p></div><p>${inl(x.idea)}</p>
+  <div class="osay"><span>Open with</span><p>“${esc(x.first)}”</p></div>
+  ${side ? '' : `<h3>Red flags</h3>${redT(x)}`}
+  <h3>Core questions, and why</h3><p class="small mute" id="cn" aria-live="polite"></p><div class="ocks">${x.core.map(([q, w], j) => { const k = `hx/${x.id}/${j}`, on = !!S.t[k]; return `<button type="button" class="opt${on ? ' on' : ''}" data-ck="${k}" aria-pressed="${on}"><span class="box">${on ? '✓' : ''}</span><span>${esc(q)}<small>${inl(w)}</small></span></button>`; }).join('')}</div>
+  <h3>Which disease?</h3><div class="osteps">${x.dz.map(d => `<a href="#history/${x.id}/${d.id}"><span>${esc(d.n)}</span><small class="wr">${esc(d.one)}</small></a>`).join('')}</div>
+  <h3>Sources</h3><ul class="osrc">${x.src.map(([t, u]) => `<li><a href="${esc(u)}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a></li>`).join('')}</ul>
+  <div class="onext">${n ? `<a class="btn" href="#history/${n.id}">Next: ${esc(n.n)}</a>` : ''}<a class="btn ghost" href="#history">All complaints</a></div></div><aside class="ov">${side ? `<div class="card ot"><h3 style="margin-top:0">Red flags</h3>${redT(x)}</div>` : ''}</aside></div>`;
+  if (!side) videos($('.ov', v), x.v);
+  const a = hids(x), count = () => { $('#cn', v).textContent = `Tick what you asked: ${num(a)} of ${a.length}.`; }; count(); wireTicks(v, count);
+}
+function hxDz(v, x, d) {
+  const i = x.dz.indexOf(d), p = x.dz[i - 1], n = x.dz[i + 1];
+  v.innerHTML = `${hrow(x, d.id)}<div class="ogrid"><div class="ot"><p class="ph">${esc(x.n)}</p><h2>${esc(d.n)}</h2><p>${inl(d.one)}</p>
+  <h3>What to ask</h3>${table({h: ['Ask', 'Why', 'The answer that fits'], r: d.ask}, 'tb3')}
+  <h3>What argues against it</h3><p>${inl(d.not)}</p></div>
+  <div class="ot"><h3 class="otop">Next step</h3><p>${inl(d.next)}</p><h3>Present it in 30 seconds: a practice case</h3><div class="osay"><span>Say</span><p>“${esc(d.say)}”</p></div>
+  ${d.go ? `<h3>Read more on this site</h3><div class="ogo">${d.go.map(([t, h]) => `<a class="chip" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>` : ''}
+  <div class="onext">${p ? `<a class="btn ghost" href="#history/${x.id}/${p.id}">Previous</a>` : ''}${n ? `<a class="btn" href="#history/${x.id}/${n.id}">Next: ${esc(n.n)}</a>` : `<a class="btn" href="#history/${x.id}">Back to ${esc(x.n.toLowerCase())}</a>`}</div></div></div>`;
+}
+
 /* ---------- addresses ---------- */
 let at = null;
 function route(keep) {
@@ -156,6 +198,7 @@ function route(keep) {
   $$('.nav a').forEach(a => { const on = a.dataset.r === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const v = document.createElement('section'); v.className = 'view'; at = null; app.replaceChildren(v); let name = 'Examination';
   if (tab === 'signs') { const s = O.sg.find(e => e.id === id); if (s) { sign(v, s); name = s.n; } else { signList(v); name = 'Signs'; } }
+  else if (tab === 'history') { const x = O.hx.find(e => e.id === id), d = x && x.dz.find(e => e.id === sub); if (id === 'general') { hxGen(v); name = O.gen.n; } else if (d) { hxDz(v, x, d); name = `${d.n}, ${x.n}`; } else if (x) { hx(v, x); name = `${x.n} history`; } else { hxList(v); name = 'History'; } centre(v); }
   else if (tab !== 'exam') { soon(v, tab); name = SOON[tab][0]; }
   else { const x = O.ex.find(e => e.id === id), s = x && x.steps.find(e => e.id === sub);
     if (!x) list(v); else { name = x.n; if (s) { step(v, x, s); at = [x, x.steps.indexOf(s)]; name = `${s.t}, ${x.n}`; } else if (sub === 'check') check(v, x); else if (sub === 'present') present(v, x); else front(v, x); centre(v); } }

@@ -31,6 +31,8 @@
 .ovf.pic img{cursor:default}.duo .ovt{display:none}.duo .osl+.osl{margin-top:12px}
 @media(min-width:901px){.duo .ovf,.duo .ovf.f43{aspect-ratio:auto;height:calc((100vh - var(--hh) - 270px)/2);height:calc((100dvh - var(--hh) - 270px)/2);max-height:none;min-height:150px}.duo .ovc{margin-top:6px;font-size:14px;line-height:1.35}.duo .ovc b{display:inline;margin-right:6px}.duo .ovc small{margin-top:1px;font-size:12px}}
 @media(max-width:900px){.duo .ovt{display:grid}.duo .osl+.osl{margin-top:0}.duo .osh>b{display:none}.duo .osh:not(:has(span)){display:none}.duo .osl.n,.duo.sn .osl.p{display:none}.duo.sn .osl.n{display:block}}
+/* history */
+.osteps small.wr{white-space:normal;margin-left:0}.otop{margin-top:30px!important}.ocks .opt small{font-size:14px}
 /* station front, list, checklist */
 .ocard{display:flex;flex-direction:column;gap:10px;text-decoration:none}.ocard:hover{background:var(--s2);border-color:var(--line2)}.ocard h3{margin:0;font-size:21px;color:#fff}.ocard p{margin:0;color:#d8d8dd}.ocard .bar{margin-top:4px}
 .osoon{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.osoon li{padding:8px 13px;border-radius:var(--rs);border:1px solid var(--line);color:var(--mute);font-size:14.5px}
@@ -39,5 +41,5 @@
 .ochk{columns:2;column-gap:18px}.ochk section{break-inside:avoid;padding-bottom:18px}.ochk h3{margin:0 0 8px;font-size:16px}.ochk h3 a{text-decoration:none}.ochk h3 a:hover{text-decoration:underline}
 .oqs{padding-top:22px}.oqs details{margin:0 0 8px;border:1px solid var(--line);border-radius:var(--rs);background:var(--s1)}.osrc{font-size:14px!important}
 @media(max-width:900px){.ogrid{grid-template-columns:minmax(0,1fr);gap:20px}.ogrid .ov{order:-1;position:static}.ovf,.ovf.f43{max-height:none}.orow{position:static}.ochk{columns:1}}
-@media(max-width:620px){.orow{margin:-20px -16px 16px;padding:9px 16px}.ot h2{font-size:26px}.ot .tp td:first-child{width:42%}.ot table{font-size:15px}.onext .btn{flex:1 1 auto}}
+@media(max-width:620px){.osteps a:has(.wr){flex-direction:column;align-items:flex-start;gap:2px}.orow{margin:-20px -16px 16px;padding:9px 16px}.ot h2{font-size:26px}.ot .tp td:first-child{width:42%}.ot table{font-size:15px}.onext .btn{flex:1 1 auto}}
 html.peek .orow{margin-top:-14px}
