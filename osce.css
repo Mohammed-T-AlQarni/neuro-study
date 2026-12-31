@@ -25,6 +25,12 @@
 .ovw{margin:0;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--s1);color:#d8d8dd}
 .ovc{margin:10px 0 0;font-size:15px;line-height:1.45;color:#ececf0}.ovc b{display:block}.ovc small{display:block;margin-top:4px;color:var(--mute);font-size:13px}.ovc a{color:inherit}
 .ovl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ovl .chip{font-size:14px;min-height:40px;padding:5px 11px}
+/* signs: normal above, patient below, both in view on an iPad; one at a time on a phone */
+.ogh{margin:28px 0 10px}.osig{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.osig a{display:block;padding:13px 15px;border-radius:var(--rs);border:1px solid var(--line);background:var(--s1);text-decoration:none}.osig a:hover{background:var(--s3)}.osig b{display:block;color:#fff;font-weight:650}.osig small{display:block;margin-top:3px;color:var(--mute);font-size:14px;line-height:1.4}
+.osh{display:flex;align-items:center;gap:10px;min-height:30px;margin-bottom:5px}.osh b{color:var(--b);font-weight:650;font-size:15px}.osh span{display:flex;gap:4px;margin-left:auto}.osh button{min-width:38px;height:30px;border-radius:7px;border:1px solid var(--line2);background:var(--s1);cursor:pointer;font-size:14px}.osh button.on{background:var(--sel);border-color:var(--a);color:#fff}
+.ovf.pic img{cursor:default}.duo .ovt{display:none}.duo .osl+.osl{margin-top:12px}
+@media(min-width:901px){.duo .ovf,.duo .ovf.f43{aspect-ratio:auto;height:calc((100vh - var(--hh) - 270px)/2);height:calc((100dvh - var(--hh) - 270px)/2);max-height:none;min-height:150px}.duo .ovc{margin-top:6px;font-size:14px;line-height:1.35}.duo .ovc b{display:inline;margin-right:6px}.duo .ovc small{margin-top:1px;font-size:12px}}
+@media(max-width:900px){.duo .ovt{display:grid}.duo .osl+.osl{margin-top:0}.duo .osh>b{display:none}.duo .osh:not(:has(span)){display:none}.duo .osl.n,.duo.sn .osl.p{display:none}.duo.sn .osl.n{display:block}}
 /* station front, list, checklist */
 .ocard{display:flex;flex-direction:column;gap:10px;text-decoration:none}.ocard:hover{background:var(--s2);border-color:var(--line2)}.ocard h3{margin:0;font-size:21px;color:#fff}.ocard p{margin:0;color:#d8d8dd}.ocard .bar{margin-top:4px}
 .osoon{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.osoon li{padding:8px 13px;border-radius:var(--rs);border:1px solid var(--line);color:var(--mute);font-size:14.5px}

@@ -6,9 +6,9 @@
 (() => {
 const OSC = window.OSC = window.OSC || {};
 const GM = '4uAAjYzi7SY', G = 'Geeky Medics', PT = 'Physiotutors';
-/* short forms used by the other o-*.js files. y: YouTube, k: Utah, f: a clip in this repo. The word 'pos' before the name marks a positive sign */
+/* short forms used by the other o-*.js files. y: YouTube, k: Utah, f: a clip in this repo, i: a published picture from figs.js. The word 'pos' before the name marks a positive sign */
 const tag = (c, a) => { let p = 0; if (a[0] === 'pos') { p = 1; a = a.slice(1); } const [n, w, cr] = a; return Object.assign(c, {n}, w && {w}, cr && {cr}, p && {p: 1}); };
-OSC.mk = {G, P: PT, y: (y, t, ch, ...a) => tag({y, t, ch}, a), k: (k, ...a) => tag({k}, a), f: (f, ...a) => tag({f}, a), STERN: 'Video: Alejandro Stern, Stern Foundation', JAC: 'Video: Daniel Jacobson, Marshfield Clinic, and Kathleen Digre, University of Utah',
+OSC.mk = {G, P: PT, y: (y, t, ch, ...a) => tag({y, t, ch}, a), k: (k, ...a) => tag({k}, a), f: (f, ...a) => tag({f}, a), i: (i, ...a) => tag({i}, a), STERN: 'Video: Alejandro Stern, Stern Foundation', JAC: 'Video: Daniel Jacobson, Marshfield Clinic, and Kathleen Digre, University of Utah',
   start: (what, bare, extra = {}) => ({id: 'start', c: 'Start', ph: 'Start', t: 'Introduce and prepare', do: `Wash your hands. Give your name and role, and check the patient's name and date of birth. Explain, and ask for consent. ${extra.do || ''} Ask about pain before you touch.`, say: extra.say || `I would like to examine ${what}. Is that all right? Do you have any pain?`, ok: extra.ok, tip: extra.tip, stop: extra.stop, ck: ['Washes hands and introduces self', 'Confirms name and date of birth', 'Explains and gets consent', bare, ...(extra.ck || [])].filter(Boolean), v: extra.v})};
 
 OSC.ex = [

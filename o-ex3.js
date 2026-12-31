@@ -1,6 +1,6 @@
 /* NeurOSCE stations: cerebellar, Parkinson, neck stiffness, unconscious patient. Shape: HANDOFF.md section 5. New checklist items go at the end of ck. */
 (() => {
-const OSC = window.OSC, {G, P, y, k, f, start, STERN, JAC} = OSC.mk;
+const OSC = window.OSC, {G, P, y, k, f, i, start, STERN, JAC} = OSC.mk;
 const ST25 = 'Stanford Medicine 25', CB = '4Ii_lFmd7hw', COMA = 'nddp2RoyZ9Q', AAN = 'American Academy of Neurology', PDX = 'cxHpFWKIfGw';
 const UTAH = ['University of Utah. NeuroLogic Exam', 'https://neurologicexam.med.utah.edu/'];
 const VERMIS = ['Cerebellar vermis', 'anat.html#body/cereb/cb:V:Vermis'], HEMI = ['Cerebellar hemisphere', 'anat.html#body/cereb/cb:L:VI'];
@@ -193,7 +193,7 @@ OSC.ex.push(
   pos: [['Spots that do **not** fade', 'Bleeding into the skin: meningococcal disease until proved otherwise. Antibiotics now.']],
   tip: 'Looking only at the arms. On brown or black skin, check the palms, the soles and the eyelids.',
   ck: ['Looks at the whole skin', 'Glass test'], go: [['Pictures', 'lab.html#infect/pics']],
-  nov: 'Real pictures of the rash are in the infections course: use the link in the text.', v: [y('QsXCXa_BhDw', 0, 'E-Pulsepoints', 'Neck stiffness, Kernig and Brudzinski')]},
+  v: [y('QsXCXa_BhDw', 0, 'E-Pulsepoints', 'Neck stiffness, Kernig and Brudzinski'), i('in-rash', 'pos', 'Meningococcal purpura', 'Purple patches on the legs, first day in hospital.')]},
  {id: 'stiff', c: 'Neck', ph: 'Neck', t: 'Neck stiffness',
   do: 'Both hands under his head. First **turn** the head gently from side to side. Then **bend** it forward, chin towards the chest.',
   say: 'Relax your neck completely. Let me hold your head. Tell me if it hurts.',
@@ -278,7 +278,7 @@ OSC.ex.push(
   pos: [['Pupils react, but the other brainstem reflexes are gone', 'Strongly suggests drugs or a metabolic cause.'], ['A new large pupil', 'Minutes matter: head up, hypertonic saline or mannitol, scan, neurosurgeon.']],
   tip: 'Forgetting eye drops, an old eye operation or a glass eye.',
   ck: ['Size and equality', 'Light reaction on both sides'], go: [['Herniation', 'course.html#trauma/7'], ['Midbrain: III nucleus', 'anat.html#stem/5/3N~3N']],
-  nov: 'No open clip of a comatose patient was found for this step.', v: [y(COMA, 0, AAN, 'The coma examination'), k('0_a3ngkhtt', 'Light reflex, awake and normal')]},
+  v: [y(COMA, 0, AAN, 'The coma examination'), k('0_a3ngkhtt', 'Light reflex, awake and normal'), i('tb-blown-pupil', 'pos', 'One wide pupil', 'The right lid hangs, and the right pupil is wide and does not react. This man was fully awake: here the nerve itself was injured.')]},
  {id: 'eyes', c: 'Eye movements', ph: 'Brainstem', t: 'Eye position and movements',
   do: 'Look at the eyes at rest. Then, **only if the neck is safe**, turn the head quickly to one side and the other (oculocephalic reflex, “doll\'s eyes”). If the neck is not safe, a specialist can use cold water in the ear. Touch the edge of the cornea with cotton: both eyes should blink.',
   ok: 'The eyes move against the head and keep looking at the same place. Both eyes blink.',

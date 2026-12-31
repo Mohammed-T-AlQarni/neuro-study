@@ -25,14 +25,15 @@ const poster = c => c.y ? `https://i.ytimg.com/vi/${c.y}/hqdefault.jpg` : c.k ? 
 const player = c => c.y ? `https://www.youtube-nocookie.com/embed/${c.y}?${c.t ? `start=${c.t}&` : ''}rel=0&playsinline=1&autoplay=1`
   : `${KAL}/sp/81612200/embedIframeJs/uiconf_id/44640261/partner_id/816122?iframeembed=true&playerId=k1&entry_id=${c.k}&flashvars[autoPlay]=true`;
 const time = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
-const credit = c => c.y ? `<a href="https://www.youtube.com/watch?v=${c.y}${c.t ? `&t=${c.t}s` : ''}" target="_blank" rel="noopener">${esc(c.ch)} on YouTube</a>${c.t ? `. Starts at ${time(c.t)}` : ''}. An advert may come first.`
+const credit = c => c.i ? (F => F ? `${esc(F[2])}, ${F[4]}${F[5] ? ', cropped' : ''}. <a href="https://doi.org/${esc(F[3])}" target="_blank" rel="noopener">Source</a>` : '')((window.FIGS || {})[c.i]) : c.y ? `<a href="https://www.youtube.com/watch?v=${c.y}${c.t ? `&t=${c.t}s` : ''}" target="_blank" rel="noopener">${esc(c.ch)} on YouTube</a>${c.t ? `. Starts at ${time(c.t)}` : ''}. An advert may come first.`
   : c.k ? `Real recording: <a href="https://neurologicexam.med.utah.edu/" target="_blank" rel="noopener">NeuroLogic Exam, University of Utah</a>, CC BY-NC-SA.${c.cr ? ' ' + esc(c.cr) + '.' : ''}` : esc(c.cr);
 const NEED = 'This video needs internet.';
-let watch = null; /* what to do when the connection comes or goes */
-['online', 'offline'].forEach(e => addEventListener(e, () => watch && watch()));
+const watch = new Set(); /* what to do when the connection comes or goes, one entry for each screen */
+['online', 'offline'].forEach(e => addEventListener(e, () => watch.forEach(f => f())));
 function screen(box, c) {
-  const off = () => { if (c.f || $('.ovn', box)) return; const p = document.createElement('p'); p.className = 'ovn'; p.setAttribute('role', 'status'); p.textContent = NEED; box.append(p); };
+  const off = () => { if (c.f || c.i || $('.ovn', box)) return; const p = document.createElement('p'); p.className = 'ovn'; p.setAttribute('role', 'status'); p.textContent = NEED; box.append(p); };
   const idle = () => {
+    if (c.i) { box.className = 'ovf f43 pic'; box.innerHTML = `<img src="img/co/${c.i}.webp" alt="${esc(c.n)}">`; return; }
     box.className = `ovf${c.k ? ' f43' : ''}${c.y ? ' y' : ''}`; box.innerHTML = `<button type="button" class="ovp" aria-label="Play: ${esc(c.n)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></span></button>`;
     if (poster(c)) { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.onerror = () => { im.remove(); off(); }; im.src = poster(c); box.prepend(im); }
     if (!navigator.onLine) off();
@@ -43,7 +44,8 @@ function screen(box, c) {
     if (!navigator.onLine) { off(); return; }
     const f = document.createElement('iframe'); f.title = c.n; f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = player(c); box.replaceChildren(f);
   };
-  watch = () => { if (!box.isConnected) { watch = null; return; } if (!$('iframe,video', box)) idle(); };
+  if (box.owatch) watch.delete(box.owatch);
+  box.owatch = () => { if (!box.isConnected) { watch.delete(box.owatch); return; } if (!c.i && !$('iframe,video', box)) idle(); }; watch.add(box.owatch);
   idle();
 }
 /* the box beside the text: "How to do it" and "What positive looks like", then the clips of that group */
@@ -52,9 +54,9 @@ function videos(host, clips, nov) {
   host.innerHTML = `${two ? '<div class="ovt" id="vg"><button type="button" data-vg="how" class="on" aria-pressed="true">How to do it</button><button type="button" data-vg="pos" aria-pressed="false">What positive looks like</button></div>' : ''}<div id="vb"></div>`;
   const show = k => {
     const L = g[k], b = $('#vb', host); $$('[data-vg]', host).forEach(x => { const on = x.dataset.vg === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-    if (!L.length) { watch = null; b.innerHTML = `<p class="ovw">${esc(nov)}</p>`; return; }
+    if (!L.length) { b.innerHTML = `<p class="ovw">${esc(nov)}</p>`; return; }
     b.innerHTML = `<div class="ovf"></div><p class="ovc" aria-live="polite"></p>${L.length > 1 ? `<div class="ovl" id="vl">${L.map((c, i) => `<button type="button" class="chip" data-vc="${k}${i}">${esc(c.n)}</button>`).join('')}</div>` : ''}`;
-    const pick = i => { const c = L[i]; $$('[data-vc]', b).forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-pressed', i === j); }); screen($('.ovf', b), c); $('.ovc', b).innerHTML = `<b>${esc(c.n)}</b>${c.w ? esc(c.w) : ''}<small>${credit(c)}</small>`; };
+    const pick = i => { const c = L[i]; $$('[data-vc]', b).forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-pressed', i === j); }); screen($('.ovf', b), c); $('.ovc', b).innerHTML = `<b>${esc(c.n)}</b>${c.w ? inl(c.w) : ''}<small>${credit(c)}</small>`; };
     $$('[data-vc]', b).forEach((x, i) => { x.onclick = () => pick(i); }); pick(0);
   };
   $$('[data-vg]', host).forEach(x => { x.onclick = () => { if (!x.classList.contains('on')) show(x.dataset.vg); }; }); show('how');
@@ -62,7 +64,6 @@ function videos(host, clips, nov) {
 
 /* ---------- examination ---------- */
 const SOON = {
-  signs: ['Signs', 'What a positive sign means: a normal clip beside a patient, where the lesion is, the causes, and how much to trust it.'],
   history: ['History', 'What to ask for each complaint, why you ask it, the red flags, and how to present it in 30 seconds.'],
   practice: ['Practice', 'A timer, a patient who answers your questions, and then a checklist of what you missed.']};
 const soon = (v, k) => { v.innerHTML = `<div class="vh"><div><h2>${SOON[k][0]}</h2><p class="olead">${SOON[k][1]}</p></div></div><div class="card"><h3>Coming next</h3><p style="margin:0">This part is not ready yet. Start with the examination of the upper limb.</p><div class="ctl"><a class="btn" href="#exam/ul">Open upper limb</a></div></div>`; };
@@ -90,12 +91,13 @@ function front(v, x) {
 }
 
 function step(v, x, s) {
-  const i = x.steps.indexOf(s), p = x.steps[i - 1], n = x.steps[i + 1];
+  const i = x.steps.indexOf(s), p = x.steps[i - 1], n = x.steps[i + 1], signs = (O.sg || []).filter(g => (g.ex || []).includes(`${x.id}/${s.id}`));
   v.innerHTML = `${row(x, s.id)}<div class="ogrid"><div class="ot"><p class="ph">Step ${i + 1} of ${x.steps.length}. ${esc(s.ph)}</p><h2>${esc(s.t)}</h2>${md(s.do)}${s.tb ? table(s.tb, 'tb3') : ''}
   ${s.say ? `<div class="osay"><span>Say</span><p>“${esc(s.say)}”</p></div>` : ''}
   ${s.ok ? `<h3>Normal</h3><p>${inl(s.ok)}</p>` : ''}${s.pos ? `<h3>What a positive finding means</h3>${table({h: ['You see', 'It means'], r: s.pos}, 'tp')}` : ''}
   ${s.more ? `<details><summary>${esc(s.mt || 'More')}</summary><div>${md(s.more)}</div></details>` : ''}
   ${s.stop ? `<div class="warn"><b>Safety</b>${inl(s.stop)}</div>` : ''}${s.tip ? `<div class="fb"><b>Common mistake</b>${inl(s.tip)}</div>` : ''}
+  ${signs.length ? `<h3>The signs</h3><div class="ogo">${signs.map(g => `<a class="chip" href="#signs/${g.id}">${esc(g.n)}</a>`).join('')}</div>` : ''}
   ${s.go ? `<h3>See it on this site</h3><div class="ogo">${s.go.map(([t, h]) => `<a class="chip" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>` : ''}
   <h3>Tick what you did</h3>${ticks(x, s)}
   <div class="onext">${p ? `<a class="btn ghost" href="#exam/${x.id}/${p.id}">Previous</a>` : ''}<a class="btn" href="#exam/${x.id}/${n ? n.id : 'present'}">Next: ${esc(n ? n.c || n.t : 'present')}</a></div></div><aside class="ov"></aside></div>`;
@@ -122,13 +124,39 @@ function present(v, x) {
   <div class="onext"><a class="btn" href="#exam/${x.id}/check">Full checklist</a><a class="btn ghost" href="#exam">All stations</a></div></div></div>`;
 }
 
+/* ---------- signs ---------- */
+function signList(v) {
+  const G = [...new Set(O.sg.map(s => s.g))];
+  v.innerHTML = `<div class="vh"><div><h2>Signs</h2><p class="olead">${O.sg.length} signs. Each one shows the normal test beside the abnormal one, where the lesion is, the causes, and how much to trust it.</p></div></div>
+  ${G.map(g => `<h3 class="ogh">${esc(g)}</h3><div class="osig">${O.sg.filter(s => s.g === g).map(s => `<a href="#signs/${s.id}"><b>${esc(s.n)}</b><small>${esc(s.see.replace(/\*\*/g, ''))}</small></a>`).join('')}</div>`).join('')}`;
+}
+function slot(host, title, L) { /* one screen with its caption; more than one clip: small buttons */
+  host.innerHTML = `<div class="osh"><b>${title}</b>${L.length > 1 ? `<span id="s${title}">${L.map((c, j) => `<button type="button" data-${title.toLowerCase()}="${j}" aria-label="${esc(c.n)}">${j + 1}</button>`).join('')}</span>` : ''}</div><div class="ovf"></div><p class="ovc"></p>`;
+  const pick = j => { const c = L[j]; $$('.osh button', host).forEach((b, n) => b.classList.toggle('on', n === j)); screen($('.ovf', host), c); $('.ovc', host).innerHTML = `<b>${esc(c.n)}</b>${c.w ? inl(c.w) : ''}<small>${credit(c)}</small>`; };
+  $$('.osh button', host).forEach((b, j) => { b.onclick = () => pick(j); }); pick(0);
+}
+function sign(v, s) {
+  const i = O.sg.indexOf(s), p = O.sg[i - 1], n = O.sg[i + 1], ex = (s.ex || []).map(a => { const [e, t] = a.split('/'), x = O.ex.find(q => q.id === e), st = x && x.steps.find(q => q.id === t); return st ? [`${x.n}: ${st.c || st.t}`, `#exam/${a}`] : null; }).filter(Boolean), two = s.norm.length && s.abn.length;
+  v.innerHTML = `<div class="ogrid"><div class="ot"><p class="ph"><a href="#signs">Signs</a>. ${esc(s.g)}</p><h2>${esc(s.n)}</h2>
+  <h3>What you see</h3><p>${inl(s.see)}</p><h3>Where the lesion is</h3><p>${inl(s.site)}</p><h3>Causes</h3><ul>${s.why.map(w => `<li>${inl(w)}</li>`).join('')}</ul>
+  <div class="fb"><b>Common mistake</b>${inl(s.trap)}</div>
+  ${s.ev ? `<h3>How much to trust it</h3><p>${inl(s.ev.t)} <a href="${esc(s.ev.u)}" target="_blank" rel="noopener">${esc(s.ev.r)}</a></p>` : ''}
+  ${ex.length ? `<h3>How to test it</h3><div class="ogo">${ex.map(([t, h]) => `<a class="chip" href="${h}">${esc(t)}</a>`).join('')}</div>` : ''}
+  ${s.go ? `<h3>See it on this site</h3><div class="ogo">${s.go.map(([t, h]) => `<a class="chip" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>` : ''}
+  <div class="onext">${p ? `<a class="btn ghost" href="#signs/${p.id}">Previous</a>` : ''}${n ? `<a class="btn" href="#signs/${n.id}">Next: ${esc(n.n)}</a>` : '<a class="btn" href="#signs">All signs</a>'}</div></div>
+  <aside class="ov hi${two ? ' duo' : ''}">${two ? '<div class="ovt" id="vd"><button type="button" data-vd="n">Normal</button><button type="button" data-vd="p" class="on">Abnormal</button></div>' : ''}${s.norm.length ? '<div class="osl n"></div>' : ''}<div class="osl p"></div></aside></div>`;
+  if (s.norm.length) slot($('.osl.n', v), 'Normal', s.norm); slot($('.osl.p', v), two ? 'Abnormal' : 'Watch', s.abn);
+  const a = $('.ov', v); $$('[data-vd]', v).forEach(b => { b.onclick = () => { $$('[data-vd]', v).forEach(x => x.classList.toggle('on', x === b)); a.classList.toggle('sn', b.dataset.vd === 'n'); }; });
+}
+
 /* ---------- addresses ---------- */
 let at = null;
 function route(keep) {
   const [tab0, id, sub] = location.hash.slice(1).split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }), tab = ['exam', 'signs', 'history', 'practice'].includes(tab0) ? tab0 : 'exam';
   $$('.nav a').forEach(a => { const on = a.dataset.r === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  const v = document.createElement('section'); v.className = 'view'; watch = null; at = null; app.replaceChildren(v); let name = 'Examination';
-  if (tab !== 'exam') { soon(v, tab); name = SOON[tab][0]; }
+  const v = document.createElement('section'); v.className = 'view'; at = null; app.replaceChildren(v); let name = 'Examination';
+  if (tab === 'signs') { const s = O.sg.find(e => e.id === id); if (s) { sign(v, s); name = s.n; } else { signList(v); name = 'Signs'; } }
+  else if (tab !== 'exam') { soon(v, tab); name = SOON[tab][0]; }
   else { const x = O.ex.find(e => e.id === id), s = x && x.steps.find(e => e.id === sub);
     if (!x) list(v); else { name = x.n; if (s) { step(v, x, s); at = [x, x.steps.indexOf(s)]; name = `${s.t}, ${x.n}`; } else if (sub === 'check') check(v, x); else if (sub === 'present') present(v, x); else front(v, x); centre(v); } }
   document.title = `${name} · NeurOSCE`; if (keep !== true) scrollTo({top: 0, behavior: 'instant'});

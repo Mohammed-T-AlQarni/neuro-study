@@ -115,7 +115,10 @@ Added in N2 (use the same in every station):
 - Step: `c` short name for the row, `ck` checklist items (**ticks are saved by place: add new items at the end**), `tb` a table `{h, r}`, `go` links to this site `[[name, address]]`, `nov` why there is no positive clip, `more` a folded note.
 - Station: `idea` one short paragraph, `fin.tb` and `fin.note`, `src` as `[[title, address]]`. `OSC.next` in `o-ex.js` lists the stations not made yet: take a name out when its station is ready.
 - Extra addresses: `#exam/ul/check` (full checklist) and `#exam/ul/present`. Ticks: `ns:osce` = `{t: {'ul/drift/0': 1}}`.
-- `osce.js` draws every station from the data. N3 to N5 should need only `o-ex.js`.
+- `osce.js` draws everything from the data. Stations: `o-ex.js` (upper limb, shared helpers `OSC.mk`), `o-ex2.js`, `o-ex3.js`, `o-ex4.js`. Signs: `o-sg.js`.
+- Clips: `mk.y` YouTube, `mk.k` Utah, `mk.f` a clip in this repo (needs a `.webp` with the same name), `mk.i` a picture from `figs.js`. In exam steps the word `'pos'` before the name marks a positive sign.
+- Signs also have `ex: ['ul/drift']`: the exam step then shows a link to the sign by itself.
+- Some Utah clips are **sound only** (0_an3badbd, 0_ly8fd17c, 0_hthf0ng3, 0_ibqx7ar6). Say so.
 - Real playback can only be checked in a real browser: the test uses stand-ins for the video sites.
 
 3D and pathway addresses that work: see the `s` list in `search-data.js`.

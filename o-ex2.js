@@ -1,6 +1,6 @@
 /* NeurOSCE stations: lower limb, cranial nerves, speech and higher functions, gait. Shape: HANDOFF.md section 5. New checklist items go at the end of ck. */
 (() => {
-const OSC = window.OSC, {G, P, y, k, f, start, STERN, JAC} = OSC.mk;
+const OSC = window.OSC, {G, P, y, k, i, start, STERN, JAC} = OSC.mk;
 const LL = 'IdmQSVZN05I', CN = 'yZ5kV7dJoZw', CST = ['Corticospinal tract', 'anat.html#paths/cst'];
 const UTAH = ['University of Utah. NeuroLogic Exam', 'https://neurologicexam.med.utah.edu/'];
 
@@ -36,7 +36,7 @@ OSC.ex.push(
   pos: [['Wasting and fasciculations', 'Lower motor neurone.'], ['High arch with claw toes', 'A long-standing neuropathy, often inherited.'], ['Ulcer on a pressure point that does not hurt', 'Lost pain feeling, often from diabetes.'], ['One leg thinner and shorter', 'A problem since childhood.']],
   tip: 'Forgetting the back. A scar over the spine can explain everything.',
   ck: ['Scars, including the back', 'Wasting of thigh, shin and foot', 'Fasciculations', 'Feet: arches, toes and ulcers'], go: [['Inherited neuropathy', 'course.html#neurop/4']],
-  v: [k('0_nse73qdz', 'Looking at the legs'), k('0_mwj1i6hz', 'pos', 'Wasting of the left leg', 'Compare the two calves. The dark skin marks gave the cause: neurofibromatosis. No sound.', STERN)]},
+  v: [k('0_nse73qdz', 'Looking at the legs'), k('0_mwj1i6hz', 'pos', 'Wasting of the left leg', 'Compare the two calves. The dark skin marks gave the cause: neurofibromatosis. No sound.', STERN), i('np-ulcer', 'pos', 'A painless ulcer', 'Under the big toe, where the load is greatest.')]},
  {id: 'tone', ph: 'Motor', t: 'Tone and clonus',
   do: '**Roll** each leg from side to side and watch the foot flop. **Lift** the knee quickly: the heel should stay on the bed. For **clonus**, bend the knee a little, move the ankle gently, then push the foot up sharply and hold it.',
   say: 'Let your legs go heavy and floppy. Let me move them.',
