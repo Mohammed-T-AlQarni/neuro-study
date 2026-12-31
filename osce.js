@@ -21,7 +21,7 @@ const wireTicks = (v, after) => $$('[data-ck]', v).forEach(b => { b.onclick = ()
 
 /* ---------- video ---------- */
 const KAL = 'https://cdnapisec.kaltura.com/p/816122';
-const poster = c => c.y ? `https://i.ytimg.com/vi/${c.y}/hqdefault.jpg` : c.k ? `${KAL}/thumbnail/entry_id/${c.k}/width/640` : '';
+const poster = c => c.y ? `https://i.ytimg.com/vi/${c.y}/hqdefault.jpg` : c.k ? `${KAL}/thumbnail/entry_id/${c.k}/width/640` : c.f ? c.f.replace(/mp4$/, 'webp') : '';
 const player = c => c.y ? `https://www.youtube-nocookie.com/embed/${c.y}?${c.t ? `start=${c.t}&` : ''}rel=0&playsinline=1&autoplay=1`
   : `${KAL}/sp/81612200/embedIframeJs/uiconf_id/44640261/partner_id/816122?iframeembed=true&playerId=k1&entry_id=${c.k}&flashvars[autoPlay]=true`;
 const time = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
