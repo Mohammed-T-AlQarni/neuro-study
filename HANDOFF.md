@@ -65,7 +65,7 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N0 | Find content, write the plan | **DONE** 31 Dec 2026. `docs/neurosce/SOURCES.md` |
 | N1 | Search the whole site | **DONE** 31 Dec 2026, live, e41d4a8 |
 | N2 | NeurOSCE page and first station (upper limb) | **DONE** 31 Dec 2026, live, 84a95a8. Page with four tabs; upper limb in 14 steps, 57 checklist points, 32 videos. No open clip of a positive Hoffmann sign found. Not in search or on the home page yet (N11) |
-| N3 | Exams: lower limb, cranial nerves, speech and higher functions, gait | TODO |
+| N3 | Exams: lower limb, cranial nerves, speech and higher functions, gait | IN PROGRESS (31 Dec 2026) |
 | N4 | Exams: cerebellar, Parkinson, neck stiffness, unconscious patient | TODO |
 | N5 | Exams: back and nerve roots, hand nerves, dizziness, eyes | TODO |
 | N6 | Signs library: normal beside abnormal | TODO |
