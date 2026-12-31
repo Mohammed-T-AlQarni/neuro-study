@@ -74,7 +74,7 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N9 | History: tremor, memory loss, back pain with leg symptoms, head injury, fever with confusion | **DONE** 31 Dec 2026, live, a136f12. `o-hx3.js`: tremor, memory loss, back pain with leg symptoms, head injury, fever with confusion, 4 each. All 12 complaints are ready |
 | N10 | Practice station | DONE. `o-pr.js` (14 invented patients: 9 history, 5 examination; two shared question lists), practice mode in `osce.js`. 5123ba5 |
 | N11 | Join it to the site: search, home, backup, full test | DONE. Home card and menu, search group, "At the bedside" in 62 lectures, backup, all tests of section 3 good. 3d0dd76 |
-| N12 | Independent fact check | TODO. Needs a new chat: the chat that wrote N2 to N11 must not check itself. Start with "Run next prompt" |
+| N12 | Independent fact check | IN PROGRESS. A separate agent that wrote none of it (the owner asked for this, 31 Dec 2026) |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
