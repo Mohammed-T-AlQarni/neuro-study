@@ -115,7 +115,7 @@ function present(v, x) {
   const f = x.fin;
   v.innerHTML = `${row(x, 'present')}<div class="ogrid"><div class="ot"><p class="ph">${esc(x.n)}</p><h2>Present your findings</h2><p>Say the main finding first, then the pattern, then where the lesion is.</p>
   <h3>Put it together</h3>${table(f.tb)}${f.note ? `<div class="fb"><b>Remember</b>${inl(f.note)}</div>` : ''}
-  <h3>If it is normal</h3><div class="osay"><span>Say</span><p>“${esc(f.norm)}”</p></div><h3>If it is abnormal: a practice case</h3><div class="osay"><span>Say</span><p>“${esc(f.abn)}”</p></div></div>
+  <h3>${esc(f.nl || 'If it is normal')}</h3><div class="osay"><span>Say</span><p>“${esc(f.norm)}”</p></div><h3>${esc(f.al || 'If it is abnormal: a practice case')}</h3><div class="osay"><span>Say</span><p>“${esc(f.abn)}”</p></div></div>
   <div class="ot oqs"><h2>The examiner asks</h2><p>Answer aloud first, then open it.</p>${x.ask.map(([q, w]) => `<details><summary>${esc(q)}</summary><div><p>${inl(w)}</p></div></details>`).join('')}
   <h3>Often missed</h3><ul>${x.miss.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
   <h3>Sources</h3><ul class="osrc">${x.src.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>
