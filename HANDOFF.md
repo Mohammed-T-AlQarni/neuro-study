@@ -72,8 +72,8 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N7 | History: general structure, headache, weakness, seizure or blackout | **DONE** 31 Dec 2026, live, cfd0325. `o-hx.js`: general structure, headache (6 diseases), weakness (5), seizure or blackout (4) |
 | N8 | History: dizziness, numbness, vision loss, double vision | **DONE** 31 Dec 2026, live, 561b668. `o-hx2.js`: dizziness, numbness, loss of vision, double vision, 4 diseases each |
 | N9 | History: tremor, memory loss, back pain with leg symptoms, head injury, fever with confusion | **DONE** 31 Dec 2026, live, a136f12. `o-hx3.js`: tremor, memory loss, back pain with leg symptoms, head injury, fever with confusion, 4 each. All 12 complaints are ready |
-| N10 | Practice station | IN PROGRESS (31 Dec 2026) |
-| N11 | Join it to the site: search, home, backup, full test | TODO |
+| N10 | Practice station | DONE. `o-pr.js` (14 invented patients: 9 history, 5 examination; two shared question lists), practice mode in `osce.js`. 5123ba5 |
+| N11 | Join it to the site: search, home, backup, full test | IN PROGRESS |
 | N12 | Independent fact check | TODO |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
