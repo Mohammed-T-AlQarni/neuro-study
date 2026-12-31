@@ -68,8 +68,8 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N3 | Exams: lower limb, cranial nerves, speech and higher functions, gait | **DONE** 31 Dec 2026, live, a94ddda. In `o-ex2.js`: lower limb 13 steps, cranial nerves 13, speech and higher functions 12, gait 10. Start times checked on screen |
 | N4 | Exams: cerebellar, Parkinson, neck stiffness, unconscious patient | **DONE** 31 Dec 2026, live, e2a8fd0. In `o-ex3.js`: cerebellar 10 steps, Parkinson 9, neck stiffness 8, unconscious 8. No open patient clips of bradykinesia, neck stiffness or coma signs were found, and the steps say so |
 | N5 | Exams: back and nerve roots, hand nerves, dizziness, eyes | **DONE** 31 Dec 2026, live, 4b87325. In `o-ex4.js`: back 9 steps, hand nerves 8, dizziness 8, eyes 8. All 13 stations are ready. Dizziness uses the clips in `data/lab`, which work offline |
-| N6 | Signs library: normal beside abnormal | IN PROGRESS (31 Dec 2026) |
-| N7 | History: general structure, headache, weakness, seizure or blackout | TODO |
+| N6 | Signs library: normal beside abnormal | **DONE** 31 Dec 2026, live, 2d8e156. `o-sg.js`: 65 signs in 11 groups, 19 with accuracy numbers from `SOURCES.md`, linked from the exam steps. 14 have no normal clip beside them |
+| N7 | History: general structure, headache, weakness, seizure or blackout | IN PROGRESS (31 Dec 2026) |
 | N8 | History: dizziness, numbness, vision loss, double vision | TODO |
 | N9 | History: tremor, memory loss, back pain with leg symptoms, head injury, fever with confusion | TODO |
 | N10 | Practice station | TODO |
