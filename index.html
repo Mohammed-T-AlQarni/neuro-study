@@ -25,10 +25,11 @@
 .mod{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);overflow:hidden;min-height:230px}
 .mod .pic{background:#000;overflow:hidden;position:relative}.mod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mod .tx{padding:22px;display:flex;flex-direction:column}.mod h3{font-size:22px;margin-bottom:8px}.mod p{font-size:15px;color:#d2d2d7;margin:0 0 10px}.mod .st{margin-top:auto;font-size:14px;color:var(--a)}
+.osc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;border:1px solid var(--line2);background:var(--s1);border-radius:var(--r);padding:28px}.ox h2{margin-bottom:12px}.ox p{font-size:17px;color:#d2d2d7;margin:0 0 20px;max-width:44ch}.od{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.od a{text-decoration:none;border:1px solid var(--line2);background:var(--s2);border-radius:var(--rs);padding:16px 18px;transition:border-color .15s}.od a:hover{border-color:var(--a)}.od b{display:block;font-size:18px;font-weight:650;color:#fff}.od span{display:block;font-size:14.5px;line-height:1.4;color:var(--mute);margin-top:3px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row a{padding:18px 20px}
 footer{max-width:1320px;margin:0 auto;padding:36px 20px 50px;color:var(--mute);font-size:14px}
 @media(max-width:980px){.go{grid-template-columns:repeat(2,minmax(0,1fr))}.mods{grid-template-columns:1fr}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0;padding-top:22px;gap:6px}.hero img{max-width:430px}.go,.row{grid-template-columns:1fr}.mod{min-height:190px}.mod .tx{padding:16px}}
+@media(max-width:760px){.osc{grid-template-columns:1fr;padding:20px 16px;gap:18px}.od{grid-template-columns:1fr}.hero{grid-template-columns:1fr;min-height:0;padding-top:22px;gap:6px}.hero img{max-width:430px}.go,.row{grid-template-columns:1fr}.mod{min-height:190px}.mod .tx{padding:16px}}
 </style>
 </head>
 <body>
@@ -39,6 +40,8 @@ footer{max-width:1320px;margin:0 auto;padding:36px 20px 50px;color:var(--mute);f
   <div class="acts"><a class="btn" id="cont" href="course.html#anat">Start the first course</a><a class="btn ghost" id="due" href="study.html" hidden></a><a class="btn ghost" id="inst" href="study.html#offline">Install as an app</a></div></div>
   <a href="anat.html#paths" aria-label="Follow a pathway"><img src="img/hero.webp" width="980" height="1090" alt="Real fibre tracts inside a glass brain, continuing into the spinal cord"></a>
 </section>
+<section class="sec"><div class="osc"><div class="ox"><h2>NeurOSCE: clinical skills</h2><p>Examine, find the sign, take the history, then try it on a patient. Real videos beside the text.</p><a class="btn" href="osce.html#practice" id="op">Practise on a patient</a></div>
+  <div class="od"><a href="osce.html#exam"><b>Examination</b><span>13 stations, step by step, with checklists</span></a><a href="osce.html#signs"><b>Signs</b><span>65 signs: normal beside abnormal</span></a><a href="osce.html#history"><b>History</b><span>12 complaints, what to ask and why</span></a><a href="osce.html#practice"><b>Practice</b><span id="s3">14 invented patients, 8 minutes each</span></a></div></div></section>
 <section class="sec"><h2>Courses</h2><p>Each lecture is reading with the picture beside it, questions as you go, a task in the matching tool, and a short test.</p>
   <div class="crs" id="crs">
     <a href="course.html#anat" data-k="anat" data-n="21"><img src="img/home_3d.webp" alt=""><div><h3>Anatomy and physiology</h3><p>Neurons, brain, brainstem, cord, pathways, special senses, consciousness. Start here.</p><span class="st">21 lectures</span></div></a>
@@ -87,6 +90,7 @@ const HC = {
 { const get = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }, $ = i => document.getElementById(i);
   const n = Object.keys(get('strokeloc:v1').cases || {}).length; if (n) $('s1').textContent = `${n} of 16 cases done`;
   const p = Object.keys(get('pn:v1').cases || {}).length; if (p) $('s2').textContent = `${p} of 12 cases done`;
+  const pd = Object.keys(get('ns:osce').p || {}).length; if (pd) $('s3').textContent = `${pd} of 14 patients done`;
   const C = get('ns:course'), dn = C.done || {}; document.querySelectorAll('#crs a').forEach(a => { const t = +a.dataset.n, q = Object.keys(dn).filter(x => x.startsWith(a.dataset.k + '/')).length; if (q) { a.querySelector('.st').textContent = `${q} of ${t} lectures done`; a.querySelector('div').insertAdjacentHTML('beforeend', `<span class="bar2"><i style="width:${100 * q / t}%"></i></span>`); } });
   if (C.at) { $('cont').href = 'course.html#' + C.at; $('cont').textContent = 'Continue where you stopped'; }
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('inst').hidden = true;

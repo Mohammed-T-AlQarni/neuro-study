@@ -65,6 +65,16 @@ async def main():
         if OUT: await shot('hx_' + k.replace('/', '_'), True)
       if hx:
         T(f'{tag} {len(hx)} history pages', not bads, str(bads[:4])); await go('#history/headache'); await wait(150); await g.locator('[data-ck]').first.click(); T(f'{tag} question ticked', (await g.locator('#cn').inner_text()).startswith('Tick what you asked: 1 of')); await back(); await wait(100); T(f'{tag} Back undoes it', await g.locator('[data-ck].on').count() == 0)
+      # joined to the site: home card, menu, search, lectures, backup
+      ids = set(await g.evaluate("[...OSC.ex.flatMap(e=>['exam/'+e.id,...e.steps.map(s=>`exam/${e.id}/${s.id}`)]),...OSC.sg.map(s=>'signs/'+s.id),...OSC.hx.flatMap(h=>['history/'+h.id,...h.dz.map(d=>`history/${h.id}/${d.id}`)]),'history/general',...OSC.pr.map(p=>'practice/'+p.id)]")); cnt = await g.evaluate("[OSC.ex.length,OSC.sg.length,OSC.hx.length,OSC.pr.length].join()")
+      await g.goto(U + 'index.html'); await wait(500); T(f'{tag} home numbers are right', cnt == ','.join(re.findall(r'\d+', x)[0] for x in await g.locator('.od span').all_inner_texts()), cnt); T(f'{tag} home fits', await over() <= 0); await shot('home'); T(f'{tag} home menu', await g.locator('.nav a[href="osce.html"]').count() == 1)
+      if tag == '1148':
+        await g.click('.findbar'); await wait(800); so = {x[3].split('#')[1] for x in await g.evaluate('SEARCH.o')}; T('search has every page', so == ids, str(list(so ^ ids)[:5]))
+        for q, u in [('hoffmann', 'signs/hoff'), ('lower limb examination', 'exam/ll'), ('cauda equina history', 'history/back'), ('spurling', 'signs/spurl'), ('gowers', 'signs/gowers')]:
+          await g.fill('.srt input', q); await wait(200); h = await g.evaluate("[...document.querySelectorAll('.sri')].map(a=>a.getAttribute('href'))"); T(f'search {q}', any(x.endswith(u) or x.split('#')[-1].startswith(u + '/') for x in h[:4]), str(h[:4]))
+        await shot('search'); await g.goto(U + 'course.html#ms/2'); await g.wait_for_selector('.bed a'); bd = await g.evaluate("Object.values(BED).flatMap(x=>x.split('; ').map(y=>y.split('=')[0]))"); T(f'{len(bd)} lecture links lead somewhere', not set(bd) - ids, str(set(bd) - ids));
+        await g.locator('.bed').scroll_into_view_if_needed(); await shot('bed'); await g.locator('.bed a').first.click(); await wait(500); T('lecture opens the sign', 'osce.html#signs/ino' in g.url); await back(); await wait(600); T('Back returns to the lecture', 'course.html#ms/2' in g.url, g.url)
+      await g.goto(U + 'osce.html#practice'); await wait(400)
       # practice: every patient from door to result
       prs = await g.evaluate("(OSC.pr||[]).map(p=>[p.id,p.check.map(c=>c[0])])"); bads = []
       for k, ch in prs:

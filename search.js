@@ -13,6 +13,7 @@ function index() {
   D.t.forEach(([t, u, c]) => IX.push({k: 'T', nt: ' ' + norm(t + ' ' + c), nh: '', nb: '', t, d: `Tool · ${c}`, u}));
   document.querySelectorAll('.go a').forEach(a => { const u = a.getAttribute('href'), b = a.querySelector('b'); if (b && !/^lab/.test(u)) IX.push({k: 'T', nt: ' ' + norm(a.textContent), nh: '', nb: '', t: b.textContent, d: 'Tool', u}); });
   D.r.forEach(([t, d, b, u]) => { const nh = ' ' + norm(t), nb = ' ' + norm(b); voc(nh); voc(nb); IX.push({k: 'R', nt: ' ', nh, nb, t, d, b, u}); });
+  (D.o || []).forEach(([t, d, b, u]) => { const pr = d === 'Practice patient', nh = pr ? ' practice' : ' ' + norm(t), nb = ' ' + norm(pr ? t + ' ' + b : b); voc(nh); voc(nb); IX.push({k: 'O', nt: ' ', nh, nb, t, d, b, u}); });
   D.s.forEach(([t, u, kd]) => IX.push({k: 'S', nt: ' ' + norm(t), nh: '', nb: '', t, d: kd, u}));
 }
 const near = (a, b) => { /* one typing slip apart: a letter changed, missing, added or swapped */
@@ -29,8 +30,8 @@ function find(q) {
   const full = norm(q); if (full.length < 2) return null; let ws = full.split(' ').filter(w => !/^(the|a|an|of|in|and|or|to|is|for|with|what|how)$/.test(w)), note = ''; if (!ws.length) ws = full.split(' ');
   const run = ws => { const W = ws.map((w, i) => [w, ...(ALIAS[w] && !(w === 'bells' && ws[i + 1] === 'palsy') ? [ALIAS[w]] : []), ...(w === 'bells' ? ['facial'] : [])]), f = ws.join(' '); return IX.map(e => ({e, s: score(e, W, f)})).filter(x => x.s).sort((a, b) => b.s - a.s); };
   let r = run(ws); if (!r.length) { const w2 = ws.map(w => [...VOC.keys()].some(v => v.startsWith(w)) || ALIAS[w] ? w : fix(w) || w); if (w2.join() !== ws.join()) { r = run(w2); if (r.length) { note = w2.join(' '); ws = w2; } } }
-  const per = {}, parts = [], tools = [], see = []; for (const {e} of r) { if (e.k === 'T' || e.k === 'R') { if (tools.length < 6) tools.push(e); } else if (e.k === 'S') { if (see.length < 6 && !see.some(x => x.t === e.t && x.d === e.d)) see.push(e); } else { per[e.id] = (per[e.id] || 0) + 1; if (per[e.id] <= 2 && parts.length < 14) parts.push(e); } }
-  return {parts, tools, see, note, ws: ws.flatMap(w => [w, ...(ALIAS[w] || '').split(' ').filter(x => x.length > 3)])};
+  const per = {}, parts = [], tools = [], see = [], skills = []; for (const {e} of r) { if (e.k === 'O') { if (skills.length < 6) skills.push(e); } else if (e.k === 'T' || e.k === 'R') { if (tools.length < 6) tools.push(e); } else if (e.k === 'S') { if (see.length < 6 && !see.some(x => x.t === e.t && x.d === e.d)) see.push(e); } else { per[e.id] = (per[e.id] || 0) + 1; if (per[e.id] <= 2 && parts.length < 14) parts.push(e); } }
+  return {parts, tools, see, skills, first: r.length && r[0].e.k === 'O', note, ws: ws.flatMap(w => [w, ...(ALIAS[w] || '').split(' ').filter(x => x.length > 3)])};
 }
 /* mark the words in the original text, matching on the normal form of each word */
 const mark = (s, ws) => esc(s).replace(/[A-Za-zÀ-ž0-9’']+/g, m => { const n = norm(m); return n && ws.some(w => n.startsWith(w)) ? `<mark>${m}</mark>` : m; });
@@ -41,8 +42,8 @@ function paint() {
   const r = find(q); last = r;
   if (!r) { const p = rec.get(), chip = x => `<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`; o.innerHTML = `${p.length ? `<h4>Last searches</h4><div class="srch">${p.map(chip).join('')}</div>` : ''}<h4>Try</h4><div class="srch">${['Wallenberg', 'red flags', 'ptosis', 'GBS', 'ring lesion', 'herniation', 'triphasic', 'foot drop'].map(chip).join('')}</div>`; return; }
   const row = e => `<a class="sri" href="${esc(e.u)}"><b>${mark(e.t, r.ws)}</b><small>${esc(e.k === 'L' ? 'Lecture · ' + e.d : e.d)}</small>${e.b ? `<span>${mark(snip(e.b, r.ws), r.ws)}</span>` : ''}</a>`, sec = (n, a) => a.length ? `<h4>${n}</h4>${a.map(row).join('')}` : '';
-  const n = r.parts.length + r.tools.length + r.see.length;
-  o.innerHTML = n ? (r.note ? `<p class="srn">Nothing for “${esc(q)}”. Showing <b>${esc(r.note)}</b>.</p>` : '') + sec('Lectures', r.parts) + (r.see.length ? `<h4>See it</h4><div class="srg">${r.see.map(row).join('')}</div>` : '') + sec('Tools and tables', r.tools) : `<p class="srn">Nothing found for “${esc(q)}”. Try one word, or another spelling.</p>`; o.scrollTop = 0;
+  const n = r.parts.length + r.tools.length + r.see.length + r.skills.length, cs = sec('Clinical skills', r.skills);
+  o.innerHTML = n ? (r.note ? `<p class="srn">Nothing for “${esc(q)}”. Showing <b>${esc(r.note)}</b>.</p>` : '') + (r.first ? cs : '') + sec('Lectures', r.parts) + (r.first ? '' : cs) + (r.see.length ? `<h4>See it</h4><div class="srg">${r.see.map(row).join('')}</div>` : '') + sec('Tools and tables', r.tools) : `<p class="srn">Nothing found for “${esc(q)}”. Try one word, or another spelling.</p>`; o.scrollTop = 0;
 }
 const pick = d => { const a = [...box.querySelectorAll('.sri')]; if (!a.length) return; sel = (sel + d + a.length) % a.length; a.forEach((x, i) => x.classList.toggle('on', i === sel)); a[sel].scrollIntoView({block: 'nearest'}); };
 function build() {

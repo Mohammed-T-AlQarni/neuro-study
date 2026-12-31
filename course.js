@@ -2,6 +2,8 @@
    blank line = paragraph, "- " list, "1. " numbered list, "|" table, "! " bedside note, **bold**. */
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+/* the signs, stations and patients of NeurOSCE that belong to this lecture */
+const bed = at => { const b = (window.BED || {})[at]; return b ? `<h2>At the bedside</h2><p class="mute" style="margin:0 0 10px">See the sign, or practise the history and the examination.</p><div class="bed">${b.split('; ').map(x => { const [u, t] = x.split('='); return `<a class="chip" href="osce.html#${u}">${t}</a>`; }).join('')}</div>` : ''; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)::(.+?)\]\]/g, (_, w, p) => `<button type="button" class="pl" data-p="${p}">${w}</button>`); /* [[word::spec]] opens peek.js */
 const links = s => [...String(s || '').matchAll(/\[\[.+?::(.+?)\]\]/g)].map(m => m[1]);
@@ -76,7 +78,7 @@ function lesson(k, c, n, at) {
   const base = qs.length; l.x.forEach(q => { qs.push(q); test.push(qs.length - 1); });
   app.innerHTML = `<section class="view les"><article><header><p class="crumb"><a href="#${k}">${esc(c.n)}</a>, lecture ${n} of ${L.length}</p><h1>${esc(l.t)}</h1><div class="lbar">${window.speechSynthesis ? '<button class="chip" id="say">Listen to this lecture</button>' : ''}<span class="chip" style="cursor:default">${l.m} min</span></div>${l.s.some(s => links(s.p).length) ? '<p class="plh"><span class="pl">Marked words</span> open the real scan, tracing or model beside the text.</p>' : ''}<div class="goals"><p>After this lecture you can</p><ul>${l.g.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></header>${steps}
   <div class="endb"><h2>Take home</h2><ul class="keys">${l.k.map(x => `<li>${inl(x)}</li>`).join('')}</ul><h2>Test yourself</h2>${l.x.map((q, j) => card(q, base + j)).join('')}<p id="sc" class="mute" style="margin:16px 0 0" aria-live="polite"></p>
-  <div class="pn">${n > 1 ? `<a class="btn ghost" href="#${k}/${n - 1}">Previous</a>` : `<a class="btn ghost" href="#${k}">All lectures</a>`}${n < L.length ? `<a class="btn" id="nx" href="#${k}/${n + 1}">Next: ${esc(L[n].t)}</a>` : `<a class="btn" id="nx" href="#${k}">Finish the course</a>`}</div>
+  ${bed(`${k}/${n}`)}<div class="pn">${n > 1 ? `<a class="btn ghost" href="#${k}/${n - 1}">Previous</a>` : `<a class="btn ghost" href="#${k}">All lectures</a>`}${n < L.length ? `<a class="btn" id="nx" href="#${k}/${n + 1}">Next: ${esc(L[n].t)}</a>` : `<a class="btn" id="nx" href="#${k}">Finish the course</a>`}</div>
   ${l.r && l.r.length ? `<div class="refs"><p style="margin:0 0 4px">Read more</p><ul class="tight">${l.r.map(r => `<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join('')}</ul></div>` : ''}</div></article><aside class="vis" aria-label="Picture for this part"></aside></section>`;
   const vis = $('.vis'), els = $$('.stp'); let cur = -1;
   const vOf = i => { for (let j = i; j >= 0; j--) if (l.s[j].v) return l.s[j].v; return null; }, tk = v => v && v.tool ? Object.assign({}, v, {tool: Object.assign({l: l.t}, v.tool)}) : v;

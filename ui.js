@@ -68,7 +68,7 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
     const ck = CK[isAnat ? 'anat.html' : file];
     nav.innerHTML = (ck ? `<a class="crs${isCourse ? ' on' : ''}" href="course.html#${ck}" data-f="course.html" data-r="course">Course</a>` : '') + list.map(([h, t]) => { const [f, k] = h.split('#'); return `<a href="${f === file0 ? '#' + k : h}" data-f="${f}" data-r="${k}">${t}</a>`; }).join('');
   }
-  if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ...NK.map(k => ['course.html#' + k, NEWC[k][1]]), ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
+  if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [['osce.html', 'NeurOSCE'], ['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ...NK.map(k => ['course.html#' + k, NEWC[k][1]]), ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
   if (nav) {
     top.appendChild(nav);
     const mark = () => { const a = nav.querySelector('a.on'); if (a) nav.scrollTo({left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2}); };

@@ -55,7 +55,7 @@ function progress(v) {
 }
 
 /* ---------- progress file: move between devices ---------- */
-const KEYS = ['ns:course', 'ns:review', 'strokeloc:v1', 'pn:v1', 'epi:v1', 'an:v1', 'ns:lab'];
+const KEYS = ['ns:course', 'ns:review', 'strokeloc:v1', 'pn:v1', 'epi:v1', 'an:v1', 'ns:lab', 'ns:osce'];
 const exportP = async () => {
   const d = {app: 'neuro-study', v: 1, saved: new Date().toISOString(), data: {}}; KEYS.forEach(k => { const x = localStorage.getItem(k); if (x) d.data[k] = JSON.parse(x); });
   const name = `neuro-study-progress-${d.saved.slice(0, 10)}.json`, file = new File([JSON.stringify(d)], name, {type: 'application/json'}), touch = matchMedia('(pointer:coarse)').matches;

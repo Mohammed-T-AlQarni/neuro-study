@@ -105,8 +105,8 @@ OSC.sg = [{id:'drift', g:'Motor', n:'Pronator drift', norm:[/* clips */], abn:[/
   why:['causes'], trap:'...', ev:{t:'numbers in plain words', r:'source', u:'https://doi.org/...'}, go:[['Corticospinal tract','anat.html#paths/cst']]}];
 OSC.hx = [{id:'headache', n:'Headache', first:'opening question', core:[['question','why']], red:[['red flag','think of']], v:[],
   dz:[{id:'migraine', n:'Migraine', ask:[['question','why','the answer that fits']], not:'what argues against it', next:'first tests and treatment', say:'30-second presentation', go:[['Lecture','course.html#headache/2']]}]}];
-OSC.pr = [{id:'p1', kind:'hx', door:'...', who:'...', open:'first words', ans:[['Onset','what the patient answers']],
-  check:[['item','why',1]], dx:'...', site:'...', model:'model presentation', ask:[['examiner question','answer','source']]}];
+OSC.pr = [{id:'p1', kind:'hx', n:'neutral name', door:'...', who:'...', open:'first words', ans:{onset:'what the patient answers'},
+  check:[['onset','why it matters']], dx:'...', site:'...', model:'model presentation', ask:[['examiner question','answer','source title','source address']], go:[['Lecture','course.html#...']]}];
 ```
 
 Added in N2 (use the same in every station):
@@ -119,6 +119,9 @@ Added in N2 (use the same in every station):
 - Clips: `mk.y` YouTube, `mk.k` Utah, `mk.f` a clip in this repo (needs a `.webp` with the same name), `mk.i` a picture from `figs.js`. In exam steps the word `'pos'` before the name marks a positive sign.
 - Signs also have `ex: ['ul/drift']`: the exam step then shows a link to the sign by itself.
 - Some Utah clips are **sound only** (0_an3badbd, 0_ly8fd17c, 0_hthf0ng3, 0_ibqx7ar6). Say so.
+- Histories: `o-hx.js` (also `OSC.gen`, the general structure at `#history/general`), `o-hx2.js`, `o-hx3.js`. Ticks for core questions: `hx/<id>/<n>`.
+- Practice: `OSC.bank.hx` and `OSC.bank.ex` in `o-pr.js` are the **same lists for every patient**, so the list gives no hint. A key that is missing in `ans` gets "No, nothing like that." or "Normal." `check` is in order of importance. Saved in `ns:osce` as `p: {p1: {m: missed, of: all}}`.
+- Joined in N11: `BED` at the top of `links.js` puts "At the bedside" at the end of 62 lectures (`address=label; ...`); search takes everything from `o-*.js` by itself (`build-search.js`, group "Clinical skills"); the four numbers on the home card are written by hand and checked by `test_osce.py`.
 - Real playback can only be checked in a real browser: the test uses stand-ins for the video sites.
 
 3D and pathway addresses that work: see the `s` list in `search-data.js`.
