@@ -66,8 +66,8 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N1 | Search the whole site | **DONE** 31 Dec 2026, live, e41d4a8 |
 | N2 | NeurOSCE page and first station (upper limb) | **DONE** 31 Dec 2026, live, 84a95a8. Page with four tabs; upper limb in 14 steps, 57 checklist points, 32 videos. No open clip of a positive Hoffmann sign found. Not in search or on the home page yet (N11) |
 | N3 | Exams: lower limb, cranial nerves, speech and higher functions, gait | **DONE** 31 Dec 2026, live, a94ddda. In `o-ex2.js`: lower limb 13 steps, cranial nerves 13, speech and higher functions 12, gait 10. Start times checked on screen |
-| N4 | Exams: cerebellar, Parkinson, neck stiffness, unconscious patient | IN PROGRESS (31 Dec 2026) |
-| N5 | Exams: back and nerve roots, hand nerves, dizziness, eyes | TODO |
+| N4 | Exams: cerebellar, Parkinson, neck stiffness, unconscious patient | **DONE** 31 Dec 2026, live, e2a8fd0. In `o-ex3.js`: cerebellar 10 steps, Parkinson 9, neck stiffness 8, unconscious 8. No open patient clips of bradykinesia, neck stiffness or coma signs were found, and the steps say so |
+| N5 | Exams: back and nerve roots, hand nerves, dizziness, eyes | IN PROGRESS (31 Dec 2026) |
 | N6 | Signs library: normal beside abnormal | TODO |
 | N7 | History: general structure, headache, weakness, seizure or blackout | TODO |
 | N8 | History: dizziness, numbness, vision loss, double vision | TODO |
