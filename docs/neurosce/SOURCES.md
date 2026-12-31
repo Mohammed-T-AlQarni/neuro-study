@@ -31,9 +31,11 @@ Embed: `https://www.youtube-nocookie.com/embed/ID?start=SECONDS&rel=0&playsinlin
 
 The rows Phalen, HINTS, coma, GCS, Kernig, Hoover, INO, hand nerves, fundoscopy, cauda equina, crossed SLR and femoral stretch were found but their embedding is NOT checked yet. Check: `curl -s -o /dev/null -w "%{http_code}" "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json"` must give 200. `python3 tools/yt.py "words"` or `"@channel words"` searches YouTube.
 
+Upper limb film 4uAAjYzi7SY, start times seen on screen in N2: drift 45, tone 62, power 81, reflexes 162, light touch 192, pinprick 237, vibration 284, joint position 306, coordination 344. YouTube often shows an advert first.
+
 ## Real patients with abnormal signs: University of Utah NeuroLogic Exam
 83 abnormal clips and matching normal ones, in `utah-clips.json` (id, exam, kind, their text). Licence CC BY-NC-SA, credit "NeuroLogic Exam, University of Utah" (some clips add Alejandro Stern, or Kathleen Digre and Daniel Jacobson: keep that). They ask not to re-post on video sites; downloads need a password they e-mail, so embed instead:
-`https://cdnapisec.kaltura.com/p/816122/sp/81612200/embedIframeJs/uiconf_id/44640261/partner_id/816122?iframeembed=true&playerId=k1&entry_id=ID` (not yet tried in a page). Still picture: `https://cdnapisec.kaltura.com/p/816122/thumbnail/entry_id/ID/width/640`.
+`https://cdnapisec.kaltura.com/p/816122/sp/81612200/embedIframeJs/uiconf_id/44640261/partner_id/816122?iframeembed=true&playerId=k1&entry_id=ID` (tried inside the live site on 31 Dec 2026: plays, with captions. Add `&flashvars[autoPlay]=true` to start on the tap). Still picture: `https://cdnapisec.kaltura.com/p/816122/thumbnail/entry_id/ID/width/640`.
 Their text is theirs: rewrite in our own words. Pages: https://neurologicexam.med.utah.edu/adult/html/motor_abnormal.html (also cranialnerve, sensory, coordination, gait, mentalstatus).
 
 ## Clips already in this repo (work offline)
@@ -44,7 +46,7 @@ Their text is theirs: rewrite in our own words. Pages: https://neurologicexam.me
 |---|---|---|
 | Face droop, arm drift or speech problem | any one: LR 5.5; none: LR 0.39 (stroke) | Goldstein, JAMA 2005, 10.1001/jama.293.19.2391 |
 | Straight arm raising and pronator drift | sens 92.2%, spec 90.0% | Teitelbaum, Can J Neurol Sci 2002, 10.1017/s0317167100002201 |
-| The same signs in small lesions without obvious weakness | drift sens 22%, finger rolling 33%, spec 100% | Anderson, JNNP 2005 (Detection of focal cerebral hemisphere lesions) |
+| The same signs in small lesions without obvious weakness | drift sens 22%, finger rolling 33%, spec 100% | Anderson, JNNP 2005 10.1136/jnnp.2004.043679 (46 patients, 19 controls) |
 | Babinski | sens 50.8%, spec 99%, LR+ 51.8 | Isaza Jaramillo, J Neurol Sci 2014, 10.1016/j.jns.2014.05.028 |
 | Cord cluster: gait, Hoffmann, inverted supinator, Babinski, age over 45 | 3 of 5: LR+ 30.9; 0 or 1 of 5: LR- 0.18 (check the wording) | Cook, J Man Manip Ther 2010, 10.1179/106698110X12804993427045 |
 | Straight leg raise | sens 0.92, spec 0.28 (surgical patients); crossed SLR spec 0.90, low sens | van der Windt, Cochrane 2010, 10.1002/14651858.CD007431.pub2 |

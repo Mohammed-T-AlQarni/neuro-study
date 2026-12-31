@@ -11,7 +11,7 @@ async def m():
             await g.wait_for_timeout(3000); t=await g.evaluate("document.getElementById('offx').innerText")
             if 'Everything is saved' in t: break
         print(t,flush=True); srv.kill(); await asyncio.sleep(1)
-        for u,q in [('course.html#trauma/5','canvas'),('course.html#infect/3','img'),('lab.html#sleep/night','canvas'),('lab.html#vertigo/eyes','.lgal img')]:
+        for u,q in [('course.html#trauma/5','canvas'),('course.html#infect/3','img'),('lab.html#sleep/night','canvas'),('osce.html#exam/ul/drift','.ot table, .ovn'),('lab.html#vertigo/eyes','.lgal img')]:
             await g.goto(B+u); await g.wait_for_timeout(2500); print('offline',u,await g.evaluate(f"document.querySelectorAll('{q}').length"),flush=True)
         await g.evaluate("document.querySelector('.lgal a').click()"); await g.wait_for_timeout(3000)
         print('clip offline',await g.evaluate("(()=>{const v=document.querySelector('video');return v&&[v.readyState,v.videoWidth,+v.currentTime.toFixed(1),v.error&&v.error.message]})()"))

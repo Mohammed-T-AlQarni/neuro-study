@@ -28,6 +28,7 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
     ['ms.html', 'Multiple sclerosis', 'Course, real MRI, McDonald 2024, mimics'],
     ['epi.html', 'Epilepsy and EEG', 'Course, semiology, real EEG, microstates'],
     ...NK.map(k => ['new:' + k, NEWC[k][0], NEWC[k][2]]),
+    ['osce.html', 'NeurOSCE', 'Clinical skills: examination, signs, history, practice'],
     ['study.html', 'My study', 'Review deck, progress, install the app'],
     ['club.html', 'Neurology Club', 'Case of the week and group quiz'],
   ];
@@ -36,7 +37,8 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
     'stroke.html': [['home', 'Overview'], ['map', 'Brain map'], ['brainstem', 'Brainstem'], ['syndromes', 'Syndromes'], ['cases', 'Cases'], ['scans', 'Real scans'], ['exam', 'Exam lab'], ['drills', 'Drills']],
     'periph.html': [['where', 'Where?'], ['atlas', 'Roots & nerves'], ['cases', 'Cases'], ['ncs', 'NCS & EMG'], ['drills', 'Drills']],
     'ms.html': [['mri', 'MRI'], ['compare', 'Old vs new'], ['cord', 'Cord & eye'], ['criteria', 'McDonald'], ['mimics', 'Mimics'], ['learn', 'Summary']],
-    'epi.html': [['semio', 'Semiology'], ['eeg', 'Real EEG'], ['syn', 'Syndromes'], ['micro', 'Microstates']]};
+    'epi.html': [['semio', 'Semiology'], ['eeg', 'Real EEG'], ['syn', 'Syndromes'], ['micro', 'Microstates']],
+    'osce.html': [['exam', 'Examination'], ['signs', 'Signs'], ['history', 'History'], ['practice', 'Practice']]};
   NK.forEach(k => { TABS['new:' + k] = NEWC[k][3].map(([t, n]) => [`${k}/${t}`, n]); });
   const url = f => f.startsWith('new:') ? 'course.html#' + f.slice(4) : f;
   const CK = {...Object.fromEntries(NK.map(k => ['new:' + k, k])), 'anat.html': 'anat', 'stroke.html': 'stroke', 'ms.html': 'ms', 'epi.html': 'epi', 'periph.html': 'periph'};
@@ -62,7 +64,9 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
   if (list) {
     if (!nav) { nav = document.createElement('nav'); nav.className = 'nav'; }
     nav.setAttribute('aria-label', 'Sections');
-    nav.innerHTML = `<a class="crs${isCourse ? ' on' : ''}" href="course.html#${CK[isAnat ? 'anat.html' : file]}" data-f="course.html" data-r="course">Course</a>` + list.map(([h, t]) => { const [f, k] = h.split('#'); return `<a href="${f === file0 ? '#' + k : h}" data-f="${f}" data-r="${k}">${t}</a>`; }).join('');
+    /* NeurOSCE has no course of its own, so no Course link there */
+    const ck = CK[isAnat ? 'anat.html' : file];
+    nav.innerHTML = (ck ? `<a class="crs${isCourse ? ' on' : ''}" href="course.html#${ck}" data-f="course.html" data-r="course">Course</a>` : '') + list.map(([h, t]) => { const [f, k] = h.split('#'); return `<a href="${f === file0 ? '#' + k : h}" data-f="${f}" data-r="${k}">${t}</a>`; }).join('');
   }
   if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ...NK.map(k => ['course.html#' + k, NEWC[k][1]]), ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
   if (nav) {

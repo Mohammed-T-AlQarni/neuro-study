@@ -1,0 +1,70 @@
+"""NeurOSCE page: every address, video only after a tap, offline note, ticks, Back, layout at two sizes, links to the site.
+   Video hosts are replaced by stand-ins, so this does not prove that a clip still exists: check that in a real browser.
+   python3 tools/test_osce.py [folder for screenshots]"""
+import asyncio, re, sys, os
+from playwright.async_api import async_playwright
+U = 'http://localhost:8765/'; OUT = sys.argv[1] if len(sys.argv) > 1 else None
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="640" height="480" fill="#445"/><circle cx="320" cy="200" r="90" fill="#99a"/></svg>'
+bad = 0
+def T(n, x, more=''):
+    global bad; bad += not x; print('ok ' if x else 'BAD', n, '' if x else more, flush=True)
+async def main():
+  async with async_playwright() as pw:
+    b = await pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    for w, h in ((1148, 802), (390, 844)):
+      c = await b.new_context(viewport={'width': w, 'height': h}, service_workers='block', has_touch=w < 500); g = await c.new_page(); er = []; asked = []
+      g.on('pageerror', lambda e: er.append(str(e)[:200]))
+      async def ext(r):
+        u = r.request.url
+        if u.startswith(U): return await r.continue_()
+        asked.append(u); fr = r.request.resource_type == 'document'
+        await r.fulfill(content_type='text/html' if fr else 'image/svg+xml', body='<body style="background:#234;color:#fff">player</body>' if fr else SVG)
+      await c.route('**/*', ext); tag = f'{w}'
+      go = lambda a: g.goto(U + 'osce.html' + a)
+      async def shot(n, full=False):
+        if OUT: os.makedirs(OUT, exist_ok=True); await g.screenshot(path=f'{OUT}/{tag}_{n}.png', full_page=full)
+      over = lambda: g.evaluate('document.documentElement.scrollWidth - innerWidth')
+      wait = g.wait_for_timeout; back = lambda: g.locator('.backb').click()
+      await go(''); await wait(300)
+      T(f'{tag} four tabs, no Course link', await g.locator('.nav a').all_inner_texts() == ['Examination', 'Signs', 'History', 'Practice'], str(await g.locator('.nav a').all_inner_texts()))
+      T(f'{tag} in the menu', await g.locator('.modlist a[aria-current]').get_attribute('href') == 'osce.html')
+      await g.locator('.modmenu summary').click(); await wait(100); await g.locator('.modlist a').last.scroll_into_view_if_needed(); r = await g.locator('.modlist a').last.bounding_box(); T(f'{tag} last menu entry can be reached', r and r['y'] + r['height'] <= h, str(r)); await shot('menu'); await g.keyboard.press('Escape'); await shot('list')
+      for k in ('signs', 'history', 'practice'):
+        await g.locator(f'.nav a[data-r={k}]').click(); await wait(150); T(f'{tag} {k} says Coming next', 'Coming next' in await g.locator('#app').inner_text())
+      await back(); await wait(200); T(f'{tag} Back to history', g.url.endswith('#history'))
+      ex = await g.evaluate("OSC.ex.map(x=>({id:x.id,s:x.steps.map(s=>s.id)}))")
+      links = set()
+      for x in ex:
+        for s in [''] + ['/' + k for k in x['s'] + ['check', 'present']]:
+          await go(f"#exam/{x['id']}{s}"); await g.wait_for_timeout(250); n = f"{tag} {x['id']}{s}"
+          T(n + ' opens', await g.locator('#app h2').count() > 0 and await over() <= 0, f'overflow {await over()}'); await shot(f"{x['id']}{s.replace('/', '_')}", True)
+          T(n + ' loads no player before a tap', await g.locator('iframe').count() == 0)
+          links |= set(await g.evaluate("[...document.querySelectorAll('.ogo a')].map(a=>a.getAttribute('href'))"))
+          if await g.locator('.ov').count():
+            v = await g.locator('.ovf, .ovw').first.bounding_box(); t = await g.locator('.ot h2').first.bounding_box()
+            T(n + ' video place', (v['x'] > t['x'] + t['width'] - 2) if w > 900 else (v['y'] + v['height'] <= t['y']), f'{v} {t}')
+            if w > 900:
+              await g.mouse.move(300, 500); await g.mouse.wheel(0, 700); await wait(200); v = await g.locator('.ov').bounding_box(); T(n + ' video stays in view', v['y'] >= 90 and v['y'] + v['height'] <= h + 1, str(v)); await shot(f"{x['id']}{s.replace('/', '_')}_scrolled")
+      # videos, Back
+      await go('#exam/ul/drift'); await wait(300); await g.locator('.ovp').click(); await wait(300); src = await g.locator('iframe').get_attribute('src')
+      T(f'{tag} tap plays YouTube at the step', 'youtube-nocookie.com/embed/4uAAjYzi7SY?start=45' in src, src)
+      await g.locator('[data-vg=pos]').click(); await wait(150); T(f'{tag} other group stops the film', await g.locator('iframe').count() == 0 and 'patient' in await g.locator('.ovc').inner_text())
+      await g.locator('.ovp').click(); await wait(300); T(f'{tag} tap plays Utah', 'entry_id=0_bcb3hac4' in await g.locator('iframe').get_attribute('src'))
+      i = await g.evaluate('NSBack.index()'); await back(); await wait(200); T(f'{tag} Back returns to How to do it', await g.locator('[data-vg=how].on').count() == 1 and await g.evaluate('NSBack.index()') == i)
+      await g.locator('.orow a').nth(4).click(); await wait(250); T(f'{tag} step row', g.url.endswith('/tone')); await g.locator('.onext .btn').last.click(); await wait(250); T(f'{tag} Next', g.url.endswith('/power')); await back(); await wait(250); await back(); await wait(250); T(f'{tag} Back twice', g.url.endswith('/drift'))
+      await g.keyboard.press('ArrowRight'); await wait(200); T(f'{tag} arrow key', g.url.endswith('/tone'))
+      # ticks
+      await go('#exam/ul/drift'); await wait(200)
+      for j in range(3): await g.locator('[data-ck]').nth(j).click()
+      T(f'{tag} step ticked in the row', await g.locator('.orow [data-st=drift].ok').count() == 1); await back(); await wait(150); T(f'{tag} Back undoes a tick', await g.locator('[data-ck].on').count() == 2)
+      await g.reload(); await wait(300); T(f'{tag} ticks are saved', await g.locator('[data-ck].on').count() == 2 and await g.evaluate("Object.keys(JSON.parse(localStorage['ns:osce']).t).length") == 2)
+      await go('#exam/ul/check'); await wait(200); T(f'{tag} checklist count', (await g.locator('#cn').inner_text()).startswith('2 of ')); await g.locator('#cc').click(); await wait(150); T(f'{tag} cleared', await g.locator('[data-ck].on').count() == 0); await back(); await wait(200); T(f'{tag} Back restores ticks', await g.locator('[data-ck].on').count() == 2)
+      # offline
+      await go('#exam/ul/tone'); await wait(300); await c.set_offline(True); await wait(200); T(f'{tag} offline note', await g.locator('.ovn').inner_text() == 'This video needs internet.'); await g.locator('.ovp').click(force=True, position={'x': 20, 'y': 20}); await wait(100); T(f'{tag} no empty player offline', await g.locator('iframe').count() == 0); await shot('offline'); await c.set_offline(False); await wait(200); T(f'{tag} note goes when online', await g.locator('.ovn').count() == 0)
+      if w > 900:
+        for l in sorted(links):
+          n = len(er); await g.goto(U + l); await wait(900); T('link ' + l, len(er) == n and await g.locator('#app').inner_text() != '' , str(er[n:])); 
+      T(f'{tag} no errors', not er, str(er)); await c.close()
+    await b.close()
+  print('ALL GOOD' if not bad else f'{bad} BAD'); sys.exit(bool(bad))
+asyncio.run(main())

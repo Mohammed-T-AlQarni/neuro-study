@@ -1,0 +1,37 @@
+/* NeurOSCE page (osce.js). Colours and shared parts come from ui.css. */
+.olead{max-width:70ch;color:#d8d8dd;margin:0}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:36px;align-items:start}
+/* the row of steps */
+.orow{position:sticky;top:var(--hh);z-index:20;margin:-28px -20px 22px;padding:9px 20px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.orow::-webkit-scrollbar{display:none}
+.orow a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px 0 9px;border-radius:var(--rs);border:1px solid var(--line2);background:var(--s1);font-size:14.5px;font-weight:550;text-decoration:none;white-space:nowrap}.orow a:hover{background:var(--s3)}
+.orow a.on{background:var(--sel);border-color:var(--a);color:#fff}.orow i{font-style:normal;color:var(--mute);font-size:13px;min-width:14px;text-align:center}.orow a.on i,.orow a.ok i{color:var(--a)}.orow a.tx{padding:0 13px}
+/* text */
+.ot h2{margin:2px 0 14px;font-size:30px}.ot .ph{margin:0;color:var(--mute);font-size:14.5px;font-weight:550}
+.ot h3{margin:24px 0 8px;font-size:16px}.ot p{font-size:17px;line-height:1.6;color:#ececf0}.ot b{color:#fff;font-weight:650}.ot ul,.ot ol{margin:0 0 14px;padding-left:21px;font-size:17px;line-height:1.55;color:#ececf0}.ot li{margin:5px 0}.ot li::marker{color:var(--a)}
+.osay{margin:16px 0;padding:14px 16px;border-radius:var(--rs);background:var(--at);border:1px solid var(--line);border-left:3px solid var(--a)}.osay span{display:block;font-size:13.5px;font-weight:600;color:var(--a);margin-bottom:3px}.osay p{margin:0}
+.ot table{font-size:15.5px;line-height:1.42;margin:0 0 6px}.ot td,.ot th{padding:9px 12px 9px 0}.ot td:last-child,.ot th:last-child{padding-right:0}.ot .tb3 td:nth-child(3){width:41%}.ot .tp td:first-child{width:44%;color:#fff;font-weight:600}
+.ot .fb,.ot .warn{font-size:16px;line-height:1.5}.ot .fb b:first-child,.ot .warn b:first-child{display:block;font-size:13.5px}.ot .fb b:first-child{color:var(--a)}.ot .warn b:first-child{color:var(--warn)}
+.ot details{margin:12px 0;border:1px solid var(--line);border-radius:var(--rs);background:var(--s1)}.ot summary{cursor:pointer;padding:12px 16px;font-weight:600}.ot details>div{padding:0 16px 4px}.ot details p{font-size:16px}
+.ogo{display:flex;flex-wrap:wrap;gap:6px}
+.onext{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.ocks{display:grid;gap:7px}.ocks .opt{min-height:44px;padding:10px 12px;font-size:15.5px;line-height:1.35}
+/* video: stays beside the text, above it on a phone */
+.ov{position:sticky;top:calc(var(--hh) + 82px)}.ov.hi{top:calc(var(--hh) + 20px)}
+.ovt{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:10px;border-radius:var(--rs);border:1px solid var(--line2);overflow:hidden}.ovt button{min-height:44px;padding:4px 10px;border:0;background:var(--s1);font-weight:600;font-size:15px;line-height:1.2;cursor:pointer}.ovt button:hover{background:var(--s3)}.ovt button.on{background:var(--sel);color:#fff;box-shadow:inset 0 -2px 0 var(--a)}
+.ovf{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - var(--hh) - 270px);max-height:calc(100dvh - var(--hh) - 270px);min-height:200px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000}.ovf.f43{aspect-ratio:4/3;max-height:calc(100vh - var(--hh) - 330px);max-height:calc(100dvh - var(--hh) - 330px)}
+.ovf iframe,.ovf video,.ovf img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}.ovf.y img{object-fit:cover}
+.ovp{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.ovp span{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(10,10,11,.86);border:2px solid var(--a);transition:background .15s}.ovp:hover span{background:var(--sel)}.ovp svg{width:28px;height:28px;margin-left:4px;fill:#fff}
+.ovn{position:absolute;left:0;right:0;bottom:0;margin:0;padding:12px 16px;background:rgba(10,10,11,.92);font-size:15px;text-align:center}
+.ovw{margin:0;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--s1);color:#d8d8dd}
+.ovc{margin:10px 0 0;font-size:15px;line-height:1.45;color:#ececf0}.ovc b{display:block}.ovc small{display:block;margin-top:4px;color:var(--mute);font-size:13px}.ovc a{color:inherit}
+.ovl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ovl .chip{font-size:14px;min-height:40px;padding:5px 11px}
+/* station front, list, checklist */
+.ocard{display:flex;flex-direction:column;gap:10px;text-decoration:none}.ocard:hover{background:var(--s2);border-color:var(--line2)}.ocard h3{margin:0;font-size:21px;color:#fff}.ocard p{margin:0;color:#d8d8dd}.ocard .bar{margin-top:4px}
+.osoon{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.osoon li{padding:8px 13px;border-radius:var(--rs);border:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.odoor{padding:16px 18px;border-radius:var(--r);background:var(--s2);border:1px solid var(--line2);margin-bottom:18px}.odoor span{font-size:13.5px;font-weight:600;color:var(--a)}.odoor p{margin:3px 0 0;font-size:18px;color:#fff}
+.osteps{display:grid;gap:4px;margin:0}.osteps a{display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 12px;border-radius:var(--rs);border:1px solid var(--line);background:var(--s1);text-decoration:none;font-weight:600}.osteps a:hover{background:var(--s3)}.osteps i{font-style:normal;color:var(--a);min-width:20px;text-align:right;font-weight:500}.osteps small{margin-left:auto;color:var(--mute);font-weight:400;font-size:13.5px;white-space:nowrap}
+.ochk{columns:2;column-gap:18px}.ochk section{break-inside:avoid;padding-bottom:18px}.ochk h3{margin:0 0 8px;font-size:16px}.ochk h3 a{text-decoration:none}.ochk h3 a:hover{text-decoration:underline}
+.oqs{padding-top:22px}.oqs details{margin:0 0 8px;border:1px solid var(--line);border-radius:var(--rs);background:var(--s1)}.osrc{font-size:14px!important}
+@media(max-width:900px){.ogrid{grid-template-columns:minmax(0,1fr);gap:20px}.ogrid .ov{order:-1;position:static}.ovf,.ovf.f43{max-height:none}.orow{position:static}.ochk{columns:1}}
+@media(max-width:620px){.orow{margin:-20px -16px 16px;padding:9px 16px}.ot h2{font-size:26px}.ot .tp td:first-child{width:42%}.ot table{font-size:15px}.onext .btn{flex:1 1 auto}}
+html.peek .orow{margin-top:-14px}

@@ -30,7 +30,7 @@ p{margin:0 0 .8em;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}but
 .modmenu summary::-webkit-details-marker{display:none}.modmenu summary:hover,.modmenu[open] summary{background:var(--s2)}
 .modmenu summary::before{content:"/";color:var(--line2);margin-right:2px;font-weight:400}
 .modmenu summary::after{content:"";width:7px;height:7px;border:solid var(--a);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.modlist{position:absolute;left:0;top:calc(100% + 6px);width:min(340px,calc(100vw - 32px));padding:6px;background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:50}
+.modlist{position:absolute;left:0;top:calc(100% + 6px);width:min(340px,calc(100vw - 32px));padding:6px;background:var(--s1);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:50;max-height:calc(100vh - var(--top) - 20px);max-height:calc(100dvh - var(--top) - 20px);overflow-y:auto;overscroll-behavior:contain}
 .modlist a{display:block;padding:9px 12px;border-radius:var(--rs);text-decoration:none;font-weight:600}
 .modlist a:hover,.modlist a[aria-current]{background:var(--s3)}.modlist small{display:block;color:var(--mute);font-weight:400;font-size:13px}
 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.nav::-webkit-scrollbar{display:none}

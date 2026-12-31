@@ -10,6 +10,7 @@ A free study site for neuroanatomy and stroke localization, made for 4th-year me
 - **Peripheral localization**: anterior horn to muscle, root and nerve tables with Gray's plates, 12 cases, NCS and EMG, drills.
 - **Newer courses** (`lab.html`, `lab.js`, one `l-<course>.js` with the tools and one `c-<course>.js` with the lectures each): scans to scroll, monitor and nerve recordings, picture tests, cases, checklists and scores. Data: head CT from CQ500 (Chilamkurthy et al., Lancet 2018), CC BY-NC-SA 4.0, with expert boxes from BHX (PhysioNet), CC BY-SA 4.0; intracranial pressure from CHARIS (PhysioNet), ODC-BY 1.0; dementia EEG from OpenNeuro ds004504 (Miltiadous et al. 2023), CC0; EMG from PhysioNet emgdb, ODC-BY 1.0; lumbar MRI from SPIDER (van der Graaf et al. 2024), CC BY 4.0; tremor from PADS (PhysioNet), CC BY-NC-SA 4.0. Because of the NC licences this site must stay non-commercial.
 - **Epilepsy and EEG**: semiology to lobe and side, an eight-lecture unit on reading EEG, 21 real recordings (normal waking and sleep, artefact, focal and generalised discharges, seizures) with a test mode, syndromes and mimics, EEG microstates.
+- **NeurOSCE** (`osce.html`): clinical skills. Examination stations step by step, with the video starting at that step, the words to say, what a positive sign means, a checklist and how to present. Signs, history and practice patients come next.
 - **My study**: a spaced-repetition review deck of every question you miss, progress, and offline install.
 - **Neurology Club**: case of the week and a full-screen group quiz with timer and team scores.
 
@@ -38,6 +39,7 @@ The pages ask search engines not to list them (`noindex`).
 
 ## Sources and licences
 
+- NeurOSCE videos are played from their owners and are not stored here: Geeky Medics, Physiotutors and Stanford Medicine 25 on YouTube, and the [NeuroLogic Exam](https://neurologicexam.med.utah.edu/), University of Utah, CC BY-NC-SA. They need internet. Each step names its video, and each station lists its sources.
 - Brainstem slices: Coulombe V, et al. 2021, CC BY 4.0. Outlines were traced for this site from the labels printed on each plate, so a few structures may be missing one.
 - Brainstem photographs: John A. Beal, CC BY 2.5, via Wikimedia Commons.
 - Spinal cord MRI and tract atlas: PAM50 template, [Spinal Cord Toolbox](https://spinalcordtoolbox.com) (De Leener et al. 2018). The template's build repository, neuropoly/template, is under the MIT licence; the PAM50 data repository itself states none. Lumbosacral slices: Toossi A, et al. 2021, CC BY 4.0.

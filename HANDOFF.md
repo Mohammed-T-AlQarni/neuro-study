@@ -23,6 +23,7 @@ Live: https://mohammed-t-alqarni.github.io/neuro-study/ (GitHub Pages, branch `m
 | `lab.html`, `lab.js`, `l-*.js` | Shared tools for the ten newer courses |
 | `peek.js` | Slide-over panel that opens a picture, scan or tool beside the text |
 | `search.js`, `build-search.js`, `search-data.js` | Search. The data file is generated: never edit it |
+| `osce.html`, `osce.css`, `osce.js`, `o-*.js` | NeurOSCE: the page, then one content file per part |
 | `study.js`, `review.js`, `pwa.js`, `sw.js`, `files.json` | Progress, review cards, app and offline. `files.json` and the version in `sw.js` are generated |
 | `figs.js`, `img/co/` | Published pictures with credits |
 | `docs/` | Guides and sources. `tools/` = tests. Neither is part of the site |
@@ -49,12 +50,13 @@ node tools/test_links.js               # links of the older courses
 python3 tools/test_search.py           # search at three sizes
 python3 tools/test_back.py             # Back button journeys
 python3 tools/test_tools.py http://localhost:8765/ 390 844 headache
+python3 tools/test_osce.py /tmp/s      # NeurOSCE: all addresses, videos, ticks, Back, two sizes; pictures in /tmp/s
 python3 tools/test_offline.py          # save everything, cut the server, use the site
 node build-offline.js                  # ALWAYS last, before every commit
 git add -A && git commit -m "..." && git push
 ```
 
-The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (change `executable_path` if yours is elsewhere). They were moved here from another folder: `check.js` and `test_links.js` were rerun after the move, the Python ones were not. After a push, wait until the live `sw.js` shows the new `VERSION`. The offline helper only runs on `https` or `localhost`, not on `127.0.0.1`.
+The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (change `executable_path` if yours is elsewhere). They were moved here from another folder and all were rerun after the move. After a push, wait until the live `sw.js` shows the new `VERSION`. The offline helper only runs on `https` or `localhost`, not on `127.0.0.1`.
 
 ## 4. Progress
 
@@ -106,6 +108,15 @@ OSC.hx = [{id:'headache', n:'Headache', first:'opening question', core:[['questi
 OSC.pr = [{id:'p1', kind:'hx', door:'...', who:'...', open:'first words', ans:[['Onset','what the patient answers']],
   check:[['item','why',1]], dx:'...', site:'...', model:'model presentation', ask:[['examiner question','answer','source']]}];
 ```
+
+Added in N2 (use the same in every station):
+
+- Clip: `p:1` = shows a positive sign, so it goes under "What positive looks like". `w` = what to watch. `cr` = extra credit.
+- Step: `c` short name for the row, `ck` checklist items (**ticks are saved by place: add new items at the end**), `tb` a table `{h, r}`, `go` links to this site `[[name, address]]`, `nov` why there is no positive clip, `more` a folded note.
+- Station: `idea` one short paragraph, `fin.tb` and `fin.note`, `src` as `[[title, address]]`. `OSC.next` in `o-ex.js` lists the stations not made yet: take a name out when its station is ready.
+- Extra addresses: `#exam/ul/check` (full checklist) and `#exam/ul/present`. Ticks: `ns:osce` = `{t: {'ul/drift/0': 1}}`.
+- `osce.js` draws every station from the data. N3 to N5 should need only `o-ex.js`.
+- Real playback can only be checked in a real browser: the test uses stand-ins for the video sites.
 
 3D and pathway addresses that work: see the `s` list in `search-data.js`.
 
