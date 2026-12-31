@@ -18,8 +18,8 @@
 .go a,.mod,.row a{text-decoration:none;border:1px solid var(--line2);background:var(--s1);border-radius:var(--r);transition:border-color .15s,background .15s}.go a:hover,.mod:hover,.row a:hover{border-color:var(--a);background:var(--s2)}
 .go a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding:10px}.go img,.go .ph{width:104px;height:84px;object-fit:cover;border-radius:8px;background:#000}
 .go b,.row b{display:block;font-size:17px;font-weight:650}.go span,.row span{font-size:14.5px;color:var(--mute);line-height:1.4;display:block}
-.crs{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}.crs a{grid-column:span 2;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;border:1px solid var(--line2);background:var(--s1);border-radius:var(--r);transition:border-color .15s,background .15s}.crs a:nth-child(-n+2){grid-column:span 3}.crs a:hover{border-color:var(--a);background:var(--s2)}.crs img{width:100%;height:210px;object-fit:cover;background:#000;display:block}.crs a:last-child img{object-position:top}.crs a>div{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.crs h3{font-size:22px;margin:0 0 8px}.crs p{font-size:15.5px;color:#d2d2d7;margin:0 0 14px;line-height:1.45}.crs .st{margin-top:auto;font-size:14px;color:var(--a)}.crs .bar2{height:4px;border-radius:2px;background:var(--s3);margin-top:8px;overflow:hidden}.crs .bar2 i{display:block;height:100%;background:var(--a)}
-@media(max-width:980px){.crs{grid-template-columns:repeat(2,minmax(0,1fr))}.crs a,.crs a:nth-child(-n+2){grid-column:auto}}
+.crs{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.crs a{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;border:1px solid var(--line2);background:var(--s1);border-radius:var(--r);transition:border-color .15s,background .15s}.crs a:hover{border-color:var(--a);background:var(--s2)}.crs img{width:100%;height:178px;object-fit:cover;background:#000;display:block}.crs img.tp{object-position:top}.crs img.ct{object-fit:contain}.crs img.wt{background:#fff}.crs a>div{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.crs h3{font-size:20px;margin:0 0 8px}.crs p{font-size:15.5px;color:#d2d2d7;margin:0 0 14px;line-height:1.45}.crs .st{margin-top:auto;font-size:14px;color:var(--a)}.crs .bar2{height:4px;border-radius:2px;background:var(--s3);margin-top:8px;overflow:hidden}.crs .bar2 i{display:block;height:100%;background:var(--a)}
+@media(max-width:980px){.crs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.crs{grid-template-columns:1fr}.crs img{height:170px}}
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .mod{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);overflow:hidden;min-height:230px}
@@ -34,7 +34,7 @@ footer{max-width:1320px;margin:0 auto;padding:36px 20px 50px;color:var(--mute);f
 <body>
 <header class="top"></header>
 <section class="hero">
-  <div><h1>Learn the wiring. Then find the lesion.</h1><p>Five neurology courses that go from understanding to diagnosis to treatment, taught on real slices, scans and EEG.</p>
+  <div><h1>Learn the wiring. Then find the lesion.</h1><p><span id="hc">Five</span> neurology courses that go from understanding to diagnosis to treatment, taught on real slices, scans and EEG.</p>
   <div class="acts"><a class="btn" id="cont" href="course.html#anat">Start the first course</a><a class="btn ghost" id="due" href="study.html" hidden></a><a class="btn ghost" id="inst" href="study.html#offline">Install as an app</a></div></div>
   <a href="anat.html#paths" aria-label="Follow a pathway"><img src="img/hero.webp" width="980" height="1090" alt="Real fibre tracts inside a glass brain, continuing into the spinal cord"></a>
 </section>
@@ -44,7 +44,7 @@ footer{max-width:1320px;margin:0 auto;padding:36px 20px 50px;color:var(--mute);f
     <a href="course.html#stroke" data-k="stroke" data-n="9"><img src="img/stroke_card.webp" alt=""><div><h3>Stroke</h3><p>Penumbra and causes, localising, reading the scan, thrombolysis, thrombectomy, haemorrhage, prevention.</p><span class="st">9 lectures</span></div></a>
     <a href="course.html#ms" data-k="ms" data-n="7"><img src="img/ms_card.png" alt=""><div><h3>Multiple sclerosis</h3><p>Plaques and attacks, MRI, the 2024 criteria, mimics, relapses, long-term drugs and pregnancy.</p><span class="st">7 lectures</span></div></a>
     <a href="course.html#epi" data-k="epi" data-n="15"><img src="img/epi_card.png" alt=""><div><h3>Epilepsy and EEG</h3><p>Seizure types, signs to lobe, first seizure, eight lectures on reading EEG, syndromes, medicines, status epilepticus.</p><span class="st">15 lectures</span></div></a>
-    <a href="course.html#periph" data-k="periph" data-n="7"><img src="img/co/os-nerve.webp" alt=""><div><h3>Peripheral nerve and muscle</h3><p>Root, plexus, nerve, nerve studies, Guillain-Barré, myasthenia, myopathy, motor neuron disease.</p><span class="st">7 lectures</span></div></a>
+    <a href="course.html#periph" data-k="periph" data-n="7"><img class="tp" src="img/co/os-nerve.webp" alt=""><div><h3>Peripheral nerve and muscle</h3><p>Root, plexus, nerve, nerve studies, Guillain-Barré, myasthenia, myopathy, motor neuron disease.</p><span class="st">7 lectures</span></div></a>
   </div></section>
 <section class="sec"><h2>Tools</h2><p>The lectures send you into these. You can also open them directly.</p>
   <div class="go">
@@ -66,6 +66,16 @@ footer{max-width:1320px;margin:0 auto;padding:36px 20px 50px;color:var(--mute);f
 <script src="review.js"></script>
 <script src="pwa.js"></script>
 <script>
+/* the newer courses: number of lectures, picture, picture class, what is inside */
+const HC = {
+  trauma: [8, 'img/card_trauma.webp', '', 'GCS and pupils, who needs a CT, reading a real trauma CT, hematomas, herniation, raised pressure.', ['ct', 'Trauma CT trainer', '12 real scans to scroll through, then a test']],
+  dementia: [6, 'img/card_dementia.webp', '', 'Delirium first, then Alzheimer, vascular, Lewy body and frontotemporal, the ones you can reverse, and care.'],
+  neurop: [5, 'img/card_neurop.webp', '', 'A method for any neuropathy, diabetes and B12, CIDP and MMN, inherited nerves and amyloid, treatment.', ['emg', 'EMG reader', 'Real needle recordings: healthy, nerve, muscle']],
+};
+{ const N = Object.keys(NEWC).filter(k => HC[k]), box = document.getElementById('crs'), tl = document.querySelector('.go');
+  N.forEach(k => { const h = HC[k]; box.insertAdjacentHTML('beforeend', `<a href="course.html#${k}" data-k="${k}" data-n="${h[0]}"><img src="${h[1]}" class="${h[2]}" alt="" loading="lazy"><div><h3>${NEWC[k][0]}</h3><p>${h[3]}</p><span class="st">${h[0]} lectures</span></div></a>`);
+    if (h[4]) tl.lastElementChild.previousElementSibling.insertAdjacentHTML('beforebegin', `<a href="lab.html#${k}/${h[4][0]}"><img src="${h[1]}" alt="" loading="lazy"><div><b>${h[4][1]}</b><span>${h[4][2]}</span></div></a>`); });
+  document.getElementById('hc').textContent = ['Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen'][N.length]; }
 { const get = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }, $ = i => document.getElementById(i);
   const n = Object.keys(get('strokeloc:v1').cases || {}).length; if (n) $('s1').textContent = `${n} of 16 cases done`;
   const p = Object.keys(get('pn:v1').cases || {}).length; if (p) $('s2').textContent = `${p} of 12 cases done`;

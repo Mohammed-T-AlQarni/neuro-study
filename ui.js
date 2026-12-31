@@ -4,13 +4,30 @@ const PEEKED = window.top !== window && /[?&]peek\b/.test(location.search);
 if (PEEKED) { document.documentElement.classList.add('peek');
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.defaultPrevented) return; const u = new URL(a.href, location.href); if (u.origin !== location.origin) return; e.preventDefault(); if (u.pathname !== location.pathname) u.search = '?peek'; else u.search = location.search; const old = location.href; if (u.href === old) return; if (u.pathname === location.pathname && window.NSBack) { location.replace(u.href); setTimeout(() => NSBack.push(() => location.replace(old)), 60); } else location.replace(u.href); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) window.parent.postMessage('pk-close', location.origin); }); }
+/* Courses added on the shared tool page: key: [name, short name, what is inside, tools as [key, tab name], lectures] */
+const NEWC = {
+  trauma: ['Head injury', 'Head injury', 'Course, real trauma CT, pressure monitor, GCS', [['ct', 'CT trainer'], ['icp', 'Pressure monitor'], ['gcs', 'GCS'], ['rule', 'CT or not?'], ['cases', 'Cases']], 8],
+  infect: ['Brain infections', 'Infections', 'Course, CSF trainer, ring lesions, picture test', [['csf', 'CSF trainer'], ['ring', 'Ring lesions'], ['pics', 'Pictures'], ['cases', 'Cases']], 7],
+  headache: ['Headache', 'Headache', 'Course, red flags, which headache?, pictures', [['flags', 'Red flags'], ['cases', 'Which headache?'], ['pics', 'Pictures']], 6],
+  cordem: ['Spinal cord emergencies', 'Cord', 'Course, real spine MRI, cases', [['spine', 'Spine MRI'], ['level', 'Find the level'], ['pics', 'Pictures'], ['cases', 'Cases']], 5],
+  move: ['Movement disorders', 'Movement', 'Course, real tremor recordings, name the movement', [['tremor', 'Tremor'], ['pics', 'Pictures'], ['cases', 'Cases']], 6],
+  dementia: ['Dementia and delirium', 'Dementia', 'Course, EEG side by side, bedside test, cases', [['eeg', 'EEG'], ['pics', 'Pictures'], ['bed', '4AT'], ['cases', 'Cases']], 6],
+  vertigo: ['Dizziness and vertigo', 'Vertigo', 'Course, eye movements, HINTS, cases', [['eyes', 'Eyes and HINTS'], ['hints', 'HINTS check'], ['pics', 'Pictures'], ['cases', 'Cases']], 5],
+  tumour: ['Brain tumours', 'Tumours', 'Course, outlined tumour MRI, picture test', [['mri', 'Tumour MRI'], ['pics', 'Pictures'], ['cases', 'Cases']], 6],
+  neurop: ['Neuropathies in depth', 'Neuropathy', 'Course, real EMG, pattern finder, cases', [['emg', 'EMG'], ['find', 'Pattern finder'], ['pics', 'Pictures'], ['cases', 'Cases']], 5],
+  sleep: ['Sleep, children, functional', 'Sleep and child', 'Course, real sleep studies, functional signs', [['stage', 'Sleep stages'], ['night', 'Whole nights'], ['pics', 'Pictures'], ['cases', 'Cases']], 6],
+};
+const READY = ['trauma', 'dementia', 'neurop'];
+Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !== 'localhost') delete NEWC[k]; });
 (() => {
+  const NK = Object.keys(NEWC);
   const MODS = [
     ['anat.html', 'Anatomy and physiology', 'Course, 3D map, slices, cord, pathways'],
     ['stroke.html', 'Stroke', 'Course, localizer, cases, real scans'],
     ['periph.html', 'Peripheral nerve', 'Course, level finder, cases, nerve studies'],
     ['ms.html', 'Multiple sclerosis', 'Course, real MRI, McDonald 2024, mimics'],
     ['epi.html', 'Epilepsy and EEG', 'Course, semiology, real EEG, microstates'],
+    ...NK.map(k => ['new:' + k, NEWC[k][0], NEWC[k][2]]),
     ['study.html', 'My study', 'Review deck, progress, install the app'],
     ['club.html', 'Neurology Club', 'Case of the week and group quiz'],
   ];
@@ -20,26 +37,28 @@ if (PEEKED) { document.documentElement.classList.add('peek');
     'periph.html': [['where', 'Where?'], ['atlas', 'Roots & nerves'], ['cases', 'Cases'], ['ncs', 'NCS & EMG'], ['drills', 'Drills']],
     'ms.html': [['mri', 'MRI'], ['compare', 'Old vs new'], ['cord', 'Cord & eye'], ['criteria', 'McDonald'], ['mimics', 'Mimics'], ['learn', 'Summary']],
     'epi.html': [['semio', 'Semiology'], ['eeg', 'Real EEG'], ['syn', 'Syndromes'], ['micro', 'Microstates']]};
-  const CK = {'anat.html': 'anat', 'stroke.html': 'stroke', 'ms.html': 'ms', 'epi.html': 'epi', 'periph.html': 'periph'};
-  const file0 = (location.pathname.split('/').pop() || 'index.html').toLowerCase(), isCourse = file0 === 'course.html' || file0 === 'course';
-  const cm = isCourse ? (Object.keys(CK).find(f => CK[f] === location.hash.slice(1).split('/')[0]) || 'anat.html') : null;
-  if (isCourse) addEventListener('hashchange', () => { const n = location.hash.slice(1).split('/')[0]; if (n && n !== CK[cm] && Object.values(CK).includes(n)) location.reload(); });
+  NK.forEach(k => { TABS['new:' + k] = NEWC[k][3].map(([t, n]) => [`${k}/${t}`, n]); });
+  const url = f => f.startsWith('new:') ? 'course.html#' + f.slice(4) : f;
+  const CK = {...Object.fromEntries(NK.map(k => ['new:' + k, k])), 'anat.html': 'anat', 'stroke.html': 'stroke', 'ms.html': 'ms', 'epi.html': 'epi', 'periph.html': 'periph'};
+  const file0 = (location.pathname.split('/').pop() || 'index.html').toLowerCase(), isCourse = file0 === 'course.html' || file0 === 'course', isLab = file0 === 'lab.html' || file0 === 'lab';
+  const cm = isCourse || isLab ? (Object.keys(CK).find(f => CK[f] === location.hash.slice(1).split('/')[0]) || 'anat.html') : null;
+  if (isCourse || isLab) addEventListener('hashchange', () => { const n = location.hash.slice(1).split('/')[0]; if (n && n !== CK[cm] && Object.values(CK).includes(n)) location.reload(); });
   const file = cm || file0;
   const isAnat = file === 'anat.html' || file === 'brain.html';
   const cur = MODS.find(m => m[0] === (isAnat ? 'anat.html' : file));
   const top = document.querySelector('.top'); if (!top) return;
   const extra = top.querySelector('.depth');
   top.innerHTML = `<a class="homelink" href="index.html" aria-label="Neuro study home"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v9M12 14c0 3-1 4-1 7M12 14c0 3 1 4 1 7M9.5 4A3.5 3.5 0 0 0 6 7.5 3.5 3.5 0 0 0 5 14a3 3 0 0 0 4 1.6A3 3 0 0 0 12 14M14.500 4A3.500 3.500 0 0 1 18 7.500 3.500 3.500 0 0 1 19 14a3 3 0 0 1-4 1.600A3 3 0 0 1 12 14M9.500 4A2.500 2.500 0 0 1 12 6a2.500 2.500 0 0 1 2.500-2"/></svg><span>Neuro study</span></a>
-  ${cur ? `<details class="modmenu"><summary>${cur[1]}</summary><div class="modlist">${MODS.map(m => `<a href="${m[0]}"${m === cur ? ' aria-current="page"' : ''}>${m[1]}<small>${m[2]}</small></a>`).join('')}</div></details>` : ''}`;
+  ${cur ? `<details class="modmenu"><summary>${cur[1]}</summary><div class="modlist">${MODS.map(m => `<a href="${url(m[0])}"${m === cur ? ' aria-current="page"' : ''}>${m[1]}<small>${m[2]}</small></a>`).join('')}</div></details>` : ''}`;
   if (extra) top.appendChild(extra);
   let nav = document.querySelector('.nav');
-  const list = isAnat ? ANAT : TABS[file] ? TABS[file].map(([k, t]) => [`${file}#${k}`, t]) : null;
+  const list = isAnat ? ANAT : TABS[file] ? TABS[file].map(([k, t]) => [`${file.startsWith('new:') ? 'lab.html' : file}#${k}`, t]) : null;
   if (list) {
     if (!nav) { nav = document.createElement('nav'); nav.className = 'nav'; }
     nav.setAttribute('aria-label', 'Sections');
     nav.innerHTML = `<a class="crs${isCourse ? ' on' : ''}" href="course.html#${CK[isAnat ? 'anat.html' : file]}" data-f="course.html" data-r="course">Course</a>` + list.map(([h, t]) => { const [f, k] = h.split('#'); return `<a href="${f === file0 ? '#' + k : h}" data-f="${f}" data-r="${k}">${t}</a>`; }).join('');
   }
-  if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
+  if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ...NK.map(k => ['course.html#' + k, NEWC[k][1]]), ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
   if (nav) {
     top.appendChild(nav);
     const mark = () => { const a = nav.querySelector('a.on'); if (a) nav.scrollTo({left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2}); };

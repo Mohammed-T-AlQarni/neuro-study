@@ -38,7 +38,7 @@ function progress(v) {
   const stCases = Object.keys(st.cases || {}).length, stScans = Object.keys(st.scans || {}).length, stStud = Object.keys(st.studied || {}).length;
   const co = get('ns:course').done || {}, cn = k => Object.keys(co).filter(x => x.startsWith(k + '/')).length;
   const rows = [
-    ['Courses', 'index.html', [['Anatomy and physiology', cn('anat'), 21], ['Stroke', cn('stroke'), 9], ['Multiple sclerosis', cn('ms'), 7], ['Epilepsy', cn('epi'), 8], ['Peripheral', cn('periph'), 7]], ''],
+    ['Courses', 'index.html', [['Anatomy and physiology', cn('anat'), 21], ['Stroke', cn('stroke'), 9], ['Multiple sclerosis', cn('ms'), 7], ['Epilepsy', cn('epi'), 15], ['Peripheral', cn('periph'), 7], ...Object.keys(NEWC).map(k => [NEWC[k][0], cn(k), NEWC[k][4]])], ''],
     ['Anatomy and physiology', 'anat.html', [['Pathways followed', Object.keys(an.seen || {}).filter(k => k.startsWith('p:')).length, 11]], an.quiz && an.quiz.n ? `Brainstem quiz: ${an.quiz.ok} of ${an.quiz.n} right` : ''],
     ['Stroke', 'stroke.html', [[`Cases`, stCases, 16], ['Real scans read', stScans, 8], ['Syndromes studied', stStud, 25]], st.drills && st.drills.total ? `Drills: ${st.drills.right} of ${st.drills.total} right` : ''],
     ['Peripheral', 'periph.html', [['Cases', Object.keys(pn.cases || {}).length, 12]], ''],
@@ -55,7 +55,7 @@ function progress(v) {
 }
 
 /* ---------- progress file: move between devices ---------- */
-const KEYS = ['ns:course', 'ns:review', 'strokeloc:v1', 'pn:v1', 'epi:v1', 'an:v1'];
+const KEYS = ['ns:course', 'ns:review', 'strokeloc:v1', 'pn:v1', 'epi:v1', 'an:v1', 'ns:lab'];
 const exportP = async () => {
   const d = {app: 'neuro-study', v: 1, saved: new Date().toISOString(), data: {}}; KEYS.forEach(k => { const x = localStorage.getItem(k); if (x) d.data[k] = JSON.parse(x); });
   const name = `neuro-study-progress-${d.saved.slice(0, 10)}.json`, file = new File([JSON.stringify(d)], name, {type: 'application/json'}), touch = matchMedia('(pointer:coarse)').matches;
