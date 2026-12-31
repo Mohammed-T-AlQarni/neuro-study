@@ -60,6 +60,13 @@ Their text is theirs: rewrite in our own words. Pages: https://neurologicexam.me
 | Dix-Hallpike | sens 79%, spec 75%, weak study | Halker, Neurologist 2008, 10.1097/NRL.0b013e31816f2820 |
 | HINTS (trained examiners) | 100% sens, 96% spec for stroke | Kattah, Stroke 2009, 10.1161/STROKEAHA.109.551234 |
 
+## Added by the fact check (N12)
+- Baugh, Bell palsy guideline, Otolaryngol Head Neck Surg 2013, 10.1177/0194599813505967 (refer if not recovered at 3 months)
+- Ryan, TenCRAOS, N Engl J Med 2026, 10.1056/NEJMoa2508515 (tenecteplase in central retinal artery occlusion)
+- THEIA, Lancet Neurol 2025, 10.1016/S1474-4422(25)00308-4 (alteplase in the same)
+- Drug-induced parkinsonism, review, PMC12757197
+- What was checked and what was not: `FACT_CHECK.md`
+
 ## The owner's OSCE site, for checking only (do not copy it over, do not change it)
 Repo https://github.com/Mohammed-T-AlQarni/osce, folder `src/data`: `90-neuro-hx.js` (back pain, weakness, headache, seizure), `91-neuro-ex.js` (upper limb, lower limb, cranial nerves, speech, gait), `99-neuro-mocks.js`, `f3-walk-neuro-ent-eye.js`, `l8-pp-neuro-endo-vasc.js` (CSF, lumbar puncture). Use it to match the order of steps and what is marked.
 Past stations by batch: weakness/stroke 219 and 215; seizure 216 (after trauma) and 215; back pain with straight leg raise 219; speech after a left MCA stroke 219, Broca 215; upper limb 216; lower limb motor and coordination 215; cerebellar 221 and 220; cranial nerves 220.

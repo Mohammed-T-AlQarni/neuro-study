@@ -180,7 +180,7 @@ OSC.ex = [
   ck: ['Vibration on the breastbone, then the thumb joint', 'Goes up a joint if it is not felt', 'Holds the thumb by its sides', 'Shows up and down before closing the eyes'],
   go: [['Dorsal columns', 'anat.html#paths/dcml/2'], ['Cord: dorsal columns', 'anat.html#cord/T6/gr+cu']],
   v: [{y: GM, t: 284, ch: G, n: 'Vibration'}, {y: GM, t: 306, ch: G, n: 'Joint position'},
-   {p: 1, k: '0_rjxlsr1l', n: 'Joint position lost, shown on the toe', w: 'The same test on the foot. He makes more mistakes on the right.'},
+   {p: 1, k: '0_rjxlsr1l', n: 'Joint position lost, shown on the toe', w: 'The same test on the foot. There are more mistakes on the right.'},
    {p: 1, k: '0_scqsx3sy', n: 'Vibration reduced, shown on the toe', w: 'The right big toe feels less than the left. The cause here is in the dorsal columns.'}]},
 
  {id: 'cort', c: 'Cortical', ph: 'Sensation', t: 'Temperature and cortical sensation',
@@ -235,7 +235,7 @@ OSC.ex = [
  ],
  fin: {
   norm: 'I examined the nerves of this gentleman\'s arms. Bulk is normal, with no fasciculations or tremor, and there is no pronator drift. Tone, power and reflexes are normal and equal. Light touch, pinprick, vibration and joint position are intact. Coordination is normal. This is a normal examination of the upper limbs.',
-  abn: 'The main finding is weakness of the right arm. There is pronator drift, and tone is increased with a catch. Power is 3 out of 5 in shoulder abduction and in elbow, wrist and finger extension, and 4 in the flexors. Reflexes are brisk on the right, with a positive Hoffmann sign. Sensation is normal. The left arm is normal. This is an upper motor neurone pattern. As it began suddenly this morning, my first diagnosis is a left hemisphere stroke. I would check the face, speech and leg, and arrange urgent brain imaging.',
+  abn: 'The main finding is weakness of the right arm. There is pronator drift. Tone is not yet increased, which is common on the first day. Power is 3 out of 5 in shoulder abduction and in elbow, wrist and finger extension, and 4 in the flexors. Reflexes are brisk on the right, with a positive Hoffmann sign. Sensation is normal. The left arm is normal. This is an upper motor neurone pattern. As it began suddenly this morning, my first diagnosis is a left hemisphere stroke. I would check the face, speech and leg, and arrange urgent brain imaging.',
   tb: {h: ['', 'Upper motor neurone', 'Lower motor neurone'], r: [
    ['Look', 'Little wasting. Drift', 'Wasting. Fasciculations'],
    ['Tone', 'Up, with a catch', 'Normal or down'],
