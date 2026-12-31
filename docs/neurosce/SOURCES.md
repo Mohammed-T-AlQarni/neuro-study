@@ -29,7 +29,7 @@ Embed: `https://www.youtube-nocookie.com/embed/ID?start=SECONDS&rel=0&playsinlin
 | Histories | headache Ak_cB8EfrTU, vision loss G2b8VZK9jRk, back pain XHSXpVgj3_E, dizziness (1 min) z4GyUtFtNls, seizure (1 min) KRkW3CKt-f0, ICE 0HL0Xql_zqs | Geeky Medics |
 | Cauda equina history | U5Ogs4uLzJY | Dr James Gill |
 
-The rows Phalen, HINTS, coma, GCS, Kernig, Hoover, INO, hand nerves, fundoscopy, cauda equina, crossed SLR and femoral stretch were found but their embedding is NOT checked yet. Check: `curl -s -o /dev/null -w "%{http_code}" "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json"` must give 200. `python3 tools/yt.py "words"` or `"@channel words"` searches YouTube.
+All rows were checked on 31 Dec 2026: every video can be embedded.
 
 Upper limb film 4uAAjYzi7SY, start times seen on screen in N2: drift 45, tone 62, power 81, reflexes 162, light touch 192, pinprick 237, vibration 284, joint position 306, coordination 344. YouTube often shows an advert first.
 
