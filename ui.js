@@ -17,7 +17,7 @@ const NEWC = {
   neurop: ['Neuropathies in depth', 'Neuropathy', 'Course, real EMG, pattern finder, cases', [['emg', 'EMG'], ['find', 'Pattern finder'], ['pics', 'Pictures'], ['cases', 'Cases']], 5],
   sleep: ['Sleep, children, functional', 'Sleep and child', 'Course, real sleep studies, functional signs', [['stage', 'Sleep stages'], ['night', 'Whole nights'], ['pics', 'Pictures'], ['cases', 'Cases']], 6],
 };
-const READY = ['trauma', 'dementia', 'neurop'];
+const READY = ['trauma', 'dementia', 'neurop', 'headache', 'cordem'];
 Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !== 'localhost') delete NEWC[k]; });
 (() => {
   const NK = Object.keys(NEWC);
