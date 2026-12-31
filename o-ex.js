@@ -6,6 +6,10 @@
 (() => {
 const OSC = window.OSC = window.OSC || {};
 const GM = '4uAAjYzi7SY', G = 'Geeky Medics', PT = 'Physiotutors';
+/* short forms used by the other o-*.js files. y: YouTube, k: Utah, f: a clip in this repo. The word 'pos' before the name marks a positive sign */
+const tag = (c, a) => { let p = 0; if (a[0] === 'pos') { p = 1; a = a.slice(1); } const [n, w, cr] = a; return Object.assign(c, {n}, w && {w}, cr && {cr}, p && {p: 1}); };
+OSC.mk = {G, P: PT, y: (y, t, ch, ...a) => tag({y, t, ch}, a), k: (k, ...a) => tag({k}, a), f: (f, ...a) => tag({f}, a), STERN: 'Video: Alejandro Stern, Stern Foundation', JAC: 'Video: Daniel Jacobson, Marshfield Clinic, and Kathleen Digre, University of Utah',
+  start: (what, bare, extra = {}) => ({id: 'start', c: 'Start', ph: 'Start', t: 'Introduce and prepare', do: `Wash your hands. Give your name and role, and check the patient's name and date of birth. Explain, and ask for consent. ${extra.do || ''} Ask about pain before you touch.`, say: extra.say || `I would like to examine ${what}. Is that all right? Do you have any pain?`, ok: extra.ok, tip: extra.tip, stop: extra.stop, ck: ['Washes hands and introduces self', 'Confirms name and date of birth', 'Explains and gets consent', bare, ...(extra.ck || [])].filter(Boolean), v: extra.v})};
 
 OSC.ex = [
 {id: 'ul', n: 'Upper limb', time: 8, came: ['216'],
@@ -83,7 +87,7 @@ OSC.ex = [
    ['Every muscle of one root is weak', 'Root lesion. For C7: elbow extension, finger extension and wrist flexion.'],
    ['Every muscle of one nerve is weak', 'Nerve lesion. Radial nerve: wrist drop.'],
    ['Both shoulders weak, hands strong, feeling normal', 'Think of muscle disease.']],
-  more: '**MRC grades.** 0: nothing. 1: a flicker. 2: moves if gravity is taken away. 3: moves against gravity only. 4: moves against some resistance. 5: normal.\n\nBooks differ a little on the roots, because most muscles have two or three. Learn the main one.',
+  mt: 'Grades and roots', more: '**MRC grades.** 0: nothing. 1: a flicker. 2: moves if gravity is taken away. 3: moves against gravity only. 4: moves against some resistance. 5: normal.\n\nBooks differ a little on the roots, because most muscles have two or three. Learn the main one.',
   tip: 'Saying “power is reduced” with no grade and no pattern.',
   ck: ['Holds the joint above', 'Shoulder abduction (C5) and adduction (C6, C7)', 'Elbow flexion (C5, C6) and extension (C7)', 'Wrist extension (C6) and flexion (C6, C7)', 'Grades power from 0 to 5', 'Compares both sides'],
   go: [['Roots and nerves', 'periph.html#atlas/C5'], ['C7 root', 'periph.html#atlas/C7'], ['Radial nerve', 'periph.html#atlas/Radial']],
@@ -257,6 +261,6 @@ OSC.ex = [
   ['Encyclopedia of Clinical Neuropsychology. Pronator drift: upward and outward drift', 'https://doi.org/10.1007/978-3-319-57111-9_775']]},
 ];
 
-/* the stations that come next: shown on the list, not open yet */
+/* the stations that come next: shown on the list until a station with that name exists. The other stations are in o-ex2.js to o-ex4.js */
 OSC.next = ['Lower limb', 'Cranial nerves', 'Speech and higher functions', 'Gait', 'Cerebellar', 'Parkinson', 'Neck stiffness', 'Unconscious patient', 'Back and nerve roots', 'Hand nerves', 'Dizziness', 'Eyes'];
 })();

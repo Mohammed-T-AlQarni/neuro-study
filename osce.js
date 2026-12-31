@@ -7,7 +7,7 @@ const O = window.OSC, app = document.getElementById('app'), NB = window.NSBack |
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-const md = s => String(s || '').split(/\n\s*\n/).map(b => /^- /.test(b) ? `<ul>${b.split('\n').map(l => `<li>${inl(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : `<p>${inl(b)}</p>`).join('');
+const md = s => String(s || '').split(/\n\s*\n/).map(b => /^- /.test(b) ? `<ul>${b.split('\n').map(l => `<li>${inl(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : /^1\. /.test(b) ? `<ol>${b.split('\n').map(l => `<li>${inl(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>` : `<p>${inl(b)}</p>`).join('');
 const table = (t, c = '') => `<table${c ? ` class="${c}"` : ''}>${t.h ? `<thead><tr>${t.h.map(x => `<th>${inl(x)}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.r.map(r => `<tr>${r.map(x => `<td>${inl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 /* ---------- ticks ---------- */
@@ -68,9 +68,10 @@ const SOON = {
 const soon = (v, k) => { v.innerHTML = `<div class="vh"><div><h2>${SOON[k][0]}</h2><p class="olead">${SOON[k][1]}</p></div></div><div class="card"><h3>Coming next</h3><p style="margin:0">This part is not ready yet. Start with the examination of the upper limb.</p><div class="ctl"><a class="btn" href="#exam/ul">Open upper limb</a></div></div>`; };
 
 function list(v) {
+  const next = (O.next || []).filter(n => !O.ex.some(x => x.n === n));
   v.innerHTML = `<div class="vh"><div><h2>Examination</h2><p class="olead">One station for each exam. Every step has a video that starts at that step, the words to say, and what a positive sign means.</p></div></div>
   <div class="cards">${O.ex.map(x => { const a = all(x), n = num(a); return `<a class="card ocard" href="#exam/${x.id}"><h3>${esc(x.n)}</h3><p>${x.steps.length} steps. ${x.time} minutes in the exam.${x.came && x.came.length ? ` Came in batch ${x.came.map(esc).join(' and ')}.` : ''}</p><div class="bar"><i style="width:${100 * n / a.length}%"></i></div><p class="small mute">${n ? `${n} of ${a.length} points ticked` : 'Not started'}</p></a>`; }).join('')}</div>
-  ${O.next && O.next.length ? `<h3 style="margin:30px 0 10px">Coming next</h3><ul class="osoon">${O.next.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+  ${next.length ? `<h3 style="margin:30px 0 10px">Coming next</h3><ul class="osoon">${next.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
   <p class="small mute" style="margin:26px 0 0;max-width:80ch">The patients in the tasks are invented for practice. For learning only, not for clinical decisions.</p>`;
 }
 
@@ -93,7 +94,7 @@ function step(v, x, s) {
   v.innerHTML = `${row(x, s.id)}<div class="ogrid"><div class="ot"><p class="ph">Step ${i + 1} of ${x.steps.length}. ${esc(s.ph)}</p><h2>${esc(s.t)}</h2>${md(s.do)}${s.tb ? table(s.tb, 'tb3') : ''}
   ${s.say ? `<div class="osay"><span>Say</span><p>“${esc(s.say)}”</p></div>` : ''}
   ${s.ok ? `<h3>Normal</h3><p>${inl(s.ok)}</p>` : ''}${s.pos ? `<h3>What a positive finding means</h3>${table({h: ['You see', 'It means'], r: s.pos}, 'tp')}` : ''}
-  ${s.more ? `<details><summary>Grades and roots</summary><div>${md(s.more)}</div></details>` : ''}
+  ${s.more ? `<details><summary>${esc(s.mt || 'More')}</summary><div>${md(s.more)}</div></details>` : ''}
   ${s.stop ? `<div class="warn"><b>Safety</b>${inl(s.stop)}</div>` : ''}${s.tip ? `<div class="fb"><b>Common mistake</b>${inl(s.tip)}</div>` : ''}
   ${s.go ? `<h3>See it on this site</h3><div class="ogo">${s.go.map(([t, h]) => `<a class="chip" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>` : ''}
   <h3>Tick what you did</h3>${ticks(x, s)}

@@ -36,7 +36,7 @@ async def main():
       links = set()
       for x in ex:
         for s in [''] + ['/' + k for k in x['s'] + ['check', 'present']]:
-          await go(f"#exam/{x['id']}{s}"); await g.wait_for_timeout(250); n = f"{tag} {x['id']}{s}"
+          await go(f"#exam/{x['id']}{s}"); await g.wait_for_timeout(330 if OUT else 120); n = f"{tag} {x['id']}{s}"
           T(n + ' opens', await g.locator('#app h2').count() > 0 and await over() <= 0, f'overflow {await over()}'); await shot(f"{x['id']}{s.replace('/', '_')}", True)
           T(n + ' loads no player before a tap', await g.locator('iframe').count() == 0)
           links |= set(await g.evaluate("[...document.querySelectorAll('.ogo a')].map(a=>a.getAttribute('href'))"))
@@ -63,7 +63,7 @@ async def main():
       await go('#exam/ul/tone'); await wait(300); await c.set_offline(True); await wait(200); T(f'{tag} offline note', await g.locator('.ovn').inner_text() == 'This video needs internet.'); await g.locator('.ovp').click(force=True, position={'x': 20, 'y': 20}); await wait(100); T(f'{tag} no empty player offline', await g.locator('iframe').count() == 0); await shot('offline'); await c.set_offline(False); await wait(200); T(f'{tag} note goes when online', await g.locator('.ovn').count() == 0)
       if w > 900:
         for l in sorted(links):
-          n = len(er); await g.goto(U + l); await wait(900); T('link ' + l, len(er) == n and await g.locator('#app').inner_text() != '' , str(er[n:])); 
+          n = len(er); await g.goto('about:blank'); await g.goto(U + l); await g.wait_for_function("document.querySelector('#app') && document.querySelector('#app').innerText.length > 20", timeout=9000); await wait(400); T('link ' + l, len(er) == n and await g.locator('#app').inner_text() != '' , str(er[n:])); 
       T(f'{tag} no errors', not er, str(er)); await c.close()
     await b.close()
   print('ALL GOOD' if not bad else f'{bad} BAD'); sys.exit(bool(bad))
