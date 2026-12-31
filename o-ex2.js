@@ -244,7 +244,7 @@ OSC.ex.push(
   ['III palsy: when do you worry most?', 'Always image a new one. A large pupil suggests pressure from outside, such as a posterior communicating artery aneurysm. A normal pupil with everything else lost is more often small vessel disease from diabetes, but a normal pupil does not exclude an aneurysm.'],
   ['How do you treat Bell palsy?', 'Oral steroids within 72 hours of the start, and eye protection. An antiviral alone does not work. If it does not improve by three months, or it gets worse slowly, look for another cause.']],
  miss: ['Testing both eyes together.', 'Not starting with the forehead.', 'Saying the uvula points to the lesion. The tongue does, the uvula does not.', 'Not looking in the ear in a facial palsy.', 'Not offering the limbs.'],
- src: [['Geeky Medics. Cranial nerve examination', 'https://geekymedics.com/cranial-nerve-exam/'], UTAH, ['Baugh et al. Bell palsy guideline. Otolaryngol Head Neck Surg 2013', 'https://doi.org/10.1177/0194599813505967']]},
+ src: [['Geeky Medics. Cranial nerve examination', 'https://geekymedics.com/cranial-nerve-exam/'], UTAH, ['de Almeida et al. Management of Bell palsy: guideline. CMAJ 2014', 'https://www.cmaj.ca/content/186/12/917']]},
 
 /* ------------------------------------------------------------------ */
 {id: 'speech', n: 'Speech and higher functions', time: 8, came: ['219', '215'],
