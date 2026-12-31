@@ -49,8 +49,14 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
   const top = document.querySelector('.top'); if (!top) return;
   const extra = top.querySelector('.depth');
   top.innerHTML = `<a class="homelink" href="index.html" aria-label="Neuro study home"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v9M12 14c0 3-1 4-1 7M12 14c0 3 1 4 1 7M9.5 4A3.5 3.5 0 0 0 6 7.5 3.5 3.5 0 0 0 5 14a3 3 0 0 0 4 1.6A3 3 0 0 0 12 14M14.500 4A3.500 3.500 0 0 1 18 7.500 3.500 3.500 0 0 1 19 14a3 3 0 0 1-4 1.600A3 3 0 0 1 12 14M9.500 4A2.500 2.500 0 0 1 12 6a2.500 2.500 0 0 1 2.500-2"/></svg><span>Neuro study</span></a>
-  ${cur ? `<details class="modmenu"><summary>${cur[1]}</summary><div class="modlist">${MODS.map(m => `<a href="${url(m[0])}"${m === cur ? ' aria-current="page"' : ''}>${m[1]}<small>${m[2]}</small></a>`).join('')}</div></details>` : ''}`;
+  ${cur ? `<details class="modmenu"><summary><span>${cur[1]}</span></summary><div class="modlist">${MODS.map(m => `<a href="${url(m[0])}"${m === cur ? ' aria-current="page"' : ''}>${m[1]}<small>${m[2]}</small></a>`).join('')}</div></details>` : ''}`;
   if (extra) top.appendChild(extra);
+  if (!PEEKED) {
+    const sb = document.createElement('button'); sb.className = 'srbtn'; sb.setAttribute('aria-label', 'Search the site'); sb.title = 'Search ( / )'; sb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.800-3.800"/></svg><span>Search</span>'; top.appendChild(sb);
+    const open = q => { if (window.NSFind) return NSFind.open(q); const s = document.createElement('script'); s.src = 'search.js'; s.onload = () => NSFind.open(q); document.head.append(s); };
+    sb.onclick = () => open(); document.querySelectorAll('[data-find]').forEach(b => { b.onclick = () => open(); });
+    addEventListener('keydown', e => { const t = e.target; if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.ctrlKey && !e.metaKey && !(t.closest && t.closest('input,textarea,select,[contenteditable]')))) { e.preventDefault(); open(); } });
+  }
   let nav = document.querySelector('.nav');
   const list = isAnat ? ANAT : TABS[file] ? TABS[file].map(([k, t]) => [`${file.startsWith('new:') ? 'lab.html' : file}#${k}`, t]) : null;
   if (list) {
@@ -90,6 +96,7 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
     once(tag, fn) { const l = stack[stack.length - 1]; if (busy || (l && l.tag === tag && Date.now() - l.t < 900)) { if (l && !busy) l.t = Date.now(); return; } NB.push(fn); stack[stack.length - 1].tag = tag; },
     skip() { skip = 1; }, depth: () => stack.length, trim(n) { if (stack.length > n) { stack.length = n; paint(); } }, index: () => idx, quiet,
     go() {
+      if (window.NSFind && NSFind.isOpen()) { NSFind.close(); return; }
       const menu = document.querySelector('.modmenu[open]'); if (menu) { menu.open = false; return; }
       if (window.PEEK && PEEK.isOpen && PEEK.back()) return;
       const over = [...document.querySelectorAll('.lb, #lbp, #lb2')].filter(e => { const s = getComputedStyle(e); return s.display !== 'none' && s.pointerEvents !== 'none'; }).pop();
