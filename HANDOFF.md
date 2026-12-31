@@ -75,6 +75,13 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N10 | Practice station | DONE. `o-pr.js` (14 invented patients: 9 history, 5 examination; two shared question lists), practice mode in `osce.js`. 5123ba5 |
 | N11 | Join it to the site: search, home, backup, full test | DONE. Home card and menu, search group, "At the bedside" in 62 lectures, backup, all tests of section 3 good. 3d0dd76 |
 | N12 | Independent fact check | DONE by a separate agent (AI, not a neurologist): 28 corrections. The list, what was checked at a source and what was not: `docs/neurosce/FACT_CHECK.md` |
+| C1 | Consciousness course, module 1: Brain networks (lectures 1 to 4) | IN PROGRESS (1 Jan 2027) |
+| C2 | Module 2: States of consciousness (5 to 9) | TODO |
+| C3 | Module 3: Measuring the brain (10 to 14) | TODO |
+| C4 | Module 4: The mind (15 to 18) | TODO |
+| C5 | Module 5: Awareness experiments (19 to 21) | TODO |
+| C6 | Module 6: Theories (22 to 25), then all tests | TODO |
+| C7 | Fact check of the course by a session or agent that wrote none of it (ask the owner before starting an agent) | TODO |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
@@ -146,6 +153,21 @@ Added in N2 (use the same in every station):
 **N11. Join it up.** Add stations, signs and histories to `build-search.js` (group "Clinical skills"). Big card near the top of the home page, link in the home menu. Add `ns:osce` to `KEYS` in `study.js`. Link signs from the lectures where it helps. Run all tests in section 3, including Back and offline.
 
 **N12. Fact check.** Use a fresh session that wrote none of it. Follow `docs/CHECK_GUIDE.md` for everything in `o-*.js`: sides, roots, nerves, numbers, drugs, that each video shows what the text says. Correct mistakes and list them here.
+
+## 6b. Consciousness course (owner's goal: a good understanding of the neuroscience of consciousness)
+
+The owner approved this list on 1 Jan 2027 and wants **all modules built one after another without asking**, each live before the next.
+Course key `consc`, files `c-consc.js` and `l-consc.js`, picture prefix `cs-`. It is one course with six units that grows. In `NEWC` (`ui.js`) raise the lecture number with each module.
+
+1. **Brain networks:** 1 arousal systems; 2 thalamus and cortex; 3 brain rhythms; 4 plasticity and large networks.
+2. **States:** 5 wakefulness and awareness; 6 sleep and dreams; 7 anaesthesia; 8 disorders of consciousness and hidden awareness; 9 seizures and psychedelics.
+3. **Measuring:** 10 EEG power and connectivity; 11 evoked potentials; 12 microstates; 13 fMRI and PET; 14 TMS-EEG and complexity.
+4. **The mind:** 15 perception; 16 attention against awareness; 17 memory; 18 the self.
+5. **Awareness experiments:** 19 masking and rivalry; 20 blindsight and neglect; 21 split brain and reports.
+6. **Theories:** 22 global workspace; 23 integrated information; 24 higher-order; 25 re-entry, predictive processing and the comparison (hard problem, animals, AI).
+
+Rules for this course: theories are **contested**: say who claims what, the best evidence and the best objection, never a winner. Do not repeat `anat/21`, `epi/5` to `epi/12`, `sleep/1` and `trauma/8`: give one line and link. Numbers come from a paper that was read (at least the abstract); list it in `r`.
+Real data used, all from GitHub, because the shell reaches only GitHub and the package registries: see `docs/consc-SOURCES.md`.
 
 ## 7. Known limits
 
