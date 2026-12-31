@@ -1,6 +1,6 @@
 /* Offline support. Pages and scripts are stored on install. Scans, pictures and 3D files are stored when opened,
    or all at once from My study > Offline. VERSION is written by build-offline.js: run it after any change. */
-const VERSION = '1278c68e13', CORE = 'neurostudy-core-' + VERSION, MEDIA = 'neurostudy-media';
+const VERSION = '1435d0515a', CORE = 'neurostudy-core-' + VERSION, MEDIA = 'neurostudy-media';
 self.addEventListener('install', e => e.waitUntil((async () => {
   const list = await (await fetch('files.json', {cache: 'no-cache'})).json(), c = await caches.open(CORE);
   await c.addAll(['./', 'files.json', ...list.core].map(u => new Request(u, {cache: 'no-cache'}))); await self.skipWaiting();

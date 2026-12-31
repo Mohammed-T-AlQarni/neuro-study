@@ -65,6 +65,19 @@ async def main():
         if OUT: await shot('hx_' + k.replace('/', '_'), True)
       if hx:
         T(f'{tag} {len(hx)} history pages', not bads, str(bads[:4])); await go('#history/headache'); await wait(150); await g.locator('[data-ck]').first.click(); T(f'{tag} question ticked', (await g.locator('#cn').inner_text()).startswith('Tick what you asked: 1 of')); await back(); await wait(100); T(f'{tag} Back undoes it', await g.locator('[data-ck].on').count() == 0)
+      # practice: every patient from door to result
+      prs = await g.evaluate("(OSC.pr||[]).map(p=>[p.id,p.check.map(c=>c[0])])"); bads = []
+      for k, ch in prs:
+        await go('#practice/' + k); await wait(80); await g.locator('#go').click(); await wait(80); o = await over()
+        for q in ch[1:3]: await g.locator(f'[data-q={q}]').click()
+        said = await g.locator('.olog p').count(); await g.locator('#fin').click(); await wait(50); await g.locator('#sh').click(); await wait(80); t = await g.locator('#app').inner_text()
+        links |= set(await g.evaluate("[...document.querySelectorAll('.ogo a, .osrc a')].map(a=>a.getAttribute('href')).filter(h=>!/^(#|http)/.test(h))"))
+        if o > 0 or await over() > 0 or said != 5 or f'You missed {len(ch) - 2} of {len(ch)}' not in t: bads.append((k, o, said))
+      if prs:
+        T(f'{tag} {len(prs)} practice patients', not bads, str(bads[:4])); await go('#practice'); await wait(100); T(f'{tag} result saved', 'important points missed' in await g.locator('.ocard').first.inner_text())
+        await go('#practice/p2'); await wait(100); await g.locator('#ag').click(); await wait(80); await g.locator('[data-tm="1"]').click(); await g.locator('#go').click(); await wait(2300); T(f'{tag} timer runs', (await g.locator('#tl').inner_text()) in ('7:58', '7:57'), await g.locator('#tl').inner_text())
+        await g.locator('[data-q=heart]').click(); await wait(60); ans = await g.evaluate("(()=>{const e=innerWidth>900?document.querySelector('.olog p:last-child'):[...document.querySelectorAll('.oans')].find(x=>!x.hidden);const r=e.getBoundingClientRect();return [e.textContent,r.top>0&&r.bottom<=innerHeight&&r.height>0]})()"); T(f'{tag} answer in view', 'No.' in ans[0] and ans[1], str(ans)); await shot('run')
+        await back(); await wait(80); T(f'{tag} Back takes the question back', await g.locator('[data-q].on').count() == 0); await back(); await wait(150); T(f'{tag} Back to the door', await g.locator('#go').count() == 1)
       # videos, Back
       await go('#exam/ul/drift'); await wait(300); await g.locator('.ovp').click(); await wait(300); src = await g.locator('iframe').get_attribute('src')
       T(f'{tag} tap plays YouTube at the step', 'youtube-nocookie.com/embed/4uAAjYzi7SY?start=45' in src, src)

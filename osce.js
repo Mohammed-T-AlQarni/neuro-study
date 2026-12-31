@@ -1,6 +1,6 @@
-/* NeurOSCE: clinical skills. Four tabs: exam, signs, history, practice. Content in o-ex.js (later o-sg.js, o-hx.js, o-pr.js).
-   Addresses: #exam, #exam/ul (front), #exam/ul/<step>, #exam/ul/check (full checklist), #exam/ul/present, #signs, #history, #practice.
-   Every step has its own address, so Back undoes it. Ticks are saved in localStorage under ns:osce as {t: {'ul/drift/0': 1}}.
+/* NeurOSCE: clinical skills. Four tabs: exam, signs, history, practice. Content in o-ex*.js, o-sg.js, o-hx*.js, o-pr.js.
+   Addresses: #exam, #exam/ul (front), #exam/ul/<step>, #exam/ul/check (full checklist), #exam/ul/present, #signs, #signs/drift, #history, #history/general, #history/headache, #history/headache/migraine, #practice, #practice/p1.
+   Every step has its own address, so Back undoes it. Ticks are saved in localStorage under ns:osce as {t: {'ul/drift/0': 1, 'hx/headache/3': 1}, p: {p1: {m: missed, of: all}}}.
    A video is loaded only when it is tapped. */
 (() => {
 const O = window.OSC, app = document.getElementById('app'), NB = window.NSBack || {push() {}};
@@ -63,10 +63,6 @@ function videos(host, clips, nov) {
 }
 
 /* ---------- examination ---------- */
-const SOON = {
-  practice: ['Practice', 'A timer, a patient who answers your questions, and then a checklist of what you missed.']};
-const soon = (v, k) => { v.innerHTML = `<div class="vh"><div><h2>${SOON[k][0]}</h2><p class="olead">${SOON[k][1]}</p></div></div><div class="card"><h3>Coming next</h3><p style="margin:0">This part is not ready yet. Start with the examination of the upper limb.</p><div class="ctl"><a class="btn" href="#exam/ul">Open upper limb</a></div></div>`; };
-
 function list(v) {
   const next = (O.next || []).filter(n => !O.ex.some(x => x.n === n));
   v.innerHTML = `<div class="vh"><div><h2>Examination</h2><p class="olead">One station for each exam. Every step has a video that starts at that step, the words to say, and what a positive sign means.</p></div></div>
@@ -191,15 +187,74 @@ function hxDz(v, x, d) {
   <div class="onext">${p ? `<a class="btn ghost" href="#history/${x.id}/${p.id}">Previous</a>` : ''}${n ? `<a class="btn" href="#history/${x.id}/${n.id}">Next: ${esc(n.n)}</a>` : `<a class="btn" href="#history/${x.id}">Back to ${esc(x.n.toLowerCase())}</a>`}</div></div></div>`;
 }
 
+/* ---------- practice: door, talk or examine, say it aloud, then what was missed ---------- */
+let tick = 0; const RUN = {}, MIN = 8; S.p = S.p || {};
+const key = p => Object.fromEntries(O.bank[p.kind].flatMap(g => g[1]));
+const plain = t => String(t).replace(/\*\*/g, '');
+const reply = (p, k) => plain(p.ans[k] || (p.kind === 'hx' ? 'No, nothing like that.' : 'Normal.'));
+function prList(v) {
+  const card = p => { const r = S.p[p.id]; return `<a class="card ocard" href="#practice/${p.id}"><h3>${esc(p.n)}</h3><p>${esc(p.door)}</p><p class="small mute">${r ? `Done. Last time ${r.m ? `${r.m} of ${r.of} important points missed` : 'nothing important missed'}` : 'Not done yet'}</p></a>`; };
+  v.innerHTML = `<div class="vh"><div><h2>Practice</h2><p class="olead">Take a history or examine a patient. The patient answers only what you ask. The list of questions is the same for everyone, so it gives no hint. All patients are invented.</p></div></div>
+  ${[['hx', 'History'], ['ex', 'Examination']].map(([k, n]) => `<h3 class="ogh">${n}</h3><div class="cards">${O.pr.filter(p => p.kind === k).map(card).join('')}</div>`).join('')}`;
+}
+function prac(v, p) {
+  const r = RUN[p.id] || (RUN[p.id] = {st: 'door', asked: [], left: MIN * 60, on: true}), to = st => { const old = r.st; r.st = st; NB.push(() => { r.st = old; route(true); }); route(); }, hx = p.kind === 'hx';
+  const head = `<p class="ph"><a href="#practice">Practice</a>. ${hx ? 'History' : 'Examination'}</p>`;
+  if (r.st === 'door') {
+    v.innerHTML = `<div class="ot oone">${head}<h2>${esc(p.n)}</h2><div class="odoor"><span>Practice task on the door</span><p>${esc(p.door)}</p></div>
+    <h3>How it works</h3><ol><li>${hx ? 'Choose your questions. The patient answers only what you ask.' : 'Choose what you examine. You are told what you find.'}</li><li>When you are done, say your findings, the place of the lesion, the diagnosis and the first step **aloud**.</li><li>Then you see what you missed, a model answer and two examiner questions.</li></ol>
+    <h3>Timer</h3><div class="bigtog" id="tm"><button type="button" data-tm="1" class="${r.on ? 'on' : ''}">${MIN} minutes</button><button type="button" data-tm="0" class="${r.on ? '' : 'on'}">Off</button></div>
+    <div class="onext"><button type="button" class="btn" id="go">${r.asked.length ? 'Go on' : 'Go in'}</button>${r.asked.length ? '<button type="button" class="btn ghost" id="new">Start again</button>' : ''}</div></div>`.replace('**aloud**', '<b>aloud</b>');
+    $$('[data-tm]', v).forEach(b => { b.onclick = () => { r.on = b.dataset.tm === '1'; $$('[data-tm]', v).forEach(x => x.classList.toggle('on', x === b)); }; });
+    $('#go', v).onclick = () => to('run'); const nw = $('#new', v); if (nw) nw.onclick = () => { const old = {...r, asked: [...r.asked]}; Object.assign(r, {asked: [], left: MIN * 60}); NB.push(() => { Object.assign(r, old); route(true); }); route(true); };
+  } else if (r.st === 'run') {
+    const K = key(p);
+    v.innerHTML = `<div class="ogrid orun"><div class="ot">${head}<h2>${hx ? 'Ask' : 'Examine'}</h2><p class="odr"><b>The task:</b> ${esc(p.door)}</p>
+    ${O.bank[p.kind].map(([g, qs], i) => `<h3>${esc(g)}</h3><div class="obank" id="bk${i}">${qs.map(([k, t]) => `<button type="button" class="chip" data-q="${k}">${esc(t)}</button>`).join('')}</div><p class="oans" data-g="${i}" hidden></p>`).join('')}</div>
+    <aside class="ov hi"><div class="opt2"><div class="oph"><b>${esc(p.who)}</b><span id="tl" role="timer"></span></div><div class="olog" id="lg" aria-live="polite" tabindex="0" aria-label="What was said"></div><button type="button" class="btn" id="fin">I am done</button></div></aside></div>`;
+    const G = Object.fromEntries(O.bank[p.kind].flatMap(([, qs], i) => qs.map(q => [q[0], i])));
+    const paint = () => {
+      $$('[data-q]', v).forEach(b => { const on = r.asked.includes(b.dataset.q); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      $('#lg', v).innerHTML = `<p class="pt">${esc(p.open)}</p>${r.asked.map(k => `<p class="me">${esc(K[k])}</p><p class="pt">${esc(reply(p, k))}</p>`).join('')}`; const l = $('#lg', v); l.scrollTop = l.scrollHeight;
+      $$('.oans', v).forEach(a => { const k = r.asked.filter(q => G[q] === +a.dataset.g).pop(); a.hidden = !k; if (k) a.innerHTML = `<b>${esc(K[k])}</b>${esc(reply(p, k))}`; });
+    };
+    $$('[data-q]', v).forEach(b => { b.onclick = () => { const k = b.dataset.q, old = [...r.asked]; r.asked = [...old.filter(q => q !== k), k]; if (!old.includes(k)) NB.push(() => { r.asked = old; if (v.isConnected && r.st === 'run') paint(); }); paint(); }; });
+    const clock = () => { const e = $('#tl', v); if (!e) return clearInterval(tick); e.textContent = !r.on ? '' : r.left > 0 ? time(r.left) : 'Time is up'; e.classList.toggle('late', r.on && r.left <= 60); };
+    if (r.on) tick = setInterval(() => { if (!document.hidden && r.left > 0) r.left--; clock(); }, 1000);
+    $('#fin', v).onclick = () => to('say'); clock(); paint();
+  } else if (r.st === 'say') {
+    v.innerHTML = `<div class="ot oone">${head}<h2>Now say it aloud</h2><p>The examiner waits. In about 30 seconds say:</p><ol><li>the main finding</li><li>where the lesion is, and why</li><li>the diagnosis, and one other that you must exclude</li><li>the first step</li></ol>
+    <div class="onext"><button type="button" class="btn" id="sh">Show the answer</button><button type="button" class="btn ghost" id="bk">${hx ? 'Ask more' : 'Examine more'}</button></div></div>`;
+    $('#sh', v).onclick = () => to('res'); $('#bk', v).onclick = () => to('run');
+  } else {
+    const K = key(p), miss = p.check.filter(([k]) => !r.asked.includes(k)), got = p.check.filter(([k]) => r.asked.includes(k)), n = O.pr[O.pr.indexOf(p) + 1];
+    S.p[p.id] = {m: miss.length, of: p.check.length}; save();
+    const soft = hx ? ['Introduced myself, checked the name and asked for consent', 'Started with an open question and listened', 'Used plain words, one question at a time', 'Showed that I understood the worry', 'Gave a short summary and asked “did I miss anything?”'] : ['Introduced myself and asked for consent', 'Asked about pain before I touched', 'Compared right with left', 'Kept the patient safe and covered', 'Thanked the patient'];
+    v.innerHTML = `<div class="ogrid"><div class="ot">${head}<h2>${esc(p.n)}</h2>
+    <h3>${miss.length ? `You missed ${miss.length} of ${p.check.length} important points` : 'You missed nothing important'}</h3>${miss.length ? table({h: [hx ? 'Not asked' : 'Not examined', 'Why it matters'], r: miss.map(([k, w]) => [`${K[k]}`, w])}, 'tp') : ''}
+    ${miss.length ? `<details><summary>What you would have ${hx ? 'heard' : 'found'}</summary><div>${miss.map(([k]) => `<p><b>${esc(K[k])}</b><br>${esc(reply(p, k))}</p>`).join('')}</div></details>` : ''}
+    ${got.length ? `<h3>You got these</h3>${table({h: [hx ? 'Asked' : 'Examined', 'Why it matters'], r: got.map(([k, w]) => [`${K[k]}`, w])}, 'tp')}` : ''}
+    <h3>And how did you do it? Mark yourself</h3><div class="ocks" id="sf">${soft.map((t, i) => `<button type="button" class="opt" data-sf="${i}" aria-pressed="false"><span class="box"></span><span>${esc(t)}</span></button>`).join('')}</div></div>
+    <div class="ot"><h3 class="otop">Diagnosis</h3><p class="odx">${esc(p.dx)}</p><h3>Where the lesion is</h3><p>${inl(p.site)}</p>
+    <h3>Model presentation</h3><div class="osay"><span>Say</span><p>“${esc(p.model)}”</p></div>
+    <h3>The examiner asks</h3><p>Answer aloud first, then open it.</p><div class="oqs">${p.ask.map(([q, a, t, u]) => `<details><summary>${esc(q)}</summary><div><p>${inl(a)}</p><p class="osrc"><a href="${esc(u)}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a></p></div></details>`).join('')}</div>
+    <h3>Learn it on this site</h3><div class="ogo">${p.go.map(([t, h]) => `<a class="chip" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>
+    <div class="onext"><button type="button" class="btn ghost" id="ag">Try again</button><a class="btn" href="#practice${n ? '/' + n.id : ''}">${n ? 'Next patient' : 'All patients'}</a></div></div></div>`;
+    $$('[data-sf]', v).forEach(b => { b.onclick = () => { const on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); $('.box', b).textContent = on ? '✓' : ''; }; });
+    $('#ag', v).onclick = () => { const old = {...r, asked: [...r.asked]}; Object.assign(r, {st: 'door', asked: [], left: MIN * 60}); NB.push(() => { Object.assign(r, old); route(true); }); route(); };
+  }
+}
+
 /* ---------- addresses ---------- */
 let at = null;
 function route(keep) {
+  clearInterval(tick);
   const [tab0, id, sub] = location.hash.slice(1).split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }), tab = ['exam', 'signs', 'history', 'practice'].includes(tab0) ? tab0 : 'exam';
   $$('.nav a').forEach(a => { const on = a.dataset.r === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const v = document.createElement('section'); v.className = 'view'; at = null; app.replaceChildren(v); let name = 'Examination';
   if (tab === 'signs') { const s = O.sg.find(e => e.id === id); if (s) { sign(v, s); name = s.n; } else { signList(v); name = 'Signs'; } }
   else if (tab === 'history') { const x = O.hx.find(e => e.id === id), d = x && x.dz.find(e => e.id === sub); if (id === 'general') { hxGen(v); name = O.gen.n; } else if (d) { hxDz(v, x, d); name = `${d.n}, ${x.n}`; } else if (x) { hx(v, x); name = `${x.n} history`; } else { hxList(v); name = 'History'; } centre(v); }
-  else if (tab !== 'exam') { soon(v, tab); name = SOON[tab][0]; }
+  else if (tab === 'practice') { const p = O.pr.find(e => e.id === id); if (p) { prac(v, p); name = p.n; } else { prList(v); name = 'Practice'; } }
   else { const x = O.ex.find(e => e.id === id), s = x && x.steps.find(e => e.id === sub);
     if (!x) list(v); else { name = x.n; if (s) { step(v, x, s); at = [x, x.steps.indexOf(s)]; name = `${s.t}, ${x.n}`; } else if (sub === 'check') check(v, x); else if (sub === 'present') present(v, x); else front(v, x); centre(v); } }
   document.title = `${name} · NeurOSCE`; if (keep !== true) scrollTo({top: 0, behavior: 'instant'});

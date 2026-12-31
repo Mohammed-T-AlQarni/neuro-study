@@ -33,6 +33,14 @@
 @media(max-width:900px){.duo .ovt{display:grid}.duo .osl+.osl{margin-top:0}.duo .osh>b{display:none}.duo .osh:not(:has(span)){display:none}.duo .osl.n,.duo.sn .osl.p{display:none}.duo.sn .osl.n{display:block}}
 /* history */
 .osteps small.wr{white-space:normal;margin-left:0}.otop{margin-top:30px!important}.ocks .opt small{font-size:14px}
+/* practice */
+.oone{max-width:720px}.obank{display:flex;flex-wrap:wrap;gap:6px}.orun h3{margin:20px 0 8px}.odr{font-size:15.5px!important;color:#cfcfd5!important}
+.oans{margin:10px 0 0!important;padding:11px 14px;border-radius:var(--rs);background:var(--s2);border:1px solid var(--line);font-size:16px!important}.oans b{display:block;font-size:13.5px;color:var(--mute)!important;font-weight:550!important}
+.opt2{display:flex;flex-direction:column;gap:10px;height:calc(100vh - var(--hh) - 40px);height:calc(100dvh - var(--hh) - 40px);padding:16px;border-radius:var(--r);border:1px solid var(--line2);background:var(--s1)}.oph{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.oph span{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.oph .late{color:var(--warn)}
+.olog{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px}.olog p{margin:0;max-width:88%;padding:9px 13px;border-radius:12px;font-size:15.5px;line-height:1.45}.olog .pt{align-self:flex-start;background:var(--s3)}.olog .me{align-self:flex-end;background:var(--sel)}
+.odx{font-size:20px!important;font-weight:650;color:#fff!important}
+@media(min-width:901px){.orun .oans{display:none}}
+@media(max-width:900px){.orun .ov{position:sticky;top:var(--hh);z-index:15;order:-1;margin:0 -16px;padding:0 16px;background:var(--bg)}.opt2{height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 0;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none}.oph{flex:1;align-items:center}.oph b{font-size:14.5px;line-height:1.3}.olog{flex:1 0 100%;order:3;max-height:none}.olog p{display:none}.olog p.pt:first-child{display:block;max-width:none}.opt2 .btn{min-height:42px;padding:0 14px}}
 /* station front, list, checklist */
 .ocard{display:flex;flex-direction:column;gap:10px;text-decoration:none}.ocard:hover{background:var(--s2);border-color:var(--line2)}.ocard h3{margin:0;font-size:21px;color:#fff}.ocard p{margin:0;color:#d8d8dd}.ocard .bar{margin-top:4px}
 .osoon{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.osoon li{padding:8px 13px;border-radius:var(--rs);border:1px solid var(--line);color:var(--mute);font-size:14.5px}
