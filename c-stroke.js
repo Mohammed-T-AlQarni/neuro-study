@@ -1,6 +1,6 @@
 /* Course: stroke. Treatment lectures follow the AHA/ASA guidelines: ischaemic stroke 2026, intracerebral haemorrhage 2022, subarachnoid haemorrhage 2023. */
 (window.COURSES = window.COURSES || {}).stroke = {n: 'Stroke', short: 'Stroke', lead: 'Understand it, find it, treat it. Nine lectures from the first minute to going home, with real scans in every one.',
-note: 'Treatment follows the AHA/ASA guidelines: acute ischaemic stroke (2026), intracerebral haemorrhage (2022) and aneurysmal subarachnoid haemorrhage (2023). This is study material. Your hospital protocol and a senior doctor decide for a real patient.',
+note: 'Treatment follows the AHA/ASA guidelines: acute ischaemic stroke (2026), intracerebral haemorrhage (2026) and aneurysmal subarachnoid haemorrhage (2023). This is study material. Your hospital protocol and a senior doctor decide for a real patient.',
 units: [
 {n: 'Understand', d: 'What a stroke is and why it happens.', l: [
  {t: 'What a stroke is', m: 11, g: ['Define stroke and TIA and name the main types', 'Explain core and penumbra', 'Say why minutes matter'],
@@ -245,15 +245,15 @@ Young, lobar, or no hypertension: do **CT angiography and later MRI**.`},
    {h: 'It grows', v: {f: 'ich-grow', cap: 'The same patient: 118 mL on arrival (A), 160 mL three hours later (D).'}, p: `Up to a third of haemorrhages grow in the first hours, and growth is what kills. Warning signs: early arrival, anticoagulants, large volume, and a **spot sign** (contrast leaking into the clot).
 
 Estimate volume in seconds: **ABC/2**, length times width times height in centimetres, divided by two. Over 30 mL is large; over 60 mL with coma has a very poor outlook.`},
-   {h: 'The first-hour bundle', v: {f: 'ich-signs', cap: 'Signs on CT that a haemorrhage may grow. A is the spot sign.'}, p: `1. **Blood pressure.** If systolic is 150 to 220, bring it to **140**, keep it 130 to 150. Start within 2 hours, reach the target within 1 hour, smoothly. **Not below 130.**
-2. **Reverse anticoagulants.** Warfarin: prothrombin complex concentrate and vitamin K. Dabigatran: idarucizumab. Factor Xa inhibitors: andexanet alfa where available, or prothrombin complex concentrate.
+   {h: 'The first-hour bundle', v: {f: 'ich-signs', cap: 'Signs on CT that a haemorrhage may grow. A is the spot sign.'}, p: `1. **Blood pressure.** If systolic is 140 to 220, bring it to **130 to 140** (guideline of December 2026). Give the first drug within an hour of arrival and reach the target within 30 to 60 minutes, smoothly. **Not below 130.**
+2. **Reverse anticoagulants.** Warfarin: prothrombin complex concentrate and vitamin K. Dabigatran: idarucizumab. Factor Xa inhibitors: prothrombin complex concentrate. Andexanet alfa left the US market in December 2025.
 3. **Glucose and temperature** control.
 4. **Stroke unit or intensive care.**
 5. **Surgeon** for the cerebellum: worsening, brainstem pressure, hydrocephalus, or 15 mL and more.
 
 Platelet transfusion for patients on aspirin is harmful unless they need emergency surgery.
 
-! Do not limit care or make a final prognosis on day one. Early pessimism becomes self-fulfilling. Give full care for at least the first full day or two.`, q: {q: 'ICH, BP 190/100, on apixaban. First two actions', o: ['Lower systolic to about 140 and reverse the anticoagulant', 'Lower systolic to 110 and give platelets', 'Wait for MRI', 'Give tranexamic acid only'], a: 'Lower systolic to about 140 and reverse the anticoagulant', w: 'Both limit growth, and both are urgent.'}},
+! Do not limit care or make a final prognosis on day one. Early pessimism becomes self-fulfilling. Give full care for at least the first full day or two.`, q: {q: 'ICH, BP 190/100, on apixaban. First two actions', o: ['Lower systolic to 130 to 140 and reverse the anticoagulant', 'Lower systolic to 110 and give platelets', 'Wait for MRI', 'Give tranexamic acid only'], a: 'Lower systolic to 130 to 140 and reverse the anticoagulant', w: 'Both limit growth, and both are urgent.'}},
    {h: 'Subarachnoid haemorrhage: suspect it', v: {f: 'sah', cap: 'Blood in the cisterns in front of the brainstem (A) and in the ventricles (B).'}, p: `**Thunderclap headache**: worst ever, peak within a minute. Often with collapse, vomiting, neck stiffness.
 
 - **CT within 6 hours** on a good scanner, read by an expert, with a normal examination: a negative scan is enough to exclude it.

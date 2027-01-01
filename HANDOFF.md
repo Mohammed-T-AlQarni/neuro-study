@@ -13,7 +13,7 @@ If the usage limit is close: commit what builds, set `PARTIAL: what is left`, pu
 
 ## 1. What this is
 
-A static neurology learning site for a 4th-year medical student: 17 courses, over 170 lectures, hands-on tools, search, works offline as an app.
+A static neurology learning site for a 4th-year medical student: 18 courses with 190 lectures (one is the 4th year tab with 710 exam questions), hands-on tools, search, works offline as an app.
 Live: https://mohammed-t-alqarni.github.io/neuro-study/ (GitHub Pages, branch `main`, root). No build step except `node build-offline.js`.
 
 | File | What it does |
@@ -21,6 +21,7 @@ Live: https://mohammed-t-alqarni.github.io/neuro-study/ (GitHub Pages, branch `m
 | `ui.js`, `ui.css` | Header, menu, Back button (`NSBack`), search button, laser pointer, shared look |
 | `course.html`, `course.js`, `c-*.js` | Lectures. `links.js` = words in the old courses that open something |
 | `lab.html`, `lab.js`, `l-*.js` | Shared tools for the ten newer courses |
+| `c-y4.js`, `qbank.js`, `teach.js`, `data/y4/`, `img/y4/` | The 4th year tab: lectures, exam questions, Teach mode (section 6d) |
 | `peek.js` | Slide-over panel that opens a picture, scan or tool beside the text |
 | `search.js`, `build-search.js`, `search-data.js` | Search. The data file is generated: never edit it |
 | `osce.html`, `osce.css`, `osce.js`, `o-*.js` | NeurOSCE: the page, then one content file per part |
@@ -51,6 +52,7 @@ python3 tools/test_search.py           # search at three sizes
 python3 tools/test_back.py             # Back button journeys
 python3 tools/test_tools.py http://localhost:8765/ 390 844 headache
 python3 tools/test_osce.py /tmp/s      # NeurOSCE: all addresses, videos, ticks, Back, two sizes; pictures in /tmp/s
+python3 tools/test_y4.py 1 12           # 4th year tab: questions, Teach mode of these lectures (no number = all 19, about 10 minutes)
 python3 tools/test_offline.py          # save everything, cut the server, use the site
 node build-offline.js                  # ALWAYS last, before every commit
 git add -A && git commit -m "..." && git push
@@ -92,9 +94,9 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | F8 | Fact check by a session or agent that wrote none of it (ask the owner first) | TODO |
 | Y0 | 4th year tab: question player, Teach mode, questions copied in (section 6d) | DONE 1 Jan 2027. Tab live with 710 questions in 19 lectures, Teach mode, Scans and tools page, lecture 1 |
 | Y1 | 4th year, Neurology (lectures 1 to 9) | DONE 1 Jan 2027. Lectures 1 to 9, each with Teach mode points and the exam table at the end |
-| Y2 | 4th year, Neurosurgery (10 to 14) | IN PROGRESS (1 Jan 2027): written, last look and tests |
-| Y3 | 4th year, CNS pathology (15 to 17) and CNS imaging (18 to 19) | IN PROGRESS (1 Jan 2027): written, last look and tests |
-| Y4 | 4th year: independent fact check (the owner allowed agents), then all tests | TODO |
+| Y2 | 4th year, Neurosurgery (10 to 14) | DONE 1 Jan 2027. Lectures 10 to 14 |
+| Y3 | 4th year, CNS pathology (15 to 17) and CNS imaging (18 to 19) | DONE 1 Jan 2027. Lectures 15 to 19 |
+| Y4 | 4th year: independent fact check (the owner allowed agents), then all tests | DONE 1 Jan 2027 by three separate agents (AI, not doctors): docs/y4-SOURCES.md. All tests of section 3 good |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
@@ -207,7 +209,11 @@ The college lectures of Block 3, written new and better, then the exam questions
 - After each lecture: the questions, always in this order: **AI-made, then Shaikah, then past years**. Made by `tools/y4_questions.js` from a clone of the owner's public repo `Tajmee3at-4th-year` (read only). Output `data/y4/<n>.json` and `img/y4/`. Repeats are removed.
 - **Pictures:** the owner confirmed (1 Jan 2027) that the doctors' slide pictures and the exam pictures may be used here. They appear only inside the questions. Lecture pictures stay openly licensed. Never put the slide files, or names of doctors or students, in this repo.
 - **Teach mode** (`teach.js`): any lecture as a full-screen talk. Short points on the left, the live scan, tracing or model on the right, one button per thing that can be shown. Lecture parts have `b: ['short point', ...]` for it; without `b` the text itself is shown.
-- When the exam key and current guidelines differ, say both.
+- When the exam key and current guidelines differ, say both. In the questions this is `NOTE` in `tools/y4_questions.js`.
+- How to write a lecture: `docs/Y4_GUIDE.md`. What was checked and what is not settled: `docs/y4-SOURCES.md`. `c-y4.js` is edited directly. Checker: `node tools/check.js y4` (also checks every question, picture and link in `data/y4`).
+- "See it" buttons after an answer come from rules in `tools/y4_see.js`. Tool addresses can carry a place: `lab.html#trauma/ct/ct434/16/0/1` = slice 16 (from 0), view 0, finding drawn.
+- Saved on the device: `ns:y4` = `{question id: option}`. Never change a question id.
+- No open picture was found for: craniosynostosis shapes, AVM, cavernoma, moyamoya, ganglioglioma, Negri bodies, red neurons, newborn scalp bleeds. The questions show some of them.
 
 ## 7. Known limits
 

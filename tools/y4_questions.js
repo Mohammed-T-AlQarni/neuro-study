@@ -89,6 +89,12 @@ const NOTE = {
   'sh-neurology-05': 'Vasospasm: many sources say day 4 to 14, your slides say day 3 to 14.',
   'pr-path3-p034-q9': 'The name "anaplastic ependymoma" is no longer used. Today it is ependymoma, grade 3.',
   'pr-path3-p116-q194': 'Today the grade of an astrocytoma also needs the genes: IDH and CDKN2A/B.',
+  'sh-neurosurgery-02': 'The 140 target belongs to spontaneous bleeding inside the brain. In a traumatic subdural, avoiding low pressure matters more.',
+  'g1-p113b': 'The American guideline of December 2026 says 130 to 140 mmHg.',
+  'sh-neurosurgery-01': 'The exam wants decompressive craniectomy. In practice the clot is removed by craniotomy, and whether the bone goes back depends on the swelling.',
+  'lec-neurosurgery-03-04': 'The explanation names andexanet for apixaban. It is no longer sold in the USA; PCC is used.',
+  'lec-neurosurgery-02-11': 'The key follows the slides. NICE advises against pregabalin and gabapentin in sciatica, because trials showed no benefit.',
+  'sh-neurosurgery-13': 'From age 2, vomiting, severe headache and loss of consciousness also count in PECARN. Skull base signs are the strongest answer.',
   'pr-rad3-p018-q2': 'At 10 days the exact term is subacute. "Chronic" is the best choice in this list.'};
 
 /* ---- "See it": opens the real scan, tracing or model of the site. First rules win, two at most ---- */

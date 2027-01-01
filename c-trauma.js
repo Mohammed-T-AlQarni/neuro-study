@@ -57,7 +57,7 @@ Pushing CPP above 70 with a lot of fluid and vasopressors is not better: it can 
 When the brain gets stiff, **P2 rises above P1**. Later the peaks melt into [[one round wave::lab.html#trauma/icp/round]]. The shape warns you that the reserve is gone.
 
 Slow waves matter too. A **plateau wave** (Lundberg A wave) is a rise to a high level that lasts for minutes. In our [[plateau-like example::lab.html#trauma/icp/plateau]] the CPP falls and the pulse gets wider.`, tool: {n: 'Try it: the pressure monitor', d: 'Compare the normal and the stiff pulse of the same patient, then test yourself.', h: 'lab.html#trauma/icp'}},
-   {h: 'When the number lies', v: {lab: 'trauma/icp/step', cap: 'Real recording. Wild spikes, then a jump of more than 40 mmHg with a smaller pulse. The arterial pressure does not change.'}, p: `The sensor sits in the [[ventricle or in the brain::fig:tb-icp-sensors~A drawing from a paper: places for a pressure sensor. From right to left: epidural, in the brain, in the ventricle, subdural.]]. It can slip, get blocked or be moved by accident. Signs of a false reading:
+   {h: 'When the number lies', v: {lab: 'trauma/icp/step', cap: 'Real recording. Wild spikes, then a jump of more than 40 mmHg with a smaller pulse. The arterial pressure does not change.'}, p: `The sensor sits in the [[ventricle or in the brain::fig:tb-icp-sensors~A drawing from a paper: places for a pressure sensor. Blue: in the ventricle. Green: in the brain. Orange: a bolt under the dura. Purple: outside the dura.]]. It can slip, get blocked or be moved by accident. Signs of a false reading:
 
 - a vertical jump, or values below zero
 - a flat line with a small pulse
