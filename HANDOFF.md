@@ -82,8 +82,8 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | C5 | Module 5: Awareness experiments (19 to 21) | DONE 1 Jan 2027, 987ffe3. Lectures 19 to 21, patients k8 and k9 |
 | C6 | Module 6: Theories (22 to 25), then all tests | DONE 1 Jan 2027, da7a251. Lectures 22 to 26; tool Theories (five theories, ten questions, quiz of 15). All tests of section 3 good |
 | C7 | Fact check of the course by a session or agent that wrote none of it (ask the owner before starting an agent) | TODO |
-| F1 | Neuroscience course, module 1: The neuron in depth (lectures 1 to 4) | IN PROGRESS (1 Jan 2027) |
-| F2 | Module 2: Brain chemistry (5 to 8) | TODO |
+| F1 | Neuroscience course, module 1: The neuron in depth (lectures 1 to 4) | DONE 1 Jan 2027, 76b6cfb. Lectures 1 to 4; Voltage lab, Spike lab, Real neurons, Synapse lab |
+| F2 | Module 2: Brain chemistry (5 to 8) | IN PROGRESS (1 Jan 2027) |
 | F3 | Module 3: Support and growth (9 to 11) | TODO |
 | F4 | Module 4: Sensing (12 to 15) | TODO |
 | F5 | Module 5: Moving (16 to 18) | TODO |
