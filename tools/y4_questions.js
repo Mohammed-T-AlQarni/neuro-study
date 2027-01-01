@@ -87,6 +87,8 @@ const NOTE = {
   'lec-neurology-06-12': 'British advice from 2026 accepts platelets over 40,000. This patient is below both limits.',
   'b3-p003c': 'Once pneumococcus is proven, ampicillin is usually no longer needed.',
   'sh-neurology-05': 'Vasospasm: many sources say day 4 to 14, your slides say day 3 to 14.',
+  'pr-path3-p034-q9': 'The name "anaplastic ependymoma" is no longer used. Today it is ependymoma, grade 3.',
+  'pr-path3-p116-q194': 'Today the grade of an astrocytoma also needs the genes: IDH and CDKN2A/B.',
   'pr-rad3-p018-q2': 'At 10 days the exact term is subacute. "Chronic" is the best choice in this list.'};
 
 /* ---- "See it": opens the real scan, tracing or model of the site. First rules win, two at most ---- */
