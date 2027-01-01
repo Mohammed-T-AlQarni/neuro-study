@@ -5,6 +5,20 @@ const A = 'anat.html#', cx = (n, s = 'L') => `${A}body/brain/cx:${s}:${n}`, deep
 const atl = n => `brain.html#atlas/${n}`, syn = k => `stroke.html#syndromes/${k}`, map = k => `stroke.html#map/${k}`, scan = k => `scan:${k}`, pn = k => `periph.html#atlas/${k}`, lev = k => `periph.html#where/${k}`, eeg = k => `eeg:${k}`, sem = k => `epi.html#semio/${k}`;
 /* From a lecture to the bedside: NeurOSCE pages shown at the end of the lecture. BED['course/lecture'] = 'address=label; ...' (address without #) */
 window.BED = {
+'y4/1': 'history/headache=Headache history; exam/eyes=Eyes station; signs/disc=Swollen disc',
+'y4/2': 'exam/hand=Hand nerves; history/numb=Numbness history; history/weak/gbs=Guillain-Barré history; signs/ptosis=Ptosis; signs/gstep=Steppage gait',
+'y4/3': 'history/weak/stroke=Stroke history; exam/speech=Speech station; signs/drift=Arm drift; signs/gaze=Gaze palsy; signs/broca=Broca aphasia',
+'y4/4': 'history/fit=Seizure or blackout history; practice=Practise on a patient',
+'y4/5': 'history/numb/ms=MS attack history; signs/ino=INO; signs/rapd=Pupil defect (RAPD); signs/brisk=Brisk reflexes',
+'y4/6': 'history/fev=Fever with confusion; exam/neck=Neck stiffness station; signs/kernig=Kernig sign; signs/purp=Purpura',
+'y4/7': 'exam/pd=Parkinson station; history/tremor/pd=Tremor history; signs/rigid=Rigidity; signs/gpark=Parkinson gait',
+'y4/8': 'history/mem=Memory loss history; signs/clock=Clock drawing; signs/gchor=Choreic gait',
+'y4/9': 'exam/neck=Neck stiffness station; exam/eyes=Look at the discs; signs/disc=Swollen disc',
+'y4/11': 'exam/back=Back and nerve roots; history/back=Back pain history; signs/slr=Straight leg raise; signs/hoff=Hoffmann sign',
+'y4/12': 'exam/coma=Unconscious patient; history/hi=Head injury history; signs/iii=Third nerve palsy; signs/stiff=Neck stiffness',
+'y4/13': 'history/headache/press=Raised pressure; exam/cn=Cranial nerves; signs/hemi=Field loss',
+'y4/14': 'history/headache/sah=Thunderclap history; exam/coma=Unconscious patient; signs/iii=Third nerve palsy',
+'y4/16': 'exam/pd=Parkinson station; exam/neck=Neck stiffness station',
 'anat/4': 'signs/brisk=Brisk reflexes; exam/ul/reflex=Arm reflexes; exam/ll/reflex=Leg reflexes',
 'anat/6': 'signs/broca=Broca aphasia; signs/wern=Wernicke aphasia; signs/extinct=Extinction; exam/speech=Speech station',
 'anat/8': 'signs/rigid=Rigidity; signs/gchor=Choreic gait; exam/pd=Parkinson station',

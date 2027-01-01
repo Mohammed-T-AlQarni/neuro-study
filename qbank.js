@@ -16,7 +16,7 @@ async function page(H, n, at) {
   const {k, L, esc, inl, app, c} = H, l = L[n - 1]; read(); let D; try { D = await load(n); } catch (e) { app.innerHTML = '<div class="card"><h3>The questions did not load</h3><p class="mute">Check your connection and reload the page.</p></div>'; return; }
   const all = flat(D), N = all.length; let i = at !== undefined ? Math.min(N - 1, Math.max(0, +at || 0)) : Math.max(0, all.findIndex(x => A[x.q.i] === undefined)), miss = false, show = false, tmp = {};
   app.innerHTML = `<section class="view qz"><div class="qm"><p class="crumb"><a href="#${k}">${esc(c.short)}</a>, lecture ${n}: <a href="#${k}/${n}">${esc(l.t)}</a></p><div class="qset seg" role="group" aria-label="Which questions"></div><article class="qq" aria-live="polite"></article></div>
-  <aside class="qa"><div class="qg"></div><div class="qo"><button class="chip" type="button" data-b="miss" aria-pressed="false">Only the ones I missed</button><button class="chip" type="button" data-b="big" aria-pressed="false">Show to a group</button><button class="chip" type="button" data-b="reset">Clear my answers here</button></div><p class="src" id="qs"></p></aside></section>`;
+  <aside class="qa"><div class="qo"><button class="chip" type="button" data-b="miss" aria-pressed="false">Only the ones I missed</button><button class="chip" type="button" data-b="big" aria-pressed="false">Show to a group</button><button class="chip" type="button" data-b="reset">Clear my answers here</button></div><p class="src" id="qs"></p><div class="qg"></div></aside></section>`;
   const Q = $('.qq'), G = $('.qg'), val = q => show ? tmp[q.i] : A[q.i];
   const list = () => miss ? all.map((x, j) => [x, j]).filter(([x]) => A[x.q.i] !== undefined && A[x.q.i] !== x.q.a) : all.map((x, j) => [x, j]);
   const side = () => { const cur = all[i].k;
@@ -47,13 +47,14 @@ async function page(H, n, at) {
     if (b.dataset.b === 'big') { show = on; tmp = {}; document.documentElement.classList.toggle('qbig', on); b.textContent = on ? 'Leave group view' : 'Show to a group'; draw(true); } };
   if (keys) removeEventListener('keydown', keys); keys = e => { if (!$('.qz') || (window.PEEK && PEEK.isOpen) || e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName) || document.querySelector('.srx.open')) return; if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (/^[1-9]$/.test(e.key)) pick(+e.key - 1); };
   addEventListener('keydown', keys); document.documentElement.classList.remove('qbig'); draw(true); scrollTo({top: 0});
+  try { if (sessionStorage.getItem('ns:qbig')) { sessionStorage.removeItem('ns:qbig'); $('[data-b=big]').click(); } } catch (e) {}
   PEEK.leave = h => { location.href = h; };
 }
 
 /* ---------- all lectures ---------- */
 async function home(H) { const {k, c, QN, esc, app, L} = H; read(); app.onclick = null; let i = 0; const T = [0, 0, 0]; Object.values(QN).forEach(a => a.forEach((x, j) => T[j] += x));
   app.innerHTML = `<section class="view syl"><h1>Questions</h1><p class="lead">After each lecture, in this order: AI-made, then Shaikah, then past years. Every answer is explained, and many open the real scan.</p>
-  ${c.units.map(u => `<div class="unit"><div><h2>${esc(u.n)}</h2></div><ul class="ql">${u.l.map(l => { i++; const q = QN[i] || [0, 0, 0]; return `<li><a href="#${k}/${i}/q"><b>${esc(l.t)}</b><span>${SETS.map(([, t], j) => q[j] ? `${q[j]} ${t}` : '').filter(Boolean).join(', ')}</span><em data-n="${i}"></em></a></li>`; }).join('')}</ul></div>`).join('')}
+  ${c.units.map(u => `<div class="unit"><div><h2>${esc(u.n)}</h2></div><ul class="ql">${u.l.map(l => { i++; const q = QN[i] || [0, 0, 0]; return `<li><a href="#${k}/${i}/q"><b>${esc(l.t)}</b><span>${SETS.map(([, t], j) => q[j] ? `${q[j]} ${j === 2 ? 'past years' : t}` : '').filter(Boolean).join(', ')}</span><em data-n="${i}"></em></a></li>`; }).join('')}</ul></div>`).join('')}
   <p class="src" style="border-top:1px solid var(--line2);padding-top:20px;max-width:75ch">A few questions fit two lectures and stand in both. Your answer counts in both. Answers are saved on this device and are part of the backup in My study.</p></section>`; scrollTo({top: 0});
   if (!Object.keys(A).length) return;
   for (let n = 1; n <= L.length; n++) load(n).then(D => { const a = flat(D), d = a.filter(x => A[x.q.i] !== undefined), ok = d.filter(x => A[x.q.i] === x.q.a).length, e = $(`em[data-n="${n}"]`); if (e && d.length) e.textContent = `${d.length} of ${a.length} done, ${Math.round(100 * ok / d.length)}% right`; }).catch(() => {}); }
