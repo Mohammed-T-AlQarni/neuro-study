@@ -1,0 +1,16 @@
+# Consciousness course: data and how it was made
+
+The shell of the session reached only GitHub and the package registries, so no new pictures from papers were added. Everything new is drawn from open data. Nothing is invented.
+
+| Files | Made from | Licence |
+|---|---|---|
+| `data/lab/cs_{vacht,nat,h3,sert,d2,gaba,nmda,ht2a}_{ax,sag}.webp` | Group average PET maps, github.com/netneurolab/hansen_receptors (Hansen et al. 2022). Resampled to 1 mm, drawn over the ICBM 2009a T1 (from the nilearn package). Colour starts at 12% of the top value (about the 99.5th percentile of the brain). 24 slices. Axial: patient's left is on the right | CC BY-NC-SA 4.0 |
+| `data/lab/cs_nets_{ax,sag}.webp` | Schaefer 2018, 400 parcels, 7 networks, github.com/ThomasYeoLab/CBIG | MIT |
+| `img/co/cs-conn.webp` | `schaefer_400_mean_connectivity_matrix.csv`, github.com/MICA-MNI/BrainSpace, sorted by network | BSD 3-Clause |
+| `img/co/cs-night.webp` | `data_full_6hrs_100Hz` and its stages, github.com/raphaelvallat/yasa (tag v0.6.0), channel Cz, 30 s windows | BSD 3-Clause |
+| Rhythm meter | The EEG files already in `data/eeg` | see `eeg.js` |
+
+Rhythm meter: one bipolar pair, 0.5 to 30 Hz, resampled to 128 per second, 8 s. Complexity = Lempel-Ziv phrases of the signal cut at its mean, divided by the mean of 6 random orders. Checked in Python: waking about 0.7, REM 0.65, N2 0.66, N3 0.46, spike and wave 0.5.
+
+Looked at and not used: github.com/teijisw/EEG_DataSet (anaesthesia EEG) has no licence.
+Pictures are added with a small own block in `figs.js` ("consciousness course"), before the block that `tools/merge.py` writes.

@@ -16,8 +16,9 @@ const NEWC = {
   tumour: ['Brain tumours', 'Tumours', 'Course, outlined tumour MRI, picture test', [['mri', 'Tumour MRI'], ['pics', 'Pictures'], ['cases', 'Cases']], 6],
   neurop: ['Neuropathies in depth', 'Neuropathy', 'Course, real EMG, pattern finder, cases', [['emg', 'EMG'], ['find', 'Pattern finder'], ['pics', 'Pictures'], ['cases', 'Cases']], 5],
   sleep: ['Sleep, children, functional', 'Sleep and child', 'Course, real sleep studies, functional signs', [['stage', 'Sleep stages'], ['night', 'Whole nights'], ['pics', 'Pictures'], ['cases', 'Cases']], 6],
+  consc: ['Consciousness', 'Consciousness', 'Course, receptor and network maps, live EEG meter', [['maps', 'Brain maps'], ['waves', 'Rhythm meter']], 4],
 };
-const READY = ['trauma', 'infect', 'headache', 'cordem', 'move', 'dementia', 'vertigo', 'tumour', 'neurop', 'sleep'];
+const READY = ['trauma', 'infect', 'headache', 'cordem', 'move', 'dementia', 'vertigo', 'tumour', 'neurop', 'sleep', 'consc'];
 Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !== 'localhost') delete NEWC[k]; });
 (() => {
   const NK = Object.keys(NEWC);

@@ -13,7 +13,7 @@ If the usage limit is close: commit what builds, set `PARTIAL: what is left`, pu
 
 ## 1. What this is
 
-A static neurology learning site for a 4th-year medical student: 15 courses, 119 lectures, hands-on tools, search, works offline as an app.
+A static neurology learning site for a 4th-year medical student: 16 courses, over 120 lectures, hands-on tools, search, works offline as an app.
 Live: https://mohammed-t-alqarni.github.io/neuro-study/ (GitHub Pages, branch `main`, root). No build step except `node build-offline.js`.
 
 | File | What it does |
