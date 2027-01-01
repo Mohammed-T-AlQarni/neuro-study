@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tutorials</title>
+<meta name="description" content="Step by step tutorials: read a brain MRI, a CT and an EEG, then the scans of each disease.">
+<meta name="robots" content="noindex, nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Neuro study"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0b"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="anat.css">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="tut.css" data-tu="tut.css">
+</head>
+<body data-course="1">
+<header class="top"></header>
+<main id="tutapp"></main>
+<script src="ui.js"></script>
+<script src="review.js"></script>
+<script src="pwa.js"></script>
+<script src="figs.js"></script>
+<script src="tut.js" data-tu="tut.js"></script>
+<script>
+(() => {
+  const app = document.getElementById('tutapp'), P = () => TUT.progress, base = ['mri', 'ct', 'eeg'].filter(x => TUTOK.includes(x)), D = {mri: 'Start here. T1, T2, FLAIR, every part by name', ct: 'Bone, blood, water, air, and what not to miss', eeg: 'Channels, rhythms, artefacts, the first spike'};
+  const all = [...new Set(Object.values(TUTS).map(a => a.find(x => !['mri', 'ct', 'eeg'].includes(x))))].filter(x => TUTOK.includes(x));
+  const card = (h, p, d) => `<a href="#${h}"><b>${TUTN[p]}</b><small>${d}</small><em>${P().done[p] ? 'Done' : P().at[p] ? 'Continue' : ''}</em></a>`;
+  const home = () => { app.innerHTML = `<section class="view"><h1>Tutorials</h1><p class="lead">A real scan or recording, one thing at a time. Press OK, and now and then find it yourself. Every lecture has a Tutorial button that opens the same walk.</p><h2>The basics</h2><div class="tugrid">${base.map(p => card(p, p, D[p])).join('')}</div>${all.length ? `<h2>Then the disease</h2><div class="tugrid">${all.map(p => card(p, p, 'Uses ' + TUTS[Object.keys(TUTS).find(c => TUTS[c].includes(p))].filter(x => x !== p).map(x => TUTN[x]).join(' and '))).join('')}</div>` : ''}</section>`; };
+  const route = () => { const [p, at] = location.hash.slice(1).split('/'); TUT.close(true); if (!TUTOK.includes(p)) return home(); app.innerHTML = ''; const c = Object.keys(TUTS).find(c => TUTS[c].includes(p) && !base.includes(p)); TUT.open({page: true, course: c || p, parts: c ? TUTS[c].filter(x => TUTOK.includes(x)) : [p], part: p, step: at ? +at : undefined}); };
+  addEventListener('hashchange', route); route();
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,8 @@ const add = (w, u) => { if (!/^[a-z]+\.html#/.test(u) || /\/cases\//.test(u)) re
 keys.forEach((k, ci) => { let n = 0; for (const u of C[k].units) for (const l of u.l) { n++; les.push([ci, n, l.t, l.s.map(s => { for (const m of String(s.p).matchAll(/\[\[([^\]]+?)::([^\]]+)\]\]/g)) add(m[1], m[2]); return [plain(s.h), plain(s.p)]; })]); }
   for (const p of Object.values((window.LINKS || {})[k] || {})) for (const [w, u] of p) add(w, u); });
 const tools = []; for (const k in L) for (const t in L[k].tools) { const T = L[k].tools[t]; tools.push([T.t || t, `lab.html#${k}/${t}`, C[k] ? C[k].n : k]); }
+/* the tutorials: one entry per chapter */
+const TU = {}; window.TUT = global.TUT = {add: (k, d) => TU[k] = d}; fs.readdirSync('.').filter(f => /^t-[a-z]+\.js$/.test(f)).sort().forEach(run);
 /* the reference cards inside the older tool pages: [title, where, text, address] */
 const vm = require('vm'), get = (f, n) => { const w = {}, c = vm.createContext({window: w, console}); vm.runInContext(R(f), c); return w[n]; }, ref = [], put = (t, d, b, u) => ref.push([plain(t), d, plain(b), u]);
 const D = get('content.js', 'DATA'), M = get('ms-content.js', 'MS'), E = get('epi-content.js', 'EPI'), P = get('periph-content.js', 'PN');
@@ -18,6 +20,7 @@ D.syndromes.forEach(x => put(x.name, 'Stroke syndromes', x.findings.map(f => f[1
 D.exam.forEach(x => put(x.m, 'Stroke bedside exam', x.how + ' ' + x.mean, 'stroke.html#exam/exam')); D.history.forEach(x => put(x.q, 'Stroke history', x.why, 'stroke.html#exam/hx')); put('NIHSS calculator', 'Stroke scales', 'NIH stroke scale ' + D.nihss.map(x => x.t).join('. '), 'stroke.html#exam/nihss'); put('HINTS', 'Stroke bedside exam', 'Head impulse, nystagmus, test of skew in acute vertigo', 'stroke.html#exam/hints');
 M.mimics.forEach(x => put(x.n, 'MS mimics', x.h || '', 'ms.html#mimics')); E.syndromes.forEach(x => put(x.n, 'Epilepsy syndromes', x.b.join(' '), 'epi.html#syn')); E.mimics.forEach(x => put(x[0], 'Not epilepsy', x.slice(1).join('. '), 'epi.html#syn')); E.signs.forEach(x => put(x.n, 'Seizure signs', x.d, 'epi.html#semio/' + x.id));
 P.nerves.forEach(x => put(x.n + (/nerve/i.test(x.n) ? '' : ' nerve'), 'Roots and nerves', `Roots ${x.root}. ${x.m}. Skin: ${x.s}. Site: ${x.site}`, 'periph.html#atlas/' + encodeURIComponent(x.n))); P.roots.forEach(x => put(x.r + ' root', 'Roots and nerves', `${x.m}. Reflex: ${x.x}. Skin: ${x.s}`, 'periph.html#atlas/' + encodeURIComponent(x.r))); P.levels.forEach(x => put(x.n, 'Nerve level finder', `${x.w}. ${x.s}. ${x.r}. ${x.x}`, 'periph.html#where/' + x.id));
+for (const k in TU) { let n = 0; for (const c of TU[k].ch) { put(c.h, 'Tutorial: ' + TU[k].n, c.s.map(s => s.t || s.ask).join(' '), `tut.html#${k}/${n}`); n += c.s.length; } }
 /* NeurOSCE: stations, steps, signs, histories, diseases, practice patients: [title, where, text, address] */
 const osc = [], ob = (t, d, b, u) => osc.push([plain(t), d, plain([].concat(b).flat(9).filter(x => typeof x === 'string' && x).map(x => x.replace(/[.\s]+$/, '')).join('. ')), 'osce.html#' + u]);
 fs.readdirSync('.').filter(f => /^o-[a-z]+\d*\.js$/.test(f)).sort((a, b) => (a !== 'o-ex.js') - (b !== 'o-ex.js') || a.localeCompare(b)).forEach(run);

@@ -1,0 +1,4 @@
+/* node tools/voice.js > /tmp/voice.json : every sentence of the tutorials with the name of its sound file (see tut.js). Then: python3 tools/voice.py /tmp/voice.json */
+const fs = require('fs'), path = require('path'); process.chdir(path.join(__dirname, '..')); global.window = global; const T = {}; const src = fs.readFileSync('tut.js', 'utf8'), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a)));
+const {hash, said} = new Function(cut('const hash = t =>', '\n') + ';' + cut('const plain = t =>', '\n') + ';return {hash, said};')(); global.TUT = {add: (k, d) => T[k] = d};
+fs.readdirSync('.').filter(f => /^t-\w+\.js$/.test(f)).forEach(f => (0, eval)(fs.readFileSync(f, 'utf8'))); const out = {}; for (const k in T) for (const c of T[k].ch) for (const s of c.s) for (const t of said(s)) if (t) out[hash(t)] = t; process.stdout.write(JSON.stringify(out, null, 1));

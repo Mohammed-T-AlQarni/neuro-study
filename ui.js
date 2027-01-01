@@ -20,6 +20,14 @@ const NEWC = {
   nsci: ['Neuroscience', 'Neuroscience', 'Course, live labs, real neurons and place cells, cases', [['volt', 'Voltage lab'], ['spike', 'Spike lab'], ['cells', 'Real neurons'], ['syn', 'Synapse lab'], ['dose', 'Dose lab'], ['rf', 'Find the field'], ['adapt', 'Learn a movement'], ['place', 'Place cells'], ['reward', 'Reward lab'], ['cases', 'Cases']], 26],
   consc: ['Consciousness', 'Consciousness', 'Course, receptor and network maps, live EEG meter, cases', [['maps', 'Brain maps'], ['waves', 'Rhythm meter'], ['erp', 'Find the signal'], ['self', 'On yourself'], ['theory', 'Theories'], ['state', 'Which state?'], ['cases', 'Cases']], 26],
 };
+/* tutorials (tut.js): which parts each course has, in order, the basics first. Part names are also the files t-<part>.js */
+const TUTN = {mri: 'MRI basics', ct: 'CT basics', eeg: 'EEG basics', ms: 'MS on MRI', stroke: 'Stroke', epi: 'Epilepsy on EEG', trauma: 'Head injury', tumour: 'Tumours', infect: 'Infections', cordem: 'Spine and cord', headache: 'Headache', dementia: 'Dementia', move: 'Movement', neurop: 'Nerve and muscle tests', sleep: 'Sleep study', vertigo: 'Eye movements', anat: 'Around the brain', nsci: 'Recording the brain', consc: 'Awake or not'};
+const TUTS = {ms: ['mri', 'ms'], stroke: ['ct', 'mri', 'stroke'], epi: ['eeg', 'epi'], trauma: ['ct', 'trauma'], tumour: ['mri', 'tumour'], infect: ['mri', 'infect'], cordem: ['mri', 'cordem'], headache: ['ct', 'mri', 'headache'], dementia: ['mri', 'eeg', 'dementia'], move: ['mri', 'move'], periph: ['neurop'], neurop: ['neurop'], sleep: ['eeg', 'sleep'], vertigo: ['vertigo', 'mri'], anat: ['anat', 'mri'], nsci: ['eeg', 'nsci'], consc: ['eeg', 'consc']};
+/* the 4th year lectures use the parts of the matching course */
+const TUTY = {1: 'headache', 2: 'neurop', 3: 'stroke', 4: 'epi', 5: 'ms', 6: 'infect', 7: 'move', 8: 'dementia', 9: 'infect', 10: 'anat', 11: 'cordem', 12: 'trauma', 13: 'tumour', 14: 'stroke', 15: 'trauma', 16: 'ms', 17: 'tumour', 18: 'stroke', 19: 'tumour'};
+/* the tutorial of a lecture: {parts, n: name of its own part}. TUTOK lists the parts that are written */
+const TUTOK = ['mri', 'ct', 'eeg', 'ms', 'stroke', 'trauma', 'epi', 'tumour', 'infect', 'cordem', 'headache', 'dementia', 'move', 'neurop', 'sleep', 'vertigo', 'anat', 'nsci', 'consc'], tutOf = (k, n) => { const c = k === 'y4' ? TUTY[n] : k, p = (TUTS[c] || []).filter(x => TUTOK.includes(x)); return p.length ? {course: k === 'y4' ? `y4/${n}` : k, parts: p} : null; };
+const tutOpen = o => { const add = (t, a) => document.querySelector(`[data-tu="${a.src || a.href}"]`) ? Promise.resolve() : new Promise((ok, no) => { const e = Object.assign(document.createElement(t), a, {onload: ok, onerror: () => { e.remove(); no(new Error(a.src || a.href)); }}); e.dataset.tu = a.src ? a.src.split('/').pop() : 'tut.css'; document.head.append(e); }); return Promise.all([document.querySelector('[data-tu="tut.css"]') ? 0 : add('link', {rel: 'stylesheet', href: 'tut.css'}), window.TUT ? 0 : add('script', {src: 'tut.js'})]).then(() => TUT.open(o)); };
 const READY = ['y4', 'trauma', 'infect', 'headache', 'cordem', 'move', 'dementia', 'vertigo', 'tumour', 'neurop', 'sleep', 'nsci', 'consc'];
 Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !== 'localhost') delete NEWC[k]; });
 (() => {
@@ -32,6 +40,7 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
     ['ms.html', 'Multiple sclerosis', 'Course, real MRI, McDonald 2024, mimics'],
     ['epi.html', 'Epilepsy and EEG', 'Course, semiology, real EEG, microstates'],
     ...NK.filter(k => k !== 'y4').map(k => ['new:' + k, NEWC[k][0], NEWC[k][2]]),
+    ['tut.html', 'Tutorials', 'Step by step: read an MRI, a CT, an EEG and more'],
     ['osce.html', 'NeurOSCE', 'Clinical skills: examination, signs, history, practice'],
     ['study.html', 'My study', 'Review deck, progress, install the app'],
     ['club.html', 'Neurology Club', 'Case of the week and group quiz'],
@@ -74,7 +83,7 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
     const ck = file === 'new:y4' ? null : CK[isAnat ? 'anat.html' : file];
     nav.innerHTML = (ck ? `<a class="crs${isCourse ? ' on' : ''}" href="course.html#${ck}" data-f="course.html" data-r="course">Course</a>` : '') + list.map(([h, t]) => { const [f, k] = h.split('#'); return `<a href="${f === file0 ? '#' + k : h}" data-f="${f}" data-r="${k}">${t}</a>`; }).join('');
   }
-  if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [...(NEWC.y4 ? [['course.html#y4', '4th year']] : []), ['osce.html', 'NeurOSCE'], ['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ...NK.filter(k => k !== 'y4').map(k => ['course.html#' + k, NEWC[k][1]]), ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
+  if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [...(NEWC.y4 ? [['course.html#y4', '4th year']] : []), ['tut.html', 'Tutorials'], ['osce.html', 'NeurOSCE'], ['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ...NK.filter(k => k !== 'y4').map(k => ['course.html#' + k, NEWC[k][1]]), ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
   if (nav) {
     top.appendChild(nav);
     if (file === 'new:y4') { const on = () => { const p = location.hash.slice(1).split('@')[0].split('/'), k = p[1] === 'see' ? 'y4/see' : p[1] === 'q' || p[2] === 'q' ? 'y4/q' : 'y4'; nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.r === k)); }; on(); addEventListener('hashchange', on); }

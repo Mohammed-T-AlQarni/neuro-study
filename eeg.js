@@ -68,5 +68,7 @@ function view(host, key, opts = {}) {
   const ready = set(k);
   return {ready, set, get: () => ({k, ...o}), put: s => { o = {...o, ...s}; paint(); }, dispose() { dead = true; ro.disconnect(); }};
 }
-window.EEGV = {R, load, view, draw, esc};
+/* only some rows of a recording, for the tutorials: a new key that the viewer can open */
+const sub = (k, cs) => { const key = k + '|' + cs.join('+'); if (!store[key]) { R[key] = {...R[k], uv: R[k].uv * (cs.length < 3 ? 2 : 1.3), hl: [], mk: []}; store[key] = load(k).then(D => { const a = new Int16Array(cs.length * D.n); cs.forEach((c, r) => { const i = D.ch.indexOf(c); a.set(D.a.subarray(i * D.n, (i + 1) * D.n), r * D.n); }); return {...D, ch: cs, a}; }); } return key; };
+window.EEGV = {sub, R, load, view, draw, esc};
 })();

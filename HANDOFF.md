@@ -23,6 +23,7 @@ Live: https://mohammed-t-alqarni.github.io/neuro-study/ (GitHub Pages, branch `m
 | `lab.html`, `lab.js`, `l-*.js` | Shared tools for the ten newer courses |
 | `c-y4.js`, `qbank.js`, `teach.js`, `data/y4/`, `img/y4/` | The 4th year tab: lectures, exam questions, Teach mode (section 6d) |
 | `peek.js` | Slide-over panel that opens a picture, scan or tool beside the text |
+| `tut.js`, `tut.css`, `tut.html`, `t-*.js`, `data/tut/`, `data/voice/` | Step-by-step tutorials: player, page, steps of each part, scans, recorded voice. Which course opens which parts: `TUTS` in `ui.js`. Sources: `docs/TUT_SOURCES.md`. Tests: `tools/check_tut.js`, `tools/test_tut.py`; look at every step: `tools/tut_shots.py`. After any text change run `node tools/voice.js > /tmp/voice.json` and `python3 tools/voice.py /tmp/voice.json` (records only what is new) |
 | `paper.js`, `paper.css`, `lib/freehand.js` | Slide-over paper for drawn notes (button beside the laser, or P). Test: `tools/test_paper.py` |
 | `search.js`, `build-search.js`, `search-data.js` | Search. The data file is generated: never edit it |
 | `osce.html`, `osce.css`, `osce.js`, `o-*.js` | NeurOSCE: the page, then one content file per part |
@@ -99,11 +100,11 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | Y3 | 4th year, CNS pathology (15 to 17) and CNS imaging (18 to 19) | DONE 1 Jan 2027. Lectures 15 to 19 |
 | Y4 | 4th year: independent fact check (the owner allowed agents), then all tests | DONE 1 Jan 2027 by three separate agents (AI, not doctors): docs/y4-SOURCES.md. All tests of section 3 good |
 | T0 | Slide-over paper for drawn notes (section 6e) | DONE 1 Jan 2027. Pen, highlighter, eraser, straight line, pages, half or full, left or right, one note per lecture, list, picture export, in the progress file |
-| T1 | Tutorial player and the three basics: MRI, CT, EEG | IN PROGRESS (1 Jan 2027) |
-| T2 | Course parts: MS, stroke, epilepsy, head injury | TODO |
-| T3 | Course parts: tumours, infections, cord, headache, dementia, movement | TODO |
-| T4 | Course parts: nerves, sleep, vertigo, anatomy, neuroscience, consciousness; 4th year and search links | TODO |
-| T5 | Recorded voice for every step, all tests, check by eye | TODO |
+| T1 | Tutorial player and the three basics: MRI, CT, EEG | DONE 1 Jan 2027. Every step looked at on a picture; `tools/test_tut.py` OK; no neurologist has reviewed it |
+| T2 | Course parts: MS, stroke, epilepsy, head injury | DONE 1 Jan 2027. Every step looked at on a picture; `tools/test_tut.py` OK; no neurologist has reviewed it |
+| T3 | Course parts: tumours, infections, cord, headache, dementia, movement | DONE 1 Jan 2027. Every step looked at on a picture; `tools/test_tut.py` OK; no neurologist has reviewed it |
+| T4 | Course parts: nerves, sleep, vertigo, anatomy, neuroscience, consciousness; 4th year and search links | DONE 1 Jan 2027. Every step looked at on a picture; `tools/test_tut.py` OK; no neurologist has reviewed it |
+| T5 | Recorded voice for every step, all tests, check by eye | IN PROGRESS: recorded voice, about two thirds of 549 sentences done; run `tools/voice.py` for the rest |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
