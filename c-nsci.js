@@ -783,3 +783,164 @@ Nerves for taste: **VII** in front, **IX** behind, **X** in the throat. A facial
   {q: 'A migraine antibody acts against', o: ['CGRP', 'dopamine', 'GABA', 'histamine'], a: 'CGRP', w: 'Or against its receptor. Both lower the number of attacks.'}],
  r: [['OpenStax 9.3: Pain and itch', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-3-pain-and-itch'], ['OpenStax 8.3: The olfactory system', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/8-3-the-olfactory-system'], ['Chesler et al. The role of PIEZO2 in human mechanosensation. N Engl J Med 2016', 'https://doi.org/10.1056/NEJMoa1602812'], ['Nobel Prize in Physiology or Medicine 2021', 'https://www.nobelprize.org/prizes/medicine/2021/summary/']]}
 ]});
+window.COURSES.nsci.units.push({n: 'Moving', d: 'From the wish to the muscle, with two helpers that never touch the muscle themselves.', l: [
+{t: 'From plan to movement', m: 10, g: ['Order the areas from goal to muscle', 'Say what the cord can do alone', 'Explain how the brain predicts its own movement'],
+ s: [
+  {h: 'From why to how', v: {f: 'nb-m1', cap: 'The primary motor cortex is only the last step in the cortex.'}, p: `| Step | Area | Question |
+| 1 | Prefrontal, anterior cingulate | **Why?** Is it worth it? |
+| 2 | Parietal | **Where** is the cup, where is my hand? |
+| 3 | Premotor, supplementary motor area | **Which** order of movements? |
+| 4 | Primary motor cortex | **Go**: force and direction |
+| 5 | Cord | Muscles, one by one |
+
+Each step fails in its own way:
+- Step 1: the patient **sits** and does nothing, though he could. Abulia.
+- Step 3: strong hand, but he cannot show how to use a comb. **Apraxia**.
+- Step 4: weak.
+
+! Ask "**Show me how you brush your teeth**" before you call someone confused or weak. Apraxia is missed because nobody asks.`, q: {q: 'A man has full strength but cannot show how to wave goodbye. He understands the order. What is it?', o: ['Apraxia', 'Paresis', 'Ataxia', 'Aphasia'], a: 'Apraxia', w: 'The plan of the movement is lost, mostly after left parietal or premotor damage.'}},
+  {h: 'Not muscles, movements', v: {f: 'nb-cst', cap: 'The way from the motor cortex to the cord. Trunk and limbs take different routes.'}, p: `The little man on the motor cortex in the books looks tidy. Real maps are not. One spot moves **several** muscles together, and one muscle has **many** spots. The cortex speaks in **movements**.
+
+In 2023 a study with precise MRI found that between the areas for foot, hand and mouth lie **three other** areas. They are linked with planning and with control of the body: posture, arousal, breathing. So mind and movement meet right in the motor strip.
+
+The **finger** is special. Man and apes have direct fibres from the cortex to the motor neurons of the hand. So fine finger movement is the **first** to go in a small lesion and the last to return.
+
+! Test **finger tapping**, and a **drift** of the outstretched arm with closed eyes. They show weakness that your strong push against the arm will miss.`, q: {q: 'Which test finds a mild lesion of the pyramidal tract best?', o: ['Fast finger tapping', 'Lifting a heavy bag', 'Bending both knees', 'Coughing strongly'], a: 'Fast finger tapping', w: 'Single fast finger movements depend most on the direct fibres.'}},
+  {h: 'What the cord can do alone', v: {f: 'nb-sensor', cap: 'The muscle spindle feels length, the Golgi organ feels force.'}, p: `The cord is not a cable. It has:
+
+- **Reflexes**: stretch, withdrawal.
+- **Sensors**: the **spindle** feels length, the **Golgi organ** feels force. Gamma cells keep the spindle tight.
+- **Rhythm makers**: cells that alternate left and right, flexor and extensor. A cat with a cut cord walks on a moving band. In man the signs are weaker, but they exist.
+
+The brain mostly **calls up** these programs and adjusts them.
+
+With electrodes over the cord that raise its excitability, some people paralysed for years can step again with training. Since 2018 this has been shown in small groups. It works best where some fibres were left.
+
+After a fresh cord injury everything is limp for days to weeks: **spinal shock**. Then reflexes return, too strong: **spasticity**.`, q: {q: 'Why is the leg limp just after a cord injury and stiff months later?', o: ['The reflexes return without control from above', 'The muscle turns slowly into scar and bone', 'The nerve to the leg grows back twice as thick', 'The brain sends too many new signals down'], a: 'The reflexes return without control from above', w: 'First shock, then too much answer.'}},
+  {h: 'Small cells first', v: {f: 'nb-force2', cap: 'More force: faster firing, more and larger motor units, more helping muscles.'}, p: `One motor neuron and its muscle fibres are a **motor unit**. In the eye about 10 fibres, in the thigh more than a thousand.
+
+More force comes in two ways:
+1. Units fire **faster**.
+2. **More** units join, always in the same order: **small ones first**, large ones last. This is the **size principle**. Small cells need less input to fire. So you can hold an egg, and you tire late.
+
+If motor neurons die, others take over the orphan fibres. The unit becomes **huge**. In the EMG you see large, few potentials. This hides the loss: when weakness appears, a **large part** of the cells is already gone.
+
+! Twitching, thin **and** brisk in the same arm: lower and upper motor neuron together. Think of **ALS** and refer fast. But first exclude a cord compressed in the neck.`, q: {q: 'Large, long potentials in the EMG mean that', o: ['nerves have taken over orphan fibres', 'the muscle fibres are inflamed', 'the patient does not cooperate', 'the neuromuscular junction is blocked'], a: 'nerves have taken over orphan fibres', w: 'A chronic loss of motor neurons or axons. In muscle disease the potentials are small.'}},
+  {h: 'The brain predicts itself', v: {path: 'cst', cap: 'The same time as the order goes down, a copy goes to other parts of the brain.'}, p: `You cannot tickle yourself. Why? With each order the brain sends a **copy** to its sensory areas: "this will be me". The expected feeling is subtracted.
+
+This **efference copy** also:
+- keeps the world still when **your eyes** jump. Push your eye gently with a finger from the side: no copy, and the world moves.
+- corrects a reach before the slow report from the arm is back. That takes a tenth of a second, too long for a tennis ball.
+
+When it fails: people with schizophrenia who feel **controlled from outside** can tickle themselves more than others can. In functional movement disorder the patient moves and does **not** feel that he does it.`, q: {q: 'Why does the world seem to jump when you push your eye with a finger?', o: ['No copy of an eye order was sent', 'The retina is pressed and goes blind', 'The eye muscles become weaker', 'The lens loses its round form'], a: 'No copy of an eye order was sent', w: 'With a normal eye movement the brain expects the shift and hides it.'}}],
+ k: ['Why, where, which order, go: each step has its own failure. Ask for apraxia.', 'The cortex knows movements, not muscles. Fingers go first and return last.', 'The cord has its own reflexes and rhythms. Small motor units are used first.', 'A copy of each order tells the brain what it will feel.'],
+ x: [{q: 'In which order do motor units join?', o: ['Small first, large last', 'Large first, small last', 'All at the same moment', 'In random order'], a: 'Small first, large last', w: 'Small cells reach their border with less input.'},
+  {q: 'A woman sits in her chair all day, moves normally when pushed, and has no sad mood. Where is the trouble?', o: ['Medial frontal lobe', 'Primary motor cortex', 'Cerebellum', 'Cervical cord'], a: 'Medial frontal lobe', w: 'The drive is missing and not the strength: abulia.'},
+  {q: 'Which sensor reports the length of a muscle?', o: ['The spindle', 'The Golgi organ', 'The Pacini body', 'The free ending'], a: 'The spindle', w: 'It is the start of the stretch reflex.'}],
+ r: [['OpenStax 10.3: Responsibilities of upper motor systems', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/10-introduction'], ['Gordon et al. A somato-cognitive action network alternates with effector regions in motor cortex. Nature 2023', 'https://doi.org/10.1038/s41586-023-05964-2'], ['Wagner et al. Targeted neurotechnology restores walking in humans with spinal cord injury. Nature 2018', 'https://doi.org/10.1038/s41586-018-0649-2'], ['Blakemore et al. Central cancellation of self-produced tickle sensation. Nat Neurosci 1998', 'https://doi.org/10.1038/2870']]},
+
+{t: 'Basal ganglia: choosing an action', m: 10, g: ['Explain double inhibition', 'Use the direct and indirect path', 'Say what the simple model misses'],
+ s: [
+  {h: 'The problem of choice', v: {g: 'deep', cap: 'Putamen, caudate, pallidum and thalamus in the depth of the brain.'}, p: `You could do a hundred things now. Your muscles can do **one**. Something must choose, and hold all others back.
+
+The **basal ganglia** hold everything back **all the time**. Their exit, the inner pallidum, fires at 60 to 80 spikes per second and presses on the thalamus like a hand on a spring. To allow a movement, the hand is **lifted** at one place.
+
+This is **double inhibition**: the brake is braked. Nothing is pushed, something is let go.
+
+The same loops run four times side by side: for **movement**, for the **eyes**, for **thinking**, for **feeling**. So a disease of these nuclei is never only a disease of movement. The anatomy is in [[lecture 8 of Anatomy::course.html#anat/8]].`, q: {q: 'How do the basal ganglia start a movement?', o: ['They release the brake on the thalamus', 'They send spikes to the muscle directly', 'They excite the motor neurons in the cord', 'They block the whole motor cortex first'], a: 'They release the brake on the thalamus', w: 'They have no direct way to the cord.'}},
+  {h: 'Three paths', v: {f: 'nb-bg', cap: 'The direct path: cortex, striatum, inner pallidum, thalamus. Inhibition of inhibition lets a movement go.'}, p: `| Path | Does | Dopamine |
+| **Direct** | Lifts the hand: **go** | D1, strengthens it |
+| **Indirect** | Presses harder: **not this** | D2, weakens it |
+| **Hyperdirect** | Quick **stop** for all, by the subthalamic nucleus | |
+
+So dopamine helps "go" twice: it strengthens the direct and weakens the indirect path.
+
+- **Too little dopamine**: the hand presses too hard. Slow, small movements. **Parkinson**.
+- **Indirect path dies first**: too much is let go. **Chorea** in Huntington disease.
+- **Subthalamic nucleus damaged** (small stroke): the stop is gone. Wild throwing of one side, **hemiballism**.
+
+! Sudden throwing movements in a diabetic: first the **sugar**. Very high glucose can do the same.`, q: {q: 'What is lost in a stroke of the subthalamic nucleus?', o: ['The stop signal', 'The go signal', 'The strength', 'The feeling'], a: 'The stop signal', w: 'The result is hemiballism on the other side. It often fades within weeks.'}},
+  {h: 'Learning what pays', v: {f: 'mv-dat-et', cap: 'A scan of the dopamine transporter in the striatum. The commas are the endings of the cells from the nigra.'}, p: `Dopamine does more than open a gate now. It **teaches**. After an action that went better than expected, a burst of dopamine strengthens the connections that had just been active. Next time the same choice comes more easily.
+
+So practice turns into **habit**. First the front part of the striatum works with the prefrontal cortex: thinking. Later the back part takes over: you drive home and remember nothing of the way.
+
+In Parkinson disease the **back** of the putamen is hit first. So automatic things go first: arm swing, blinking, writing size, facial expression. The patient has to **think** about walking.
+
+! Use it: lines on the floor, a rhythm, counting aloud. They lead the movement over **other** paths, and a frozen patient can step again.`, q: {q: 'Why does a line on the floor help a patient with freezing?', o: ['It uses a path outside the basal ganglia', 'It raises the dopamine in the nigra', 'It makes the shoes stick less to the floor', 'It gives the leg muscles more strength'], a: 'It uses a path outside the basal ganglia', w: 'An outer signal guided by vision and the cerebellum replaces the inner one.'}},
+  {h: 'What the simple model misses', v: {f: 'nb-pdstate', cap: 'The box model: normal above, Parkinson disease below.'}, p: `The box model is useful and **too simple**. Three facts it cannot explain:
+
+1. Direct **and** indirect cells are active **together** when a movement starts. One says "this", the other "not those".
+2. If you **destroy** the inner pallidum, Parkinson patients get better. By the model they should then have wild movements. They do not.
+3. **Deep brain stimulation** fires into the nucleus at 130 per second and helps like a lesion.
+
+The newer view: **rhythm** matters. Without dopamine the circuit falls into a strong **beta** rhythm (13 to 30 per second), like an orchestra that plays one tone. No information passes. Levodopa and stimulation both break it. In 2025 the first stimulators that listen to this rhythm and adapt themselves were approved.`, q: {q: 'What do levodopa and deep brain stimulation have in common?', o: ['Both weaken the strong beta rhythm', 'Both grow new cells in the nigra', 'Both block all dopamine receptors', 'Both stop the course of the disease'], a: 'Both weaken the strong beta rhythm', w: 'They treat the symptoms. The loss of cells goes on.'}},
+  {h: 'Not only movement', v: {f: 'nb-pdpath', cap: 'In Parkinson disease several dopamine paths suffer: movement, thinking, feeling.'}, p: `The same gate for thoughts and wishes:
+
+- **Obsessive thoughts**: a loop that does not let go. **Tourette**: small pieces of movement or sound slip through.
+- **Parkinson**: slow thinking, little drive, low mood, often years before the tremor.
+- **Dopamine agonists** (pramipexole, ropinirole): in about one in six patients they bring **gambling, buying, eating or sex** without control.
+
+! Tell it **before** you prescribe an agonist, and tell the partner too. Ask at each visit. Patients are ashamed and do not say it by themselves. It gets better when the dose goes down, but do not stop suddenly.`, q: {q: 'A man with Parkinson disease has lost his savings in online games. What do you check first?', o: ['His dopamine agonist', 'His blood sugar level', 'His visual field', 'His thyroid hormone'], a: 'His dopamine agonist', w: 'Impulse control disorder by drugs. Reduce slowly and protect his money.'}}],
+ k: ['The exit of the basal ganglia is a constant brake. To move is to lift it at one place.', 'Direct: go. Indirect: not this. Hyperdirect: stop all.', 'Dopamine teaches what paid, and turns practice into habit.', 'The box model is a start; rhythm explains more. Ask about gambling with agonists.'],
+ x: [{q: 'Which receptor belongs to the indirect path?', o: ['D2', 'D1', 'NMDA', 'GABA-B'], a: 'D2', w: 'Dopamine weakens this path through it.'},
+  {q: 'Which movements go first in Parkinson disease?', o: ['The automatic ones', 'The new ones', 'The strongest ones', 'Those of the eyes only'], a: 'The automatic ones', w: 'Arm swing, blinking, size of writing.'},
+  {q: 'Why does a lesion of the inner pallidum not cause wild movements?', o: ['The simple model is incomplete', 'The lesion is always too small', 'The patient is paralysed by it', 'The thalamus is removed as well'], a: 'The simple model is incomplete', w: 'Removing a faulty pattern may be better than keeping it.'}],
+ r: [['OpenStax chapter 10: Motor control', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/10-introduction'], ['Cui et al. Concurrent activation of striatal direct and indirect pathways during action initiation. Nature 2013', 'https://doi.org/10.1038/nature11846'], ['Weintraub et al. Impulse control disorders in Parkinson disease. Arch Neurol 2010', 'https://doi.org/10.1001/archneurol.2010.65']]},
+
+{t: 'The cerebellum: learning from errors', m: 9, g: ['Draw the circuit in five words', 'Explain learning by error', 'Name what the cerebellum does beyond movement'],
+ s: [
+  {h: 'Most cells, one pattern', v: {f: 'os-cblreg', cap: 'The cerebellum is small, and it holds about four fifths of all neurons.'}, p: `About **69 of 86 billion** neurons lie here. Nearly all are tiny **granule cells**. The whole cerebellum repeats **one** circuit, millions of times:
+
+1. **Mossy fibres** bring news: what the cortex plans, what the limbs do.
+2. **Granule cells** spread it into countless patterns.
+3. One **Purkinje cell** listens to about **150,000** of their fibres. It is the only exit, and it **inhibits**.
+4. One single **climbing fibre** winds around it. When it fires, it says: **error**.
+
+So: much context, one answer, one teacher. Such a plan is made for **learning**.
+
+Effect of one side on the **same** side of the body. The anatomy is in [[lecture 10 of Anatomy::course.html#anat/10]].`, q: {q: 'What is the exit of the cerebellar cortex?', o: ['The Purkinje cell', 'The granule cell', 'The climbing fibre', 'The mossy fibre'], a: 'The Purkinje cell', w: 'It holds the deep nuclei back, and they send the result on.'}},
+  {h: 'The teacher', v: {f: 'nb-vor', cap: 'The balance organs, the nuclei of the brainstem and the eyes: a reflex that must be tuned all life long.'}, p: `In 1969 to 1971 David Marr and James Albus proposed: the climbing fibre reports an error, and the connections that were just active become **weaker**. So the faulty answer fades. In animals this weakening was found: **long-term depression**.
+
+You see it in daily life:
+- **New glasses**: for a day the world swims when you turn your head. Then the reflex between ear and eye has been re-tuned.
+- **Throwing** with glasses that shift the view: you miss to one side, correct within 20 throws, and miss to the **other** side when they come off.
+
+This after-effect proves that the **movement** was changed and not just the plan.`, tool: {n: 'Try it: learn a movement', d: 'The cursor is turned. Watch your own error fall, and then the surprise.', h: 'lab.html#nsci/adapt'}, q: {q: 'What shows that the cerebellum and not only thinking has learned?', o: ['The after-effect on the other side', 'A faster heart during the task', 'A better result with closed eyes', 'The wish to repeat the task'], a: 'The after-effect on the other side', w: 'You know that the glasses are off, and still you miss.'}},
+  {h: 'Predicting and timing', v: {f: 'mv-sca', cap: 'A small cerebellum in a hereditary ataxia (spinocerebellar ataxia).'}, p: `The report from a limb takes about a tenth of a second. Too late for a fast movement. So the cerebellum holds a **model** of the body and **predicts** what the order will do. It corrects **before** the error appears.
+
+Without it the patient must correct **after** each error, again and again. This is what you see:
+- finger-nose: zigzag, worst near the target (**intention tremor**),
+- too far or too short (**dysmetria**),
+- no smooth rhythm (**dysdiadochokinesia**),
+- speech cut into pieces.
+
+Strength is normal. Nothing moves that should not. Only the **timing** is lost.
+
+Alcohol hits the cerebellum quickly: a drunk walks like a cerebellar patient.`, q: {q: 'Why is the tremor worst near the target?', o: ['Late corrections pile up at the end', 'The muscle becomes tired at the end', 'The eyes close shortly before the end', 'Dopamine falls during the movement'], a: 'Late corrections pile up at the end', w: 'Each correction comes too late and is too large, so the finger swings.'}},
+  {h: 'More than movement', v: {lab: 'consc/maps/nets', s: 12, v: 1, cap: 'Side view. Most of the cerebellum is linked with thinking networks of the cortex, not with the motor strip.'}, p: `In man only a small part of the cerebellum is linked with the motor cortex. The larger part has loops with the **prefrontal and parietal** areas.
+
+Damage at the back can cause the **cerebellar cognitive affective syndrome**: trouble with planning, words, space, and blunt or childish behaviour. The idea: the cerebellum smooths **thought** as it smooths movement.
+
+Children after surgery in the posterior fossa may stop speaking for weeks: **cerebellar mutism**. Tell the parents **before** the operation. Most get speech back.
+
+And still: people with almost no cerebellum walk, speak and are conscious. They do everything worse, and nothing is missing fully. It is a helper, and a very good one.`, q: {q: 'A child does not speak for two weeks after removal of a tumour in the fourth ventricle. Most likely?', o: ['Cerebellar mutism', 'Loss of hearing', 'Broca aphasia', 'Refusal to eat'], a: 'Cerebellar mutism', w: 'It starts one to two days after surgery in a good part of children with medulloblastoma.'}},
+  {h: 'In the clinic', v: {f: 'vt-cbl-swell', cap: 'Swelling of a cerebellar stroke. In the narrow posterior fossa there is no room.'}, p: `How fast did it come?
+
+| Time | Think of |
+| **Minutes** | Stroke, bleeding, alcohol, drugs |
+| **Days** | After a virus (child), MS, abscess, Wernicke |
+| **Weeks** | Antibodies with a **cancer**, CJD |
+| **Years** | Hereditary, alcohol, MSA |
+
+**Three that you must not miss:**
+- **Large cerebellar stroke**: awake today, in coma tomorrow by swelling. Watch him and call the neurosurgeon early.
+- **Wernicke**: ataxia, eye signs, confusion. Thiamine into the vein, **now**.
+- **New ataxia in weeks** at 60: look for a tumour of lung, breast or ovary.
+
+And check **phenytoin**, lithium and carbamazepine levels.`, q: {q: 'A man with a large cerebellar infarct is awake and chats. What is the plan?', o: ['Close watch for swelling in the next days', 'Home today, clinic visit in one month', 'Strict rest in a dark room without visits', 'High doses of steroids for a whole week'], a: 'Close watch for swelling in the next days', w: 'The peak is on day two to four. Pressure on the brainstem can come within hours. Steroids do not help.'}}],
+ k: ['Much context, one Purkinje cell, one error signal: a learning machine.', 'The after-effect shows that the movement itself has changed.', 'It predicts. Without it each correction comes too late: ataxia without weakness.', 'Large cerebellar stroke: watch for swelling. Wernicke: thiamine now.'],
+ x: [{q: 'Which fibre carries the error signal?', o: ['The climbing fibre', 'The mossy fibre', 'The parallel fibre', 'The optic fibre'], a: 'The climbing fibre', w: 'It comes from the inferior olive.'},
+  {q: 'A lesion of the right cerebellar hemisphere causes ataxia of', o: ['the right limbs', 'the left limbs', 'both arms only', 'the face only'], a: 'the right limbs', w: 'The path crosses twice.'},
+  {q: 'Confused, double vision, unsteady, drinks a lot. First action?', o: ['Thiamine into the vein', 'Glucose into the vein', 'CT with contrast', 'Haloperidol'], a: 'Thiamine into the vein', w: 'Glucose before thiamine can make Wernicke worse.'}],
+ r: [['Herculano-Houzel. The human brain in numbers. Front Hum Neurosci 2009', 'https://doi.org/10.3389/neuro.09.031.2009'], ['Martin et al. Throwing while looking through prisms. Brain 1996', 'https://doi.org/10.1093/brain/119.4.1183'], ['Schmahmann and Sherman. The cerebellar cognitive affective syndrome. Brain 1998', 'https://doi.org/10.1093/brain/121.4.561']]}
+]});
