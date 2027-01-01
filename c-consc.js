@@ -198,3 +198,259 @@ Three cautions:
   {q: 'Why must a study of unresponsive patients report head movement?', o: ['It creates false connectivity', 'It raises brain glucose', 'It stops the default network', 'It lowers the magnetic field'], a: 'It creates false connectivity', w: 'Movement changes many points at once, so they look connected. Groups that move differently will seem to differ in their networks.'}],
  r: [['Bliss and Collingridge. A synaptic model of memory: long-term potentiation. Nature 1993', 'https://doi.org/10.1038/361031a0'], ['Yeo et al. Organization of the cortex by intrinsic functional connectivity. J Neurophysiol 2011', 'https://doi.org/10.1152/jn.00338.2011'], ['Margulies et al. The default-mode network along a principal gradient. PNAS 2016', 'https://doi.org/10.1073/pnas.1608282113'], ['Vanhaudenhuyse et al. Default network connectivity reflects the level of consciousness. Brain 2010', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2801329']]}
 ]});
+window.COURSES.consc.units.push(
+{n: 'States of consciousness', d: 'Sleep, dreams, anaesthesia, brain injury, seizures.', l: [
+{t: 'Awake and aware are not the same', m: 11, g: ['Separate wakefulness, awareness, responsiveness and memory', 'Place each state on the two axes', 'Say what is wrong with one scale of consciousness'],
+ s: [
+  {h: 'Four words that get mixed up', v: {eeg: 'rem', t: 3, win: 15, cap: 'REM sleep in a healthy adult. The eyes jump, the chin is silent. From outside: no response. From inside: probably a dream.'}, p: `| Word | The question |
+| **Wakefulness** | Are the eyes open, is there a sleep-wake cycle? |
+| **Awareness** | Is there any experience at all? |
+| **Responsiveness** | Does the person do what we ask? |
+| **Memory** | Can the person tell us later? |
+
+At the bedside we see the first and the third. We ask about the fourth. But we want to know the **second**, and it can only be inferred.
+
+A dreamer is not awake, does not respond, may forget everything, and still has an experience. Keep this example in mind: it breaks nearly every simple rule.`, q: {q: 'A patient under anaesthesia did not move and remembers nothing. What do we know for sure?', o: ['He did not respond and has no memory', 'He had no experience at all', 'He was in deep sleep', 'His cortex was silent'], a: 'He did not respond and has no memory', w: 'Paralysis can hide a response, and drugs erase memory. Neither shows that there was no experience.'}},
+  {h: 'Two axes', v: {lab: 'sleep/night/ok', cap: 'One whole night of a healthy man of 34. Wakefulness goes down and stays down. Awareness does not: it returns in dreams.'}, p: `The usual map has two axes: how **awake**, and how **aware**.
+
+| State | Awake | Aware |
+| Healthy waking | High | High |
+| Deep sleep, no dream | Low | Low |
+| REM dream | Low | **High** |
+| Coma | None | None |
+| Unresponsive wakefulness | **High** | None seen |
+| Minimally conscious | High | Comes and goes |
+| Locked-in | High | **High** |
+
+In most states the two go together. Two states pull them apart: **dreaming** (aware, not awake) and **unresponsive wakefulness** (awake, not aware). They are so useful for research because of this.`},
+  {h: 'Inside awareness: level and content', v: {lab: 'consc/maps/nets', s: 14, cap: 'Cortical networks. Content, such as a face or a pain, depends on which areas take part.'}, p: `Researchers ask two different questions.
+
+- **Level, or state**: what makes the difference between being conscious at all and not?
+- **Content**: you are conscious. Why do you see **this** face and not the nose on your own face?
+
+The methods differ. For the level you compare sleep with waking, or coma with health. For content you keep the person awake and the picture the same, and compare trials on which it was **seen** with trials on which it was **missed**.
+
+The smallest brain process that is enough for one experience is called the **neural correlate of consciousness** (NCC). Note the word: correlate, not cause.`, q: {q: 'A study shows the same faint picture 100 times and compares "seen" with "missed". What does it study?', o: ['Content of consciousness', 'Level of arousal', 'The sleep-wake cycle', 'Long-term memory'], a: 'Content of consciousness', w: 'The person is awake all the time. Only the experience changes while the picture stays the same.'}},
+  {h: 'Connected or not', v: {eeg: 's3', t: 0, win: 12, cap: 'Deep sleep. Words still reach the ear. In most sleepers they do not become an experience.'}, p: `For patients a third idea helps. Experience can be **connected** to the world or **disconnected** from it.
+
+- **Connected**: you feel the knife, you hear the surgeon.
+- **Disconnected**: you have an experience, but it is made inside. Dreams, and many reports under ketamine.
+- **Unconscious**: nothing at all.
+
+For the patient on the table the important goal is not "no dream". It is **no connection**.
+
+! When a person wakes up, ask an open question first: "What was the last thing before you went under? What was the next?" A leading question makes false memories.`},
+  {h: 'Is there one scale?', v: {lab: 'consc/maps/ht2a', s: 12, cap: 'Serotonin 2A receptors, the target of psychedelic drugs. These drugs change what is experienced. Is that "more" or "less" consciousness?'}, p: `Words such as "low level" suggest one thermometer from coma to full waking. Critics (Bayne, Hohwy and Owen) say that this is misleading:
+
+- Is a person with dementia **less** conscious than a drunk student? In which units?
+- A dreamer has vivid pictures but poor logic. One number cannot hold both.
+
+They prefer **several dimensions**: how rich the content is, whether thought can use it, whether it is under control, whether it is connected.
+
+Practical use: the GCS is a thermometer for **danger**, and a very good one. It is not a meter of experience.`, d: `A famous distinction by the philosopher Ned Block fits here. **Phenomenal** consciousness is what it is like to have an experience. **Access** consciousness is information that you can use for speech, reasoning and action. Experiments measure access, because they need some report. Whether experience can be richer than what we can report is one of the deepest disputes in the field. We return to it in the theories.`, q: {q: 'What does the GCS measure best?', o: ['Responsiveness, as a warning of danger', 'How rich the experience is', 'How much the person will remember', 'Which network has failed'], a: 'Responsiveness, as a warning of danger', w: 'It adds up eye opening, words and movement. An intubated, paralysed or locked-in person can be fully conscious with a low score.'}}],
+ k: ['We can see wakefulness and responses. Awareness is always inferred.', 'Dreaming and unresponsive wakefulness show that being awake and being aware can come apart.', 'Research on the level and research on the content ask different questions.', 'No response does not mean no experience.'],
+ x: [{q: 'Which state is high in wakefulness with no sign of awareness?', o: ['Unresponsive wakefulness', 'REM sleep', 'Locked-in state', 'Coma'], a: 'Unresponsive wakefulness', w: 'The eyes open and there is a sleep-wake cycle, but no behaviour shows awareness.'},
+  {q: 'Why is "correlate" the right word in NCC?', o: ['It occurs with experience but may not cause it', 'It is measured with a correlation test only', 'It is found in every cell', 'It was proposed by philosophers'], a: 'It occurs with experience but may not cause it', w: 'Steps before the experience and steps after it, such as preparing the report, also differ between seen and missed.'},
+  {q: 'A paralysed, intubated woman on the ICU has a GCS of 3. What is the danger?', o: ['She may be awake and nobody notices', 'Her score proves brain death', 'She cannot feel pain', 'She needs no sedation'], a: 'She may be awake and nobody notices', w: 'Muscle relaxants remove every response. Judge sedation by other signs and by EEG, and never relax without sedating.'}],
+ r: [['Laureys. The neural correlate of (un)awareness. Trends Cogn Sci 2005', 'https://doi.org/10.1016/j.tics.2005.10.010'], ['Bayne, Hohwy and Owen. Are there levels of consciousness? Trends Cogn Sci 2016', 'https://doi.org/10.1016/j.tics.2016.03.009'], ['Sanders et al. Unresponsiveness is not unconsciousness. Anesthesiology 2012', 'https://doi.org/10.1097/ALN.0b013e318249d0a7'], ['Recordings: CAP Sleep Database, PhysioNet', 'https://doi.org/10.13026/C2VC79']]},
+
+{t: 'Sleep and dreams', m: 11, g: ['Say in which stages people dream', 'Describe what differs in the brain when a sleeper dreams', 'Judge the limits of dream reports'],
+ s: [
+  {h: 'Where does experience go at night?', v: {f: 'cs-night', cap: 'One real night, top of the head. Above: stages, with REM in green. Below: power at each speed.'}, p: `Every night you lose consciousness without an injury and get it back. No other experiment is so cheap and so safe.
+
+The old rule was: REM sleep is dream sleep, the rest is empty. The rule is wrong. When people are woken from **non-REM** sleep, **up to 70%** report some experience. When woken from REM, a few deny any.
+
+So the **same stage** can come with or without experience. That is exactly what a good experiment needs: the state stays the same, only the experience changes.
+
+The stages are in [[Normal sleep and the sleep study::course.html#sleep/1]].`, q: {q: 'Why is it better to compare dream with no dream inside non-REM sleep than to compare REM with non-REM?', o: ['Only the experience differs', 'Non-REM sleep is longer', 'REM sleep has no dreams', 'The EEG is easier to record'], a: 'Only the experience differs', w: 'REM and non-REM differ in chemistry, muscles, eyes and much more. Any of these could explain a difference in the EEG.'}},
+  {h: 'The posterior hot zone', v: {lab: 'consc/maps/nets', s: 11, v: 1, cap: 'The cortex near the midline. The hot zone covers the back: visual areas (purple) and the posterior midline (red, behind).'}, p: `Siclari and colleagues woke sleepers hundreds of times and asked: what went through your mind just now? They compared the EEG just before the answer.
+
+Before "I was dreaming", slow waves were **smaller in the back of the cortex**: occipital, parietal and posterior midline areas. This held in non-REM **and** in REM sleep. They called it the **posterior hot zone**. In a further group, watching this zone live let them predict the answer.
+
+A dream of a face went with more fast activity near the face area, a dream of speech near the language area.
+
+So locally, a patch of cortex can "wake up" while the sleeper sleeps on.`, d: `This result is used in a big debate. Supporters of integrated information theory say: the seat of experience is in the back, and the frontal lobes are for thinking and report. Supporters of the global workspace answer: dreamers may use the front less because they do not reflect or report, and a scalp EEG can miss small frontal activity. Keep it for the last unit.`},
+  {h: 'Why are we cut off?', v: {eeg: 's2', t: 0, win: 20, cap: 'Light sleep. A spindle and a K-complex: the cortex reacts to a sound and sinks again.'}, p: `The ear works at night. Why do you not hear the clock?
+
+- The thalamus is in **burst mode** and passes signals poorly ([[lecture 2::course.html#consc/2]]).
+- Slow waves break the spread from one area to the next.
+- In REM the cortex is awake but **busy with itself**. Outside sounds are often built into the dream.
+
+The gate is not closed. Your own name, a crying baby or a smell of smoke wakes people more easily than a neutral sound of the same strength. Something in the sleeping brain still judges meaning, **without** experience, as far as we can tell.`},
+  {h: 'Talking with a dreamer', v: {eeg: 'rem', t: 3, win: 15, cap: 'REM sleep. The eyes are not paralysed, so a dreamer who knows that he dreams can send a signal with them.'}, p: `In a **lucid** dream you know that you are dreaming. Trained people can then move their eyes left and right in an agreed pattern, and the recorder shows it, while the chin stays flat and the EEG stays in REM.
+
+In 2021 four teams asked such dreamers simple questions: "eight minus six?" **36 people, 158 questions**. The answer was correct in about **18%**, unclear in about as many. Often there was no answer at all.
+
+18% sounds poor. But each correct answer means that a person in REM sleep heard, calculated and replied. For some minutes the sleeper was connected.`, q: {q: 'Why do the eyes serve as the signal in REM sleep?', o: ['Eye muscles escape the paralysis of REM', 'The eyes are open in REM', 'Eye movements wake the sleeper', 'Only the eyes have spindles'], a: 'Eye muscles escape the paralysis of REM', w: 'Atonia spares the eyes and the diaphragm. In REM sleep behaviour disorder the paralysis fails and the whole body acts the dream.'}},
+  {h: 'The weak point: reports', v: {lab: 'sleep/night/old', cap: 'A healthy person of 91 sleeps lightly and wakes often. More waking means more dreams remembered, not more dreams.'}, p: `All dream research hangs on one question asked after waking. So there are always two readings of "nothing":
+
+1. There was **no experience**.
+2. There was one, and it was **forgotten** in a second.
+
+Some people say: "I was dreaming, but I do not know what." Is this a lost dream, or only the feeling of one? We do not know.
+
+Forgetting is easy at night because noradrenaline is low and the hippocampus works in another mode.
+
+! Recurrent nightmares after a trauma, and dreams acted out with blows, are symptoms. Ask for them: see [[things in the night::course.html#sleep/3]].`, q: {q: 'A sleeper is woken and says "nothing". The careful conclusion is:', o: ['No experience, or one that was forgotten', 'No experience for certain', 'He was surely in deep sleep', 'He is not telling the truth'], a: 'No experience, or one that was forgotten', w: 'A missing report is weak evidence. This problem returns in anaesthesia and after brain injury.'}}],
+ k: ['People report experience in up to 70% of awakenings from non-REM sleep.', 'Dreaming goes with fewer slow waves in the back of the cortex, in REM and in non-REM.', 'A sleeping brain still sorts sounds by meaning.', 'Every dream study depends on memory and report.'],
+ x: [{q: 'A man wakes from N3 and reports a clear dream. This is', o: ['common enough to be normal', 'proof of a sleep disorder', 'impossible by definition', 'a sign of a seizure'], a: 'common enough to be normal', w: 'Dreaming is most vivid in REM, but experiences are reported from all stages.'},
+  {q: 'What did the live monitoring of the hot zone add to the first finding?', o: ['It predicted the report before asking', 'It proved that the front is useless', 'It showed that REM is not sleep', 'It stopped the dreams'], a: 'It predicted the report before asking', w: 'A prediction on new people is stronger than a difference found afterwards. It is still a correlation.'},
+  {q: 'In lucid dreaming the chin EMG is flat. Why does this matter?', o: ['It shows that the person is still in REM', 'It shows that the person is pretending', 'It shows a seizure', 'It shows deep sleep'], a: 'It shows that the person is still in REM', w: 'Without this check one could claim that the person had simply woken up and answered.'}],
+ r: [['Siclari et al. The neural correlates of dreaming. Nat Neurosci 2017', 'https://doi.org/10.1038/nn.4545'], ['Konkoly et al. Real-time dialogue between experimenters and dreamers. Curr Biol 2021', 'https://doi.org/10.1016/j.cub.2021.01.026'], ['Night spectrogram: YASA, Vallat and Walker. eLife 2021', 'https://doi.org/10.7554/eLife.70092']]},
+
+{t: 'Anaesthesia: consciousness on a switch', m: 12, g: ['Compare propofol with ketamine', 'Read the EEG of a person going under', 'Explain the isolated forearm test and its result'],
+ s: [
+  {h: 'Four effects, not one', v: {lab: 'consc/maps/gaba', s: 12, cap: 'GABA-A receptors, average of 16 people. They are all over the cortex, and propofol strengthens them all.'}, p: `"Asleep" is a kind word for patients. General anaesthesia is a drug-induced, reversible coma with four parts:
+
+- **No experience** of the operation
+- **No memory**
+- **No movement**
+- **No strong reaction** of heart and blood pressure to pain
+
+Different drugs give different parts. A muscle relaxant gives only the third. That is the nightmare case: still, and awake.
+
+Sleep and anaesthesia differ in one simple way: you can **wake** a sleeper with pain.`, q: {q: 'Which drug stops movement without touching consciousness?', o: ['Rocuronium', 'Propofol', 'Sevoflurane', 'Ketamine'], a: 'Rocuronium', w: 'It blocks the acetylcholine receptor of muscle. Given without an anaesthetic it produces a paralysed, awake person.'}},
+  {h: 'Propofol on the EEG', v: {f: 'cs-prop', cap: 'Frontal EEG of 10 volunteers given propofol more and more, median change from the start. Red: stronger. At zero they stopped answering.'}, p: `Look at the picture from left to right. As the dose rises, a band between about **10 and 17 per second** grows at the front. After the last answer it settles lower and wider, and the slowest waves grow too.
+
+In a careful study of volunteers the moment of losing consciousness came with three changes:
+1. very slow waves, **under 1 per second**, grow;
+2. alpha **at the back** disappears;
+3. a strong, locked alpha appears **at the front**.
+
+On waking, everything runs backwards.
+
+Why might this matter? The slow waves cut activity into short pieces, and the frontal alpha is thought to lock thalamus and frontal cortex into one narrow rhythm. A system that can only hum one note cannot carry much news.`, q: {q: 'What happens to alpha when propofol takes consciousness?', o: ['It leaves the back and appears at the front', 'It grows at the back and stays there', 'It speeds up and turns into gamma', 'It stays as it was while awake'], a: 'It leaves the back and appears at the front', w: 'This move to the front is typical for drugs that strengthen GABA-A. Ketamine does not do it.'}},
+  {h: 'Ketamine breaks the rule', v: {lab: 'consc/maps/nmda', s: 12, cap: 'NMDA receptors in use, average of 29 people. Ketamine blocks the channel of this receptor.'}, p: `| | Propofol | Ketamine |
+| Target | GABA-A, stronger | NMDA, blocked |
+| EEG | Slow waves, frontal alpha | Bursts of gamma and slow waves |
+| Breathing | Depressed | Mostly kept |
+| On waking | Mostly nothing | Often vivid dreams |
+
+A person under a full dose of ketamine does not respond. On waking many tell of floating, tunnels, other worlds. So they were **unresponsive but probably not unconscious**: disconnected.
+
+This one drug teaches the lesson of the whole unit. If you call everyone unconscious who does not answer, your theory will be wrong.`},
+  {h: 'The arm that answers', v: {path: 'cst', cap: 'The corticospinal tract. In the test a cuff keeps the muscle relaxant out of one arm, so this path stays free.'}, p: `How can you ask a paralysed person? Inflate a cuff on one **forearm** before the muscle relaxant goes in. That hand can still move. Then say: "If you hear me, squeeze my hand."
+
+- **260 adults**, normal practice, just after the breathing tube: **4.6%** squeezed.
+- **338 young adults** (18 to 40 years): **11%**, more women than men.
+- None of the adults in the first study remembered anything afterwards.
+
+So connected consciousness during anaesthesia is **not rare** at the moment of the tube. Awareness that is **remembered** is much rarer.
+
+! Before the tube and the first cut, keep the anaesthetic running without a gap. In the second study the odds were less than half with this habit.`, d: `Is it bad if nobody remembers? People disagree. Most patients who squeezed did not signal pain when asked in similar studies, but some did. A squeeze to command is hard to explain without some understanding. Whether there is a full experience behind it cannot be settled by the squeeze alone.`, q: {q: 'A patient squeezed the hand on command and remembers nothing. What does this show?', o: ['Responding and remembering are separate', 'The test was wrong', 'He was not given any drug', 'He will have nightmares'], a: 'Responding and remembering are separate', w: 'Low doses of most anaesthetics erase new memory long before they stop a response.'}},
+  {h: 'Can a monitor see it?', v: {eeg: 's3', t: 0, win: 12, cap: 'Natural deep sleep for comparison. Many monitors give a low number here too, although a shout would wake this person.'}, p: `Machines turn the frontal EEG into one number from 0 to 100. Useful, with limits:
+
+- Made mostly with **GABA** drugs. Under **ketamine** the number can stay high in a person who is deeply under.
+- **Muscle** makes it too high. Relaxants make it too low.
+- Old people and damaged brains have other normal values.
+- **Burst suppression**, flat EEG with bursts, means deeper than needed in most operations.
+
+Anaesthetists more and more read the **raw EEG** and its spectrogram, like the one above.
+
+What we do not have is a meter of experience. The closest candidate, a magnetic pulse with EEG, comes in the unit on measuring.`, tool: {n: 'Try it: compare complexity', d: 'Awake, deep sleep and REM. Which two are close together, and why does that fit this lecture?', h: 'lab.html#consc/waves/s3'}}],
+ k: ['Anaesthesia has four parts; stillness alone proves nothing.', 'With propofol, slow waves grow and alpha moves from the back to the front.', 'Ketamine gives unresponsiveness with vivid inner experience.', 'About 1 in 20 adults, and 1 in 9 young adults, can follow a command just after intubation, mostly without memory.'],
+ x: [{q: 'Under ketamine the monitor shows a high number, and the patient does not respond. What is the best reading?', o: ['The index does not fit this drug', 'The patient is surely awake', 'The machine is broken', 'More ketamine is always needed'], a: 'The index does not fit this drug', w: 'Ketamine adds fast activity. Judge by dose, clinical signs and raw EEG.'},
+  {q: 'Why put a cuff on the forearm?', o: ['To keep the relaxant out of the hand', 'To stop bleeding', 'To measure blood pressure only', 'To numb the arm'], a: 'To keep the relaxant out of the hand', w: 'The hand muscles stay able to move, so the person can answer.'},
+  {q: 'Which finding argues that GABA drugs and sleep are not the same?', o: ['Strong frontal alpha while unresponsive', 'Slow waves that appear in both states', 'Closed eyes and slow breathing in both', 'Loss of new memory in both states'], a: 'Strong frontal alpha while unresponsive', w: 'Natural deep sleep has slow waves and spindles, but not this constant frontal alpha. And a sleeper can be woken.'}],
+ r: [['Purdon et al. EEG signatures of loss and recovery of consciousness from propofol. PNAS 2013', 'https://doi.org/10.1073/pnas.1221180110'], ['Akeju et al. EEG signatures of ketamine-induced unconsciousness. Clin Neurophysiol 2016', 'http://hdl.handle.net/1721.1/112233'], ['Sanders et al. Connected consciousness after intubation. Anesthesiology 2017', 'https://doi.org/10.1097/ALN.0000000000001479'], ['Lennertz et al. Connected consciousness in young adults. Br J Anaesth 2023', 'https://doi.org/10.1016/j.bja.2022.04.010']]},
+
+{t: 'After brain injury: hidden awareness', m: 14, g: ['Tell coma, unresponsive wakefulness and minimally conscious state apart', 'Examine for the signs that are missed', 'Explain cognitive motor dissociation to a family'],
+ s: [
+  {h: 'The states', v: {f: 'tb-dai-flair', cap: 'MRI after a severe head injury with torn axons. Damage to long connections is a common cause of a long disorder of consciousness.'}, p: `| State | Eyes | Behaviour |
+| **Coma** | Closed | Reflexes only |
+| **Unresponsive wakefulness** (UWS, vegetative) | Open at times | Reflexes only |
+| **Minimally conscious minus** | Open | Follows a mirror, finds the painful spot |
+| **Minimally conscious plus** | Open | Also obeys at times, or says words |
+| **Emerged** | Open | Uses objects, or answers yes and no reliably |
+
+Coma rarely lasts longer than some weeks: the patient dies, wakes, or opens the eyes into another state. After **28 days** the disorder is called **prolonged**.
+
+Do not say "persistent vegetative" to a family. The word sounds like a plant and like forever. "He is awake, but we see no sign that he is aware **yet**" is kinder and more exact.`, tool: {n: 'Try it: which state?', d: 'Tick what you see at the bedside and read which state it fits.', h: 'lab.html#consc/state'}},
+  {h: 'We get it wrong too often', v: {f: 'dm-wernicke', cap: 'Wernicke disease: bright areas around the aqueduct and the inner thalamus. A cause of drowsiness that can be treated if you think of it.'}, p: `In one study 44 patients had been called vegetative by the agreement of their team. A standard scale, the **Coma Recovery Scale-Revised** (CRS-R), found signs of awareness in **18 of them: 41%**.
+
+Why so many?
+- Awareness **comes and goes**. One visit at 8 in the morning is not enough: repeat the test, at least five times in short order.
+- **Use a mirror** for following with the eyes. People follow their own face better than a pen.
+- The patient may be unable to answer: **deaf, aphasic, weak, in pain, blind**.
+- Something treatable lies on top: **sedatives, infection, hydrocephalus, seizures without jerks, low sodium, low thyroid**.
+
+! Before you say "no awareness": stop sedatives if you can, treat pain, sit the patient up, ask the nurse and the family what they saw.`, q: {q: 'Which object is best to test whether the eyes follow?', o: ['A mirror', 'A pen', 'A torch', 'A white coat'], a: 'A mirror', w: 'The own face catches attention strongly. Testing with other objects misses some patients who do follow.'}},
+  {h: 'Hidden awareness', v: {lab: 'consc/maps/nets', s: 11, v: 1, cap: 'Cortical networks. When you imagine playing tennis, movement areas (blue) become active although you lie still.'}, p: `In 2006 a woman who seemed vegetative was asked in the scanner to imagine **playing tennis**, then walking through her house. Her brain did what healthy brains do. She understood, and she could not show it.
+
+The name is **cognitive motor dissociation** (CMD): the mind follows, the body does not.
+
+- **First days** in intensive care, EEG: **16 of 104** unresponsive patients (15%).
+- **Later**, six centres, EEG or fMRI: **60 of 241** patients without any answer at the bedside (**25%**).
+
+Read the other half of that study as well. Among patients who **did** obey at the bedside, the test was positive in only **38%**. So a negative test proves nothing: it misses most people who are certainly aware.`, q: {q: 'The EEG command test is negative in an unresponsive man. What do you tell the family?', o: ['It does not exclude awareness', 'It proves that he is not aware', 'He will not recover', 'The test must be repeated until positive'], a: 'It does not exclude awareness', w: 'The test needs attention, hearing, language and effort for minutes. It is negative in most patients who obey at the bedside.'}},
+  {h: 'What will happen?', v: {eeg: 'closed', t: 0, win: 8, cap: 'A healthy EEG with an alpha rhythm that reacts. After injury, a background that returns and reacts is a good sign.'}, p: `Better outlook:
+- **trauma** rather than lack of oxygen;
+- **minimally conscious** rather than unresponsive;
+- younger age, and change in the first weeks;
+- hidden awareness: in the intensive care study **44%** of these patients could be alone for 8 hours a day after one year, against **14%** of the others.
+
+Recovery can be slow. Some people with trauma improve after a year or more. The American guideline asks doctors **not** to say in the first 28 days that the outlook is hopeless everywhere.
+
+These numbers come from groups. They do not decide about one person.`, d: `Very early withdrawal of treatment hides the truth about recovery. If everyone expects death, treatment stops, death follows, and the next table of numbers looks even worse. This is called a **self-fulfilling prophecy**. Ask of each prediction study: how many died because treatment was stopped?`},
+  {h: 'Treatment and care', v: {lab: 'consc/maps/d2', s: 12, cap: 'Dopamine receptors. Amantadine acts partly on dopamine. The striatum is part of the loop that drives the thalamus.'}, p: `- **Amantadine** is the only drug with good evidence: after **trauma**, started 4 to 16 weeks after the injury, 100 to 200 mg twice a day, it speeds recovery during treatment. Check the kidney function and the risk of seizures.
+- **Treat what hides awareness**: pain, spasms, infection, hydrocephalus, sedatives.
+- **Zolpidem** wakes a very few patients for hours. Most do not respond.
+- **Stimulation** of the thalamus, the vagus nerve or through the skull is still research. See [[EEG microstates::epi.html#micro]] for one way to measure change.
+
+Talk **to** the patient, not over the bed. Say who you are and what you will do. Assume that pain can be felt, and treat it.
+
+In Saudi Arabia, as elsewhere, decisions about limits of treatment follow the law and the hospital's rules. Ask your senior and the ethics committee early.`, q: {q: 'Which patient fits the evidence for amantadine?', o: ['Trauma 6 weeks ago, minimally conscious', 'Cardiac arrest 2 days ago, in coma', 'Trauma 5 years ago, recovered', 'Stroke yesterday, aphasic'], a: 'Trauma 6 weeks ago, minimally conscious', w: 'The trial included patients 4 to 16 weeks after a head injury who were unresponsive or minimally conscious.'}}],
+ k: ['Open eyes do not mean awareness, and no answer does not mean no awareness.', 'Without a standard scale about 4 in 10 "vegetative" patients are misjudged. Repeat the CRS-R and use a mirror.', 'One in four patients without any answer can follow a command in EEG or fMRI; a negative test excludes nothing.', 'Look for what can be treated, and speak to the patient.'],
+ x: [{q: 'A woman opens her eyes, follows her face in a mirror, and never obeys. What is this?', o: ['Minimally conscious minus', 'Unresponsive wakefulness', 'Coma', 'Emerged'], a: 'Minimally conscious minus', w: 'Following with the eyes is a sign of awareness. Obeying, clear words or intentional answers would make it "plus".'},
+  {q: 'A man after a pons bleed is called vegetative. He blinks twice when asked. What now?', o: ['Test for locked-in state and build a code', 'Record the blinks as a reflex', 'Repeat the scale in six months', 'Give amantadine for four weeks first'], a: 'Test for locked-in state and build a code', w: 'Blinking or looking up on request may be the only way out. Families often notice it first.'},
+  {q: 'Why is the 25% not simply "the rate of hidden awareness in all patients"?', o: ['The centres chose the patients they could test', 'The test is always positive', 'Only children were included', 'It counted patients who obeyed'], a: 'The centres chose the patients they could test', w: 'It was a convenience sample from expert centres, younger and longer after the injury. The true rate elsewhere is unknown.'}],
+ r: [['Giacino et al. Practice guideline: disorders of consciousness. Neurology 2018', 'https://doi.org/10.1212/WNL.0000000000005926'], ['Schnakers et al. Diagnostic accuracy of the vegetative and minimally conscious state. BMC Neurol 2009', 'https://doi.org/10.1186/1471-2377-9-35'], ['Bodien et al. Cognitive motor dissociation. N Engl J Med 2024', 'https://doi.org/10.1056/NEJMoa2400645'], ['Claassen et al. Brain activation in unresponsive patients. N Engl J Med 2019', 'https://doi.org/10.1056/NEJMoa1812757'], ['Owen et al. Detecting awareness in the vegetative state. Science 2006', 'https://doi.org/10.1126/science.1130197']]},
+
+{t: 'Seizures and psychedelics: the same brain, changed in minutes', m: 11, g: ['Explain how a small seizure can take consciousness away', 'Compare three seizure types by what is lost', 'Say what psychedelics change and what remains unknown'],
+ s: [
+  {h: 'The puzzle of the small seizure', v: {eeg: 'szl', t: 25, win: 20, cap: 'A left temporal seizure. Rhythmic waves grow in the left temporal rows while the right side stays quiet.'}, p: `A seizure in one temporal lobe can leave a person staring, unable to answer, with no memory afterwards. But surgeons remove a whole temporal lobe, and the patient stays conscious. So the temporal lobe is **not** the seat of consciousness.
+
+What happens then? Recordings inside the skull gave a hint. During such seizures the temporal lobe fires fast, and **far away**, in the frontal and parietal cortex, large **slow waves** appear. They look like deep sleep.
+
+When the seizure stays small and the person keeps talking, these slow waves are missing.`, q: {q: 'Why can the temporal lobe not simply be the seat of consciousness?', o: ['People stay conscious after its removal', 'It has no link to memory at all', 'It is too small to have seizures', 'It lies too deep to be recorded'], a: 'People stay conscious after its removal', w: 'Losing consciousness in a temporal seizure must therefore come from an effect on other areas.'}},
+  {h: 'Network inhibition', v: {g: 'deep'}, p: `Blumenfeld's **network inhibition hypothesis** joins the pieces:
+
+1. The seizure spreads from the temporal lobe to deep midline structures.
+2. There it **inhibits** the arousal systems: basal forebrain, thalamus, upper brainstem.
+3. The cortex loses its drive and falls into slow waves.
+
+So a focal seizure may switch the cortex off **from below**, by the same system as in [[lecture 1::course.html#consc/1]].
+
+Support: recordings in patients, blood flow studies, and rats in which stimulating the arousal nuclei during a seizure brought waking behaviour back. Trials of thalamic stimulation to keep people conscious during seizures have begun.`},
+  {h: 'Three ways to lose it', v: {eeg: 'g3', t: 2, win: 8, cap: 'Generalised spike and wave at about 3 per second. It starts and stops at once, like consciousness in an absence.'}, p: `| Seizure | What is lost | Afterwards |
+| **Absence** | A gap of seconds, mid-sentence | Goes on as if nothing happened |
+| **Focal impaired** | Answers and memory; movements may go on | Slow, confused return |
+| **Tonic-clonic** | Everything | Deep sleep, then confusion |
+
+In absences attention can suffer more than simple movements: some children go on tapping but miss a question.
+
+This is why the 2025 classification asks you to test **two things** in every focal seizure: can they **respond** during it, and can they **recall** it? See [[Naming seizures::course.html#epi/2]].
+
+! If you see a seizure, test it. Say a word, for example "apple", and ask for a hand squeeze. Afterwards ask: which word did I say?`, q: {q: 'During a seizure a man cannot speak. Later he repeats the word you told him. What was impaired?', o: ['Speech, not awareness', 'Awareness completely', 'Memory only', 'Nothing at all'], a: 'Speech, not awareness', w: 'He heard and remembered. This can be a seizure of the language area. Calling it "unconscious" would be wrong, and it matters for driving and safety.'}},
+  {h: 'Psychedelics: another direction', v: {lab: 'consc/maps/ht2a', s: 12, cap: 'Serotonin 2A receptors, average of 29 people: almost only cortex, rich in association areas.'}, p: `Psilocybin, LSD and DMT stimulate the **serotonin 2A** receptor. The person stays awake and connected, but pictures, time and the sense of self change.
+
+In 2024 seven healthy adults were scanned about 18 times each, before, during and after psilocybin in a hospital. During the drug:
+- networks **lost their borders**: areas that normally swing together did so less;
+- the change was more than **three times** that of a stimulant drug, and largest in the **default mode network**;
+- it was larger when the experience was stronger;
+- most was gone the next day. A weaker link between the hippocampus and the default mode network lasted for weeks.`, d: `The signal also becomes **richer**: the complexity measures that fall in deep sleep rise above normal waking with psilocybin, LSD and a low dose of ketamine. Does this mean "more conscious"? No one knows. It shows that complexity follows something about the **variety** of brain states, and that the scale has no natural top at normal waking.`},
+  {h: 'What this does not show', v: {f: 'cs-conn', cap: 'Resting connectivity of 400 areas in healthy people. Psychedelics blur the borders between these blocks for some hours.'}, p: `Be careful with three jumps:
+
+- From "the default mode network changed" to "the **self** lives there". Many areas changed, and stimulants and sleep change this network too.
+- From "feels deeply true" to "is true". A drug can produce the **feeling of insight** without an insight.
+- From small, open studies to treatment. People know when they got a psychedelic, and hope is strong. Trials are running; outside them it is not an approved treatment in most countries, and it is illegal in Saudi Arabia.
+
+Risks are real: panic, dangerous acts, long psychosis in people with a personal or family history, and bad mixes with other drugs.
+
+What these drugs give to science is a third comparison. Sleep and anaesthesia take consciousness **away**. Psychedelics **change** it while it stays.`, q: {q: 'Psilocybin studies are hard to blind. Why does that matter?', o: ['Expectation can produce part of the effect', 'The scanner detects the drug', 'Blinding is illegal', 'The dose cannot be measured'], a: 'Expectation can produce part of the effect', w: 'Nearly everyone notices the drug. Hope and belief then add to the result, above all in mood and in reports of meaning.'}}],
+ k: ['A focal seizure can switch off distant cortex by inhibiting the arousal systems.', 'Test both response and recall in every seizure you see.', 'Psychedelics act on serotonin 2A receptors, blur network borders and change content rather than remove consciousness.', 'A strong experience is not proof, neither for the patient nor for a theory.'],
+ x: [{q: 'Which EEG sign goes with loss of consciousness in a temporal seizure?', o: ['Slow waves over frontal and parietal cortex', 'Loss of all activity', 'Faster alpha at the back', 'Spindles on the seizure side'], a: 'Slow waves over frontal and parietal cortex', w: 'They are seen when consciousness is impaired and are much smaller when it is preserved.'},
+  {q: 'A teacher says: "She stops for five seconds many times a day." What is the first test?', o: ['EEG with hyperventilation', 'MRI with contrast', 'Blood lead level', 'Nerve conduction'], a: 'EEG with hyperventilation', w: 'This is the picture of absences. Overbreathing for some minutes often brings one on, and spike and wave appears.'},
+  {q: 'Complexity is above waking values under a psychedelic. The safest conclusion is:', o: ['Brain states vary more than usual', 'The person is more intelligent', 'The person is unconscious', 'The EEG is an artefact'], a: 'Brain states vary more than usual', w: 'The measure counts variety in the signal. It does not measure truth, value or intelligence.'}],
+ r: [['Englot et al. Impaired consciousness in temporal lobe seizures: cortical slow activity. Brain 2010', 'https://doi.org/10.1093/brain/awq316'], ['Blumenfeld. What is a seizure network? 2014', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6287499'], ['Siegel et al. Psilocybin desynchronizes the human brain. Nature 2024', 'https://doi.org/10.1038/s41586-024-07624-5'], ['Schartner et al. Increased signal diversity with ketamine, LSD and psilocybin. Sci Rep 2017', 'https://doi.org/10.1038/srep46421']]}
+]});
