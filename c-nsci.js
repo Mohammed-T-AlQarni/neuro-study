@@ -184,7 +184,7 @@ With quick repeats:
 The first kind carries **news**. The second sets the **mood** of the cell: how easily it answers to the news.
 
 So a transmitter is not good or bad, fast or slow. **The receptor decides.** Acetylcholine excites muscle through a fast channel and slows the heart through a slow receptor.`, q: {q: 'The same transmitter excites one cell and calms another. Why?', o: ['The two cells have different receptors', 'The transmitter changes its form on the way', 'The vesicles are larger in one of the cells', 'The spike runs backwards in one of them'], a: 'The two cells have different receptors', w: 'The message is in the receiver.'}},
-  {h: 'Switching it off', v: {f: 'nb-life', cap: 'Number 6 and 7: taken up again, or broken down.'}, p: `A message that does not stop is no message. Three ways to end it:
+  {h: 'Switching it off', v: {f: 'nb-ssri', cap: 'Left: serotonin is taken back. Right: an SSRI blocks the way back, and more stays in the gap.'}, p: `A message that does not stop is no message. Three ways to end it:
 
 1. **Taken back** by a transporter: dopamine, serotonin, noradrenaline, GABA, glutamate.
 2. **Cut** by an enzyme: acetylcholine, by acetylcholinesterase.
@@ -432,7 +432,7 @@ Myelin is not finished in childhood. Practice, such as learning to juggle or pla
 - **Sugar** from the blood to hungry neurons.
 
 ! Antibodies against aquaporin-4 cause **neuromyelitis optica**: severe optic neuritis, a long lesion in the cord, hiccups or vomiting for days. It looks like multiple sclerosis, but some MS drugs make it **worse**. Send the antibody.`, q: {q: 'Vomiting for two weeks, then a long cord lesion over four vertebrae. Which antibody do you send?', o: ['Aquaporin-4', 'Acetylcholine receptor', 'GAD', 'NMDA receptor'], a: 'Aquaporin-4', w: 'The vomiting centre in the medulla, the area postrema, is rich in this water channel. Ask for MOG antibodies too.'}},
-  {h: 'Hungry, with an empty cupboard', v: {f: 'nb-bbb', cap: 'Sugar needs a carrier to cross the wall. Oxygen passes freely.'}, p: `The brain has almost no store. When the heart stops, consciousness is gone in about **10 seconds**, and cells begin to die within minutes.
+  {h: 'Hungry, with an empty cupboard', v: {f: 'dm-svpet', cap: 'PET with labelled sugar (FDG). Areas that burn much sugar are bright. Here both temporal poles are dark by disease (arrows).'}, p: `The brain has almost no store. When the heart stops, consciousness is gone in about **10 seconds**, and cells begin to die within minutes.
 
 - **Fuel**: glucose, through the carrier **GLUT1**. In long fasting, **ketones**.
 - **Supply on demand**: active areas send signals, arteries widen within a second or two, and more blood comes than is used. This extra is what **fMRI** sees.
@@ -1268,4 +1268,132 @@ Other causes of heat without fever: serotonin syndrome, neuroleptic malignant sy
   {q: 'A patient shivers under three blankets and his temperature climbs. What has happened?', o: ['The set point has gone up', 'The sweat glands have failed', 'The room is too cold for him', 'The muscles are diseased'], a: 'The set point has gone up', w: 'He makes heat until the new target is reached.'},
   {q: 'Which peptide says "eat"?', o: ['Ghrelin', 'Leptin', 'PYY', 'GLP-1'], a: 'Ghrelin', w: 'It rises before meals.'}],
  r: [['OpenStax 15.2: Where are rhythms in the brain?', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/15-2-where-are-rhythms-in-the-brain'], ['OpenStax 16.4: Neural control of feeding behavior', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/16-4-neural-control-of-feeding-behavior'], ['Ralph et al. Transplanted suprachiasmatic nucleus determines circadian period. Science 1990', 'https://doi.org/10.1126/science.2305266'], ['Wilding et al. Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med 2021', 'https://doi.org/10.1056/NEJMoa2032183'], ['Epstein and Yanovich. Heatstroke. N Engl J Med 2019', 'https://doi.org/10.1056/NEJMra1810762']]}
+]});
+window.COURSES.nsci.units.push({n: 'How we know', d: 'The tools behind every sentence of this course, and how to read a new one.', l: [
+{t: 'Tools of the laboratory', m: 10, g: ['Match a question to a method', 'Separate watching from changing', 'Say what a wiring map can and cannot tell'],
+ s: [
+  {h: 'Listening to cells', v: {f: 'nb-volt', cap: 'One electrode in the cell, one outside. The patch pipette works in this way.'}, p: `| Method | Hears | Price |
+| **Patch clamp** | One cell, each channel | Slow, one by one |
+| **Wire or silicon probe** | Spikes of hundreds of cells | Only from outside |
+| **Calcium imaging** | Thousands, as flashes of light | Slow, no single spikes |
+| **EEG** | Millions together | Blurred |
+
+The **patch clamp** (Nobel Prize 1991) presses a fine glass pipette on a cell and sucks. The seal is so tight that the current of **one channel** can be seen. The real neurons of this course were recorded so.
+
+**Neuropixels** probes are thinner than a hair and have about a thousand contacts. They record hundreds of cells at once, also in people during brain surgery.
+
+More cells, less detail: there is no method that gives everything.`, tool: {n: 'Look again: real neurons', d: 'Whole-cell recordings of three cells.', h: 'lab.html#nsci/cells/pace'}, q: {q: 'You want to know how a drug changes one type of channel. Which method?', o: ['Patch clamp', 'EEG', 'Functional MRI', 'Calcium imaging'], a: 'Patch clamp', w: 'Only it measures the current through the channels directly.'}},
+  {h: 'Switching cells on and off', v: {f: 'nb-opto', cap: 'Two groups of cells in the hypothalamus of mice, switched on by light: one makes the mouse eat, the other makes it stop.'}, p: `Watching shows what goes **together**. To show a **cause**, you must change something.
+
+- **Optogenetics**: a light channel from algae is put by a virus into one cell type. Blue light, and only these cells fire, to the millisecond.
+- **Chemogenetics (DREADD)**: a designed receptor and a designed drug. Slower, for hours, without a cable.
+- **Lesion or cooling**: old, still useful.
+- In **people**: lesions by disease, TMS, electrodes in surgery and deep brain stimulation.
+
+| Question | Needs |
+| Is it **active** in the task? | Recording |
+| Is it **needed**? | Switch off |
+| Is it **enough**? | Switch on |
+
+A paper that shows only the first should not claim the other two.`, q: {q: 'Cells fire whenever a mouse drinks. What can you say?', o: ['They go together with drinking', 'They are needed for drinking', 'They are enough for drinking', 'They are the seat of thirst'], a: 'They go together with drinking', w: 'Now switch them off and on.'}},
+  {h: 'Reading genes, cell by cell', v: {f: 'nb-glia', cap: 'The old list of cell types was short. Now there are thousands.'}, p: `Each cell reads only some of its genes. **Single-cell sequencing** counts the copies in thousands of cells at once. Cells with the same pattern make a **type**.
+
+In **2023** a first atlas of the whole human brain appeared: more than **3,000** groups of cells, most of them not in the cortex but deep in the brain. Nobody yet knows what most of them do.
+
+Why it matters for patients:
+- It shows **which** cells read a risk gene. For late Alzheimer disease mostly **microglia**.
+- It makes drugs and gene carriers possible that reach **one type** of cell.
+
+**Organoids** are small clumps of human nerve tissue grown from skin cells. They help to study microcephaly or epilepsy genes. They are **not** small brains: no vessels, no senses, no usual layers.`, q: {q: 'What is a brain organoid?', o: ['Nerve tissue grown from stem cells', 'A very small brain from an embryo', 'A computer model of the cortex', 'A slice of brain from surgery'], a: 'Nerve tissue grown from stem cells', w: 'Useful, with clear limits.'}},
+  {h: 'The wiring map', v: {f: 'cs-conn', cap: 'The coarse version in living people: which areas act together. A true connectome shows each synapse.'}, p: `Cut a brain into slices a thousand times thinner than a hair, photograph each with an electron microscope, and let a computer follow each fibre: a **connectome**.
+
+| Year | Animal | Size |
+| 1986 | Worm | 302 neurons |
+| 2024 | Fruit fly | **139,255** neurons, about 50 million synapses |
+| 2025 | Mouse | One cubic millimetre: about 200,000 cells, half a billion synapses |
+| Man | Whole brain | 86 billion, out of reach |
+
+Does the map explain the animal? We know every wire of the worm since 40 years and still cannot fully predict what it does. The map does not show **how strong** a synapse is, which **modulators** are around, or what happened before.
+
+A street map is not the traffic. But without it you get lost.`, q: {q: 'What does a connectome not show?', o: ['How strong each synapse is at the moment', 'Which neurons are linked with which', 'How many neurons the tissue contains', 'Where the synapses lie on the cells'], a: 'How strong each synapse is at the moment', w: 'Structure is not activity.'}},
+  {h: 'From mouse to man', v: {f: 'sl-fnd-fmri', cap: 'In people we mostly have indirect methods, and lesions as experiments of nature.'}, p: `Why animals? Genes, cells and channels are very similar. Most of this course comes from squid, snail, rat, cat and monkey.
+
+Why **care**? Many treatments that worked in mice failed in people: for stroke, ALS, Alzheimer, pain. Reasons:
+- Mice are young and healthy, patients are old.
+- The disease is **copied**, and the copy is not the disease.
+- Small studies without blinding look too good.
+
+Three cautious rules:
+1. Same in **two** animal species is better than in one.
+2. Human **genes** that point to the same target make success about twice as likely.
+3. A change in a blood value is not yet a better life.
+
+! When a patient shows you a newspaper: "**In whom** was it tested? **How many**? Compared with **what**?" Take the hope seriously, and the numbers too.`, q: {q: 'A drug saves mice after stroke. What is the fair answer to a patient?', o: ['Promising, not yet shown in people', 'It will be in the hospital next year', 'It is useless because it is a mouse', 'He should buy it on the internet'], a: 'Promising, not yet shown in people', w: 'More than a thousand substances helped in animals with stroke, hardly any in man.'}}],
+ k: ['Few cells in detail or many cells coarsely: choose by the question.', 'Active, needed, enough: recording, switching off, switching on.', 'Thousands of cell types are known by genes, most without a known job.', 'A wiring map shows who talks with whom, not what is said.'],
+ x: [{q: 'Switching a group of cells off stops a behaviour. This shows that they are', o: ['needed', 'enough', 'the only ones', 'older than others'], a: 'needed', w: 'The heart is needed for seeing as well. Needed does not mean special.'},
+  {q: 'How many neurons had the first complete connectome?', o: ['302', '139,255', '20,000', '86 billion'], a: '302', w: 'The worm C. elegans.'},
+  {q: 'Which method works in the brain of a walking mouse with one cell type only?', o: ['Optogenetics', 'CT', 'EEG', 'Lumbar puncture'], a: 'Optogenetics', w: 'The gene decides the cell type, the light decides the moment.'}],
+ r: [['Dorkenwald et al. Neuronal wiring diagram of an adult brain. Nature 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11446842'], ['Siletti et al. Transcriptomic diversity of cell types across the adult human brain. Science 2023', 'https://doi.org/10.1126/science.add7046'], ['The MICrONS Consortium. Functional connectomics spanning multiple areas of mouse visual cortex. Nature 2025', 'https://doi.org/10.1038/s41586-025-08790-w'], ['Minikel et al. Refining the impact of genetic evidence on clinical success. Nature 2024', 'https://doi.org/10.1038/s41586-024-07316-0']]},
+
+{t: 'Networks, models, and how to read a paper', m: 11, g: ['Explain the brain as a network', 'Say what a model is good for', 'Judge a neuroscience paper in five questions'],
+ s: [
+  {h: 'Small worlds and hubs', v: {f: 'cs-conn', cap: 'Resting networks. Dense blocks, and a few areas that connect them.'}, p: `Describe the brain like a net of cities: **nodes** and **links**.
+
+- Most links are **short**: cheap.
+- A few are **long**: they make every place reachable in a few steps. This is a **small world**, as in air traffic.
+- Some nodes are **hubs** with many links: precuneus, upper frontal, thalamus.
+
+Hubs are strong and **in danger**. They use the most energy. Amyloid collects there, and damage at a hub disturbs more than damage elsewhere. Losing a small airport is annoying, losing the largest one stops the country.
+
+A lesion also changes places **far away** that have lost their input. Von Monakow called this **diaschisis** in 1914. So symptoms come from the **network** of a lesion. Strokes in different places can cause the same symptom if they belong to one network.`, q: {q: 'Why can two lesions in different places cause the same symptom?', o: ['They belong to the same network', 'They have the same size on MRI', 'They were caused by one artery', 'They lie in the same hemisphere'], a: 'They belong to the same network', w: 'This idea now guides the choice of targets for stimulation.'}},
+  {h: 'Rhythm and balance', v: {eeg: 'closed', t: 0, win: 8, cap: 'Alpha waves with closed eyes: many cells in one rhythm.'}, p: `Excitation calls inhibition, inhibition lets go, excitation returns. Such a pair **swings** by itself. With fast inhibition the swing is quick (**gamma**), with slower loops it is slow (**beta, alpha**).
+
+What is rhythm good for?
+- A message that arrives in the **good phase** is heard better.
+- Two areas that swing together can talk.
+- It may also be just the **sound of the machine**, as a motor hums. In many cases we do not know.
+
+And the brain works near a **border**: a little less activity and it falls silent, a little more and it seizes. At such a border a net can answer to the smallest and the largest input. An attractive idea, called **criticality**, and still argued about.
+
+More on rhythms in [[lecture 3 of Consciousness::course.html#consc/3]].`, q: {q: 'What is needed for a simple neural rhythm?', o: ['Excitation and delayed inhibition', 'Two hemispheres joined together', 'A pacemaker cell in the heart', 'Conscious attention to a beat'], a: 'Excitation and delayed inhibition', w: 'The brake must come a little late. Then the pair swings.'}},
+  {h: 'Models', v: {f: 'nb-nets', cap: 'Five principles of neural circuits. A model keeps some of them and leaves out the rest.'}, p: `You used several: the **spike** lab, the **synapse** lab, the **reward** lab. A model is a claim in numbers: "if it works like this, **that** must follow."
+
+David Marr asked three questions about any machine that thinks:
+1. **What** problem does it solve, and why?
+2. **Which rule** does it use?
+3. **How** is it built from cells?
+
+A full list of spikes without question 1 is like studying feathers to understand flight.
+
+**Artificial networks** began as a simple picture of neurons. Today nets trained to see or to predict words resemble, in part, the activity of our visual and language areas. But they learn from far more examples, use far more energy, and do not have a body or modulators. Alike in the answer does not mean alike in the way.
+
+"All models are wrong, but some are useful." Ask each: **for what**?`, q: {q: 'What makes a model useful?', o: ['It predicts something you can test', 'It contains every known detail', 'It looks exactly like the brain', 'It can never be shown to be wrong'], a: 'It predicts something you can test', w: 'A map of the size of the country helps nobody.'}},
+  {h: 'Five questions to a paper', v: {f: 'cs-n400', cap: 'An average curve looks clean. Ask for the number of people and for the spread.'}, p: `1. **What exactly was compared?** Was there a fair control?
+2. **How many?** A review in 2013 estimated the power of typical neuroscience studies at about **20%**: most true effects are missed, and those found are exaggerated.
+3. **Was it planned before?** Look for a registration. Twenty outcomes and one star is chance.
+4. **Was it repeated** by others, or in a second group?
+5. **Needed, enough, or only together?**
+
+Two special traps:
+- **Brain pictures** convince by looking good. In 2009 a dead salmon showed "activity" in fMRI, because nobody had corrected for many tests.
+- **Brain and behaviour** across people: stable links between brain scans and personality or intelligence need **thousands** of people, as shown in 2022. A study with 25 is mostly noise.
+
+Read first the **figures**, then the methods, then the claims.`, q: {q: '20 people, 40 tests, one result at p = 0.04. What do you think first?', o: ['It may well be chance', 'It is proved at 96%', 'It is a large effect', 'It is a fraud for sure'], a: 'It may well be chance', w: 'With 40 tests you expect about two such results from nothing.'}},
+  {h: 'Where to go now', v: {lab: 'consc/maps/nets', s: 14, cap: 'You know the cells, the chemistry and the circuits. Next: how they make a mind that is awake.'}, p: `You have gone from an ion to a decision. The next step asks how all this becomes **experience**: [[the Consciousness course::course.html#consc/1]].
+
+What to keep from this course, in seven lines:
+- Ions pull the voltage, channels choose which ion.
+- A neuron adds and decides. The receptor gives the meaning.
+- Glutamate and GABA say what, modulators say how.
+- Use decides what stays, in the child and in the adult.
+- The brain reports change, predicts, and learns from **error**.
+- Brakes matter more than engines.
+- Together is not because.
+
+! In the clinic the best neuroscience tool is still a **good history**: what, where, how fast, what else. Time course tells the cause, signs tell the place.`, q: {q: 'Which two things do the time course and the signs tell you?', o: ['The cause and the place', 'The price and the risk', 'The age and the weight', 'The drug and the dose'], a: 'The cause and the place', w: 'Ask "where is the lesion?" and "what is it?" as two separate questions.'}}],
+ k: ['Short links, some long ones, a few hubs. Hubs are strong and in danger.', 'Excitation with delayed inhibition makes rhythm.', 'A good model predicts something that can fail.', 'Compared with what, how many, planned, repeated, needed or only together?'],
+ x: [{q: 'Why did a dead salmon show activity in the scanner?', o: ['Many tests without correction', 'The fish was not fully dead', 'The scanner was too weak', 'Fish blood has more iron'], a: 'Many tests without correction', w: 'With 100,000 points some pass the border by chance.'},
+  {q: 'Which question belongs to the first level of Marr?', o: ['What problem is solved, and why?', 'Which channel opens the cell?', 'How many synapses are there?', 'How fast does the axon conduct?'], a: 'What problem is solved, and why?', w: 'The other three belong to the building.'},
+  {q: 'A study of 25 students links a brain area with honesty. What is missing most?', o: ['A repeat with many more people', 'A more colourful brain picture', 'A longer list of references', 'A new name for the area'], a: 'A repeat with many more people', w: 'Such links are small and need thousands.'}],
+ r: [['Button et al. Power failure: why small sample size undermines neuroscience. Nat Rev Neurosci 2013', 'https://doi.org/10.1038/nrn3475'], ['Marek et al. Reproducible brain-wide association studies require thousands of individuals. Nature 2022', 'https://doi.org/10.1038/s41586-022-04492-9'], ['Fox. Mapping symptoms to brain networks with the human connectome. N Engl J Med 2018', 'https://doi.org/10.1056/NEJMra1706158'], ['OpenStax 2.2: Neural circuits', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/2-2-neural-circuits']]}
 ]});

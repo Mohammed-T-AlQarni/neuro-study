@@ -1,6 +1,6 @@
 /* Course: Consciousness. Six units, added one at a time. Theories are contested: say who claims what. */
 (window.COURSES = window.COURSES || {}).consc = {n: 'Consciousness', short: 'Consciousness', lead: 'From the nuclei that keep you awake to the theories that try to explain experience, with real recordings and maps.',
-note: 'Nobody yet knows how the brain makes experience. Each lecture says what is solid, what is likely and what is only a claim. An AI wrote this course from papers; no neurologist has reviewed it.',
+note: 'New to this? Do the Neuroscience course first. Nobody yet knows how the brain makes experience. Each lecture says what is solid, what is likely and what is only a claim. An AI wrote this course from papers; no neurologist has reviewed it.',
 units: []};
 window.COURSES.consc.units.push(
 {n: 'Brain networks', d: 'What keeps the brain on, and how its parts talk.', l: [

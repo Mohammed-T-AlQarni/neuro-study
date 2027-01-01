@@ -13,7 +13,7 @@ If the usage limit is close: commit what builds, set `PARTIAL: what is left`, pu
 
 ## 1. What this is
 
-A static neurology learning site for a 4th-year medical student: 16 courses, over 140 lectures, hands-on tools, search, works offline as an app.
+A static neurology learning site for a 4th-year medical student: 17 courses, over 170 lectures, hands-on tools, search, works offline as an app.
 Live: https://mohammed-t-alqarni.github.io/neuro-study/ (GitHub Pages, branch `main`, root). No build step except `node build-offline.js`.
 
 | File | What it does |
@@ -192,7 +192,7 @@ Course key `nsci`, files `c-nsci.js` and `l-nsci.js`, picture prefix `nb-`. It s
 6. **Learning, feeling, thinking:** 19 LTP and LTD; 20 memory systems, place cells; 21 reward and addiction; 22 emotion and stress; 23 language, decisions; 24 clock, hunger, temperature.
 7. **How we know:** 25 tools of the laboratory; 26 networks, models, reading a paper.
 
-Main source for text and diagrams: OpenStax, *Introduction to Behavioral Neuroscience* (CC BY-NC-SA 4.0, `github.com/openstax/osbooks-neuroscience`). Take only pictures without another credit in the caption. Write the text new, never copy it. Real recordings: `swharden/pyABF` (patch clamp, MIT) and `nelpy/example-data` (place cells of a rat, MIT). Models must be called models. Do not repeat the Anatomy course (cells, spike, synapse, tracts) or awareness: one line and a link. Data list: `docs/nsci-SOURCES.md`.
+Main source for text and diagrams: OpenStax, *Introduction to Behavioral Neuroscience* (CC BY-NC-SA 4.0, `github.com/openstax/osbooks-neuroscience`). Take only pictures without another credit in the caption. Write the text new, never copy it. Real recordings: `swharden/pyABF` (patch clamp, MIT) and `nelpy/example-data` (place cells of a rat, MIT). Models must be called models. Tools: `volt`, `spike`, `cells` (3 real neurons), `syn`, `dose`, `rf`, `adapt` (own movements), `place` (real rat, decoder), `reward`, `cases` (k1 to k7). The figures of this course are in their own block in `figs.js` (`/* neuroscience course */`), as for consciousness. Do not repeat the Anatomy course (cells, spike, synapse, tracts) or awareness: one line and a link. Data list: `docs/nsci-SOURCES.md`.
 
 ## 7. Known limits
 
