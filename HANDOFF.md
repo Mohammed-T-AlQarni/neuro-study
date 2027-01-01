@@ -75,8 +75,8 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N10 | Practice station | DONE. `o-pr.js` (14 invented patients: 9 history, 5 examination; two shared question lists), practice mode in `osce.js`. 5123ba5 |
 | N11 | Join it to the site: search, home, backup, full test | DONE. Home card and menu, search group, "At the bedside" in 62 lectures, backup, all tests of section 3 good. 3d0dd76 |
 | N12 | Independent fact check | DONE by a separate agent (AI, not a neurologist): 28 corrections. The list, what was checked at a source and what was not: `docs/neurosce/FACT_CHECK.md` |
-| C1 | Consciousness course, module 1: Brain networks (lectures 1 to 4) | IN PROGRESS (1 Jan 2027) |
-| C2 | Module 2: States of consciousness (5 to 9) | TODO |
+| C1 | Consciousness course, module 1: Brain networks (lectures 1 to 4) | DONE 1 Jan 2027, 654eb54. Lectures 1 to 4; tools Brain maps (9 real maps, test) and Rhythm meter (7 real EEGs, live spectrum and complexity) |
+| C2 | Module 2: States of consciousness (5 to 9) | IN PROGRESS (1 Jan 2027) |
 | C3 | Module 3: Measuring the brain (10 to 14) | TODO |
 | C4 | Module 4: The mind (15 to 18) | TODO |
 | C5 | Module 5: Awareness experiments (19 to 21) | TODO |
