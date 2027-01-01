@@ -156,11 +156,11 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
 /* ---------- mouse or laser pointer ----------
    The switch stays on every page, above everything. In laser mode the light shows only while the button is held down;
    clicks do nothing except on the switch, and the wheel still works.
-   L turns the laser on and off, Esc brings the mouse back. */
+   L turns the laser on and off, Esc brings the mouse back. P opens the paper. */
 if (!PEEKED) (() => {
   const LIFE = 380, root = document.documentElement, box = document.createElement('div'), cv = document.createElement('canvas'), cx = cv.getContext('2d');
   box.className = 'ptr'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Pointer');
-  box.innerHTML = `<button type="button" data-ptr="mouse" aria-pressed="true" aria-label="Mouse: select and press" title="Mouse (Esc)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.500 2.800v15.600l4.100-3.700 2.500 5.900 2.700-1.150-2.500-5.750h5.500z"/></svg></button><button type="button" data-ptr="laser" aria-pressed="false" aria-label="Laser pointer" title="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.500 20.500L12.500 11.500" /><circle cx="16.500" cy="7.500" r="3.400" fill="currentColor" stroke="none"/><path d="M16.500 1.300v.8M22.700 7.500h-.8M20.900 3.100l-.6.6M20.900 11.900l-.6-.6"/></svg></button>`;
+  box.innerHTML = `<button type="button" data-ptr="mouse" aria-pressed="true" aria-label="Mouse: select and press" title="Mouse (Esc)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.500 2.800v15.600l4.100-3.700 2.500 5.900 2.700-1.150-2.500-5.750h5.500z"/></svg></button><button type="button" data-ptr="laser" aria-pressed="false" aria-label="Laser pointer" title="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.500 20.500L12.500 11.500" /><circle cx="16.500" cy="7.500" r="3.400" fill="currentColor" stroke="none"/><path d="M16.500 1.300v.8M22.700 7.500h-.8M20.900 3.100l-.6.6M20.900 11.900l-.6-.6"/></svg></button><button type="button" data-ptr="paper" aria-pressed="false" aria-label="Paper: write notes by hand" title="Paper (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4H6a1.500 1.500 0 0 0-1.500 1.500v13A1.500 1.500 0 0 0 6 20h11a1.500 1.500 0 0 0 1.500-1.500V13"/><path d="M10.500 14l.6-2.800L18.300 4a1.550 1.550 0 0 1 2.200 2.200l-7.200 7.200z"/></svg></button>`;
   cv.className = 'laserc'; cv.hidden = true; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv, box);
   let on = false, held = false, pts = [], head = null, raf = 0, dpr = 1;
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
@@ -181,10 +181,14 @@ if (!PEEKED) (() => {
   const hold = v => { held = v; root.classList.toggle('beam', v); if (!v) { head = null; kick(); } };
   const set = (v, e) => {
     on = v; hold(false); root.classList.toggle('laser', on); cv.hidden = !on; pts = []; head = null; if (on) { size(); const s = getSelection(); if (s) s.removeAllRanges(); }
-    box.querySelectorAll('button').forEach(b => { const a = (b.dataset.ptr === 'laser') === on; b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); kick();
+    box.querySelectorAll('button:not([data-ptr=paper])').forEach(b => { const a = (b.dataset.ptr === 'laser') === on; b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); kick();
   };
+  /* the slide-over paper for drawn notes: paper.js, loaded when first used and kept open from page to page */
+  const js = (t, a) => new Promise((ok, no) => { const e = Object.assign(document.createElement(t), a, {onload: ok, onerror: () => { e.remove(); no(new Error(a.src || a.href)); }}); document.head.append(e); });
+  let pl = null; const paper = quiet => (pl || (pl = (async () => { await js('link', {rel: 'stylesheet', href: 'paper.css'}); await js('script', {src: 'lib/freehand.js'}); await js('script', {src: 'paper.js'}); })().catch(e => { pl = null; throw e; }))).then(() => quiet ? PAPER.open(true) : PAPER.toggle()).catch(e => console.error(e));
+  window.NSPaper = paper; try { if (sessionStorage.getItem('ns:paper')) setTimeout(() => paper(true), 400); } catch (e) {}
   const mine = e => e.target instanceof Node && box.contains(e.target);
-  box.onclick = e => { const b = e.target.closest('[data-ptr]'); if (b) { set(b.dataset.ptr === 'laser'); b.blur(); } };
+  box.onclick = e => { const b = e.target.closest('[data-ptr]'); if (!b) return; b.blur(); if (b.dataset.ptr === 'paper') return paper(); set(b.dataset.ptr === 'laser'); };
   addEventListener('pointermove', e => {
     if (!held) return; if (!(e.buttons & 1)) return hold(false); /* let go outside the window */
     const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [], now = performance.now(), n = ev.length || 1; (ev.length ? ev : [e]).forEach((q, i) => { const l = pts[pts.length - 1]; if (!l || Math.hypot(q.clientX - l.x, q.clientY - l.y) > 1.5) pts.push({x: q.clientX, y: q.clientY, t: now - (n - 1 - i)}); });
@@ -196,7 +200,7 @@ if (!PEEKED) (() => {
   ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick', 'auxclick', 'contextmenu', 'dragstart', 'selectstart'].forEach(t => addEventListener(t, e => { if (on && !mine(e) && (e.isTrusted || t !== 'click')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || (e.target.matches && e.target.matches('input:not([type=range]):not([type=checkbox]), textarea, select, [contenteditable]'))) return;
-    if (e.key === 'l' || e.key === 'L') set(!on); else if (e.key === 'Escape' && on) { e.stopImmediatePropagation(); set(false); }
+    if (e.key === 'p' || e.key === 'P') { paper(); return; } if (e.key === 'l' || e.key === 'L') set(!on); else if (e.key === 'Escape' && on) { e.stopImmediatePropagation(); set(false); }
   }, true);
   addEventListener('resize', () => { if (on) { size(); kick(); } }); set(false);
 })();

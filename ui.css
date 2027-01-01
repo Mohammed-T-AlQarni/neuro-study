@@ -128,12 +128,14 @@ body.hastask main{padding-bottom:130px}.nav a.crs{font-weight:650}.nav a.crs:not
 @media(max-width:560px){.taskbar{flex-wrap:wrap;padding:12px 14px}.taskbar p{flex:1 0 calc(100% - 60px)}.taskbar .x2{order:2;margin-left:auto}}
 
 /* mouse or laser pointer switch */
-.ptr{position:fixed;z-index:96;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:none;gap:3px;padding:4px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);box-shadow:0 8px 28px rgba(0,0,0,.55)}
-.ptr button{width:40px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}.ptr button:hover{background:var(--s3);color:#fff}.ptr button.on{background:var(--sel);color:#fff}.ptr button.on[data-ptr=laser]{color:#ff6b6b}.ptr button:focus-visible{outline:2px solid var(--a);outline-offset:2px}.ptr svg{width:21px;height:21px}
+.ptr{position:fixed;z-index:96;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:3px;padding:4px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);box-shadow:0 8px 28px rgba(0,0,0,.55)}
+.ptr button{width:40px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}.ptr button:hover{background:var(--s3);color:#fff}.ptr button.on{background:var(--sel);color:#fff}.ptr button.on[data-ptr=laser]{color:#ff6b6b}.ptr button.on[data-ptr=paper]{color:var(--a)}.ptr button:focus-visible{outline:2px solid var(--a);outline-offset:2px}.ptr svg{width:21px;height:21px}
 .laserc{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}.laserc[hidden]{display:none}
 html.laser,html.laser *{cursor:default!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-user-drag:none!important}html.beam,html.beam *{cursor:none!important}html.laser .ptr,html.laser .ptr *{cursor:pointer!important}
-@media(any-pointer:fine){.ptr{display:flex}main{padding-bottom:84px}.stage2{padding-bottom:76px}}
-@media(any-pointer:fine) and (max-width:1010px){body:has(.taskbar) .ptr{bottom:calc(104px + env(safe-area-inset-bottom))}}
+main{padding-bottom:84px}.stage2{padding-bottom:76px}
+/* no mouse or pencil: only the paper button */
+@media not all and (any-pointer:fine){.ptr button:not([data-ptr=paper]){display:none}}
+@media(max-width:1010px){body:has(.taskbar) .ptr{bottom:calc(104px + env(safe-area-inset-bottom))}}
 @media(min-width:901px){aside:has(>.verdict){position:sticky;top:calc(var(--hh) + 18px);max-height:calc(100vh - var(--hh) - 36px);overflow:auto;border-radius:var(--r)}aside>.verdict{position:static}}
 /* EEG viewer (eeg.js) */
 .eeg{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;background:#050506}.eeg canvas{flex:1;min-height:0;width:100%;display:block;cursor:grab;touch-action:pan-y}.eeg canvas:active{cursor:grabbing}.ectl{order:-1;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}.ectl input{flex:1;min-width:50px;accent-color:var(--a)}.ectl .chip{flex:none;min-width:40px;padding-left:9px;padding-right:9px;white-space:nowrap;justify-content:center;text-align:center}@media(max-width:480px){.ectl{gap:5px;padding:8px 6px}.ectl .chip{min-width:35px;padding-left:7px;padding-right:7px}.ectl input{min-width:30px}}.ectl .chip.lit{background:var(--sel);border-color:var(--a);color:#fff}.ectl [hidden]{display:none}

@@ -55,9 +55,13 @@ function progress(v) {
 }
 
 /* ---------- progress file: move between devices ---------- */
-const KEYS = ['ns:course', 'ns:review', 'strokeloc:v1', 'pn:v1', 'epi:v1', 'an:v1', 'ns:lab', 'ns:osce', 'ns:y4'];
+const KEYS = ['ns:course', 'ns:review', 'strokeloc:v1', 'pn:v1', 'epi:v1', 'an:v1', 'ns:lab', 'ns:osce', 'ns:y4', 'ns:tut'];
+/* drawn notes of the slide-over paper (paper.js) travel in the same file */
+const paper = async (mode, f) => { const d = await new Promise((ok, no) => { const r = indexedDB.open('ns-paper', 1); r.onupgradeneeded = () => r.result.createObjectStore('notes', {keyPath: 'key'}); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); try { return await new Promise((ok, no) => { const t = d.transaction('notes', mode), r = f(t.objectStore('notes')); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); } finally { d.close(); } };
+const note = n => n && typeof n.key === 'string' && Array.isArray(n.pages) ? {key: n.key.slice(0, 120), title: String(n.title || 'Note').slice(0, 120), sub: String(n.sub || '').slice(0, 160), link: /^[a-z]+\.html(#[\w/.-]*)?$/.test(n.link || '') ? n.link : '', t: +n.t || 0, bg: n.bg === 'white' ? 'white' : 'dark', rule: ['lines', 'grid'].includes(n.rule) ? n.rule : 'plain', ...(n.named ? {named: 1} : {}), ...(n.kept ? {kept: 1} : {}), pages: n.pages.filter(Array.isArray).map(p => p.filter(s => s && Array.isArray(s.pts) && s.pts.every(Number.isFinite)).map(s => ({k: s.k === 'h' ? 'h' : 'p', c: String(s.c), w: +s.w || 5, ...(s.m ? {m: 1} : {}), ...(s.l ? {l: 1} : {}), pts: s.pts})))} : null;
 const exportP = async () => {
   const d = {app: 'neuro-study', v: 1, saved: new Date().toISOString(), data: {}}; KEYS.forEach(k => { const x = localStorage.getItem(k); if (x) d.data[k] = JSON.parse(x); });
+  try { const a = await paper('readonly', s => s.getAll()); if (a.length) d.notes = a; } catch (e) {}
   const name = `neuro-study-progress-${d.saved.slice(0, 10)}.json`, file = new File([JSON.stringify(d)], name, {type: 'application/json'}), touch = matchMedia('(pointer:coarse)').matches;
   try { if (touch && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'Neuro study progress'}); return 'Progress file shared.'; } } catch (e) { if (e.name === 'AbortError') return 'Cancelled.'; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return `Saved as ${name}.`;
@@ -71,6 +75,7 @@ const importP = async file => {
   let n = 0; for (const k of KEYS) { const b = d.data[k]; if (!b || typeof b !== 'object') continue; let a = null; try { a = JSON.parse(localStorage.getItem(k)); } catch (e) {} 
     let r; if (k === 'ns:review') r = joinCards(a, Array.isArray(b) ? b : []); else { if (k === 'ns:course' && b && !b.v) { const d = {}; for (const l in b.done || {}) { const [c, n] = l.split('/'); if (c === 'epi' && +n === 5) continue; d[c === 'epi' && +n > 5 ? `epi/${+n + 7}` : l] = b.done[l]; } b.done = d; b.v = 2; } /* files saved before the EEG unit grew */ r = join(a || {}, b); if (k === 'ns:course' && a) for (const l of Object.keys(b.done || {})) { const x = (a.done || {})[l], y = b.done[l]; if (x && y) r.done[l] = (y.n ? y.ok / y.n : -1) > (x.n ? x.ok / x.n : -1) ? y : x; } }
     localStorage.setItem(k, JSON.stringify(r)); n++; }
+  if (Array.isArray(d.notes)) try { const old = new Map((await paper('readonly', s => s.getAll())).map(x => [x.key, x.t])); const a = d.notes.map(note).filter(x => x && !(old.get(x.key) >= x.t)); if (a.length) await paper('readwrite', s => { a.forEach(x => s.put(x)); }); n += d.notes.length; } catch (e) { console.error(e); }
   return n ? 'ok' : 'That file holds no progress.';
 };
 
