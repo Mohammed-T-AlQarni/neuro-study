@@ -11,4 +11,6 @@
 - **Spike lab**: Hodgkin and Huxley 1952, standard parameters, step 0.01 ms.
 - **Synapse lab**: one leaky cell, 15 ms, rest -70, border -55 mV. Sizes were chosen to show the rule.
 
+- **Dose lab**: one compartment with uptake; phenytoin with removal that fills up (450 mg a day, 5 mg/L, 45 L).
+
 Text: written new. Checked against the OpenStax book and the papers listed in each lecture.

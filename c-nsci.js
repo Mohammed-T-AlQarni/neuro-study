@@ -207,3 +207,207 @@ Half of psychiatry and neurology works here:
   {q: 'A farmer has small pupils, wet lungs and twitching muscles. What is too active?', o: ['Acetylcholine', 'Dopamine', 'GABA', 'Serotonin'], a: 'Acetylcholine', w: 'Organophosphates block its enzyme.'}],
  r: [['OpenStax 2.1: Neural communication', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/2-1-neural-communication'], ['OpenStax 3.1: General neurochemistry principles', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/3-1-general-neurochemistry-principles'], ['Del Castillo and Katz. Quantal components of the end-plate potential. J Physiol 1954', 'https://doi.org/10.1113/jphysiol.1954.sp005129']]}
 ]});
+window.COURSES.nsci.units.push({n: 'Brain chemistry', d: 'Two fast transmitters carry the news. A handful of slow ones set the mood of the whole brain.', l: [
+{t: 'Glutamate and GABA: go and stop', m: 10, g: ['Compare AMPA, NMDA and metabotropic receptors', 'Explain why GABA calms', 'Use the balance to explain seizures and drugs'],
+ s: [
+  {h: 'Two amino acids do most of the work', v: {f: 'nb-glucycle', cap: 'Glutamate goes from neuron to astrocyte and back as glutamine.'}, p: `About four of five neurons of the cortex use **glutamate**, and nearly all others **GABA**. The famous ones, dopamine and serotonin, are made by less than one cell in ten thousand.
+
+Glutamate is cheap. Food and sugar give it. But outside the cells it is **poison**, so it must go fast. **Astrocytes** take it up, turn it into harmless **glutamine**, and hand it back.
+
+GABA is made from glutamate in **one** step, by the enzyme **GAD**. The accelerator is the raw material of the brake. The enzyme needs **vitamin B6**. So isoniazid, which uses up B6, can cause seizures. The treatment is pyridoxine.`, q: {q: 'A man took many isoniazid tablets and seizes on and on. Which treatment goes to the cause?', o: ['Pyridoxine (vitamin B6)', 'Thiamine (vitamin B1)', 'Folic acid (vitamin B9)', 'Phenytoin only'], a: 'Pyridoxine (vitamin B6)', w: 'Without B6 the brain cannot make GABA. Benzodiazepines then have little to work with.'}},
+  {h: 'Three ears for glutamate', v: {f: 'nb-glurec', cap: 'AMPA, NMDA and the metabotropic glutamate receptors.'}, p: `| Receptor | Lets in | Role |
+| **AMPA** | Sodium | The fast answer, a few ms |
+| **NMDA** | Sodium and **calcium** | Learning, slow answer |
+| **mGluR** | Nothing, G protein | Fine tuning |
+
+The NMDA receptor is special. A **magnesium** ion sits in its pore like a cork. It leaves only when the cell is already lifted. So the channel needs **two** things at once: glutamate **and** a lifted voltage. It is the detector for "both together", and its calcium starts learning.
+
+It also needs a helper, glycine or D-serine.`, q: {q: 'Why does an NMDA receptor stay closed in a resting cell, even with glutamate?', o: ['Magnesium blocks the pore', 'Calcium is missing outside', 'Glutamate cannot bind to it', 'The receptor is inside the cell'], a: 'Magnesium blocks the pore', w: 'AMPA receptors must first lift the voltage. Then the cork comes out.'}},
+  {h: 'GABA: why it calms', v: {f: 'nb-gabarec', cap: 'GABA-A is a chloride channel. GABA-B works through a G protein and potassium.'}, p: `- **GABA-A**: a chloride channel. Fast.
+- **GABA-B**: a G protein. Opens potassium channels and closes calcium channels. Slow. **Baclofen** acts here and relaxes stiff muscles.
+- In the cord and the brainstem **glycine** does the same job as GABA. **Strychnine** blocks it: every touch causes a cramp.
+
+GABA-A has many landing places for drugs: benzodiazepines, barbiturates, alcohol, propofol, steroids. They do not do the same:
+- **Benzodiazepines** need GABA. They make the channel open **more often**.
+- **Barbiturates** in a high dose open it **without** GABA. This is why they kill more easily.
+
+In the unborn and the newborn chloride is high inside the cell, and GABA can **excite**. This is one reason why newborn seizures answer poorly to phenobarbital.`, tool: {n: 'Try it: the young neuron', d: 'See where chloride lies before birth.', h: 'lab.html#nsci/volt/baby'}, q: {q: 'Why are barbiturates more dangerous than benzodiazepines?', o: ['They open the channel without GABA', 'They block the sodium channel fully', 'They cannot enter the brain at all', 'They destroy the GABA-A receptor'], a: 'They open the channel without GABA', w: 'Benzodiazepines only help the GABA that is there, so their effect has a ceiling. With alcohol or opioids also they can kill.'}},
+  {h: 'The balance', v: {eeg: 'szl', t: 20, win: 12, cap: 'A real seizure. Excitation has escaped its brake.'}, p: `Each pull on the accelerator calls for the brake. Cells of both kinds rise and fall together within milliseconds. This **balance** keeps the cortex awake and not in flames.
+
+- **Too much go**: seizure, and dying cells. In stroke the pump stops, glutamate pours out, NMDA channels let calcium in, and calcium kills. This is **excitotoxicity**.
+- **Too much stop**: sleepiness, slow breathing, coma.
+
+Blocking glutamate after stroke saved animals. In people **all** large trials failed: too late, or the side effects were too strong. A good lesson about going from mouse to man.
+
+Two drugs that act here: **memantine**, a weak NMDA blocker in Alzheimer disease, and **perampanel**, an AMPA blocker in epilepsy.`, q: {q: 'What kills neurons in excitotoxicity?', o: ['Too much calcium inside', 'Too little sodium outside', 'Too much GABA outside', 'Too little magnesium inside'], a: 'Too much calcium inside', w: 'It starts enzymes that cut the cell from within.'}},
+  {h: 'In the clinic', v: {f: 'nb-gaba', cap: 'The life of GABA. Vigabatrin blocks the enzyme that breaks it down, GABA-T.'}, p: `| Drug or disease | Acts on |
+| Diazepam, midazolam | GABA-A, more often open |
+| Vigabatrin | Enzyme that breaks down GABA |
+| Tiagabine | GABA transporter |
+| Baclofen | GABA-B |
+| Ketamine | NMDA, blocks the pore |
+| Anti-NMDA encephalitis | NMDA receptors are taken away |
+| Stiff person syndrome | Antibodies against GAD |
+
+! In status epilepticus give the benzodiazepine **early and in full dose**. During a long seizure GABA-A receptors are pulled inside the cell, and after some 10 to 30 minutes the drug finds fewer of them.`}],
+ k: ['Glutamate is the accelerator, GABA the brake, and GABA is made from glutamate with vitamin B6.', 'NMDA needs glutamate and a lifted voltage. It lets calcium in.', 'Benzodiazepines need GABA; barbiturates do not.', 'Too much glutamate kills by calcium. Trials against it in stroke failed.'],
+ x: [{q: 'Why does a benzodiazepine work worse after 30 minutes of seizure?', o: ['GABA-A receptors move inside the cell', 'The liver breaks it down much faster', 'All the glutamate has been used up', 'The blood-brain barrier has closed'], a: 'GABA-A receptors move inside the cell', w: 'So time is the most important factor in status epilepticus.'},
+  {q: 'Which receptor does baclofen use?', o: ['GABA-B', 'GABA-A', 'NMDA', 'Glycine'], a: 'GABA-B', w: 'Never stop it suddenly, above all not from a pump: fever, stiffness and seizures can follow.'},
+  {q: 'Who cleans up glutamate after release?', o: ['Astrocytes', 'Red blood cells', 'Microglia only', 'The pituitary gland'], a: 'Astrocytes', w: 'They have the strongest transporters and send it back as glutamine.'}],
+ r: [['OpenStax 3.2: Neurotransmitters made from amino acids', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/3-2-neurotransmitters-made-from-amino-acids'], ['Ikonomidou and Turski. Why did NMDA receptor antagonists fail clinical trials for stroke? Lancet Neurol 2002', 'https://doi.org/10.1016/S1474-4422(02)00164-3'], ['Naylor et al. Trafficking of GABA-A receptors during status epilepticus. J Neurosci 2005', 'https://doi.org/10.1523/JNEUROSCI.4944-04.2005']]},
+
+{t: 'The modulators: small nuclei, whole brain', m: 11, g: ['Place the five systems', 'Say what each one tells the brain', 'Link each system to a disease and a drug'],
+ s: [
+  {h: 'A few cells speak to all', v: {f: 'nb-na', cap: 'The locus coeruleus, a tiny blue spot in the pons, reaches nearly the whole brain.'}, p: `Glutamate and GABA carry **what**. The modulators carry **how**: how awake, how eager, how careful.
+
+Their plan is always the same: a **small nucleus**, axons with countless branches, release into the space around, slow receptors. The locus coeruleus has only some tens of thousands of cells on each side, and it speaks to the whole cortex.
+
+| Transmitter | Comes from |
+| **Dopamine** | Substantia nigra, ventral tegmental area |
+| **Noradrenaline** | Locus coeruleus |
+| **Serotonin** | Raphe nuclei |
+| **Acetylcholine** | Basal forebrain, pons |
+| **Histamine** | Tuberomammillary nucleus |
+
+Real maps of them are in the Consciousness course: [[open the maps::lab.html#consc/maps/nat]].`, q: {q: 'What is typical of a modulator system?', o: ['Few cells with very wide branches', 'Many cells with very short axons', 'One fast channel in one small area', 'Cells that lie only in the cortex'], a: 'Few cells with very wide branches', w: 'So one small lesion can change the tone of the whole brain.'}},
+  {h: 'Dopamine: is it worth it?', v: {f: 'nb-da', cap: 'Dopamine pathways from the midbrain to the striatum and the cortex.'}, p: `Dopamine is not "the pleasure molecule". It says: **this is worth an effort**, and **this was better than I thought**. More in the lecture on reward.
+
+Three paths:
+1. **Nigra to striatum**: starts movement. Lost in **Parkinson disease**.
+2. **Tegmentum to accumbens**: wanting, learning from reward.
+3. **Tegmentum to frontal cortex**: working memory. Too little and too much are both bad.
+
+Two families of receptors: **D1** excites its cell, **D2** calms it. All medicines against psychosis block D2, and this explains their price: stiffness, restlessness, high prolactin.
+
+! Vomiting in Parkinson disease: **no metoclopramide**. It blocks D2 in the brain. Domperidone hardly enters the brain, but check the ECG.`, q: {q: 'Why can haloperidol cause a picture like Parkinson disease?', o: ['It blocks D2 in the striatum', 'It kills the cells of the nigra', 'It opens the sodium channels', 'It blocks the release of GABA'], a: 'It blocks D2 in the striatum', w: 'It is reversible in most cases when the drug is stopped, though this can take months.'}},
+  {h: 'Noradrenaline and serotonin', v: {f: 'nb-ser', cap: 'The raphe nuclei along the midline of the brainstem.'}, p: `**Noradrenaline**: "attention, something matters". The cells fire most in alert waking, less in light sleep, and are silent in **REM** sleep. A burst helps you switch to what is new. Too much is fear. Used in **ADHD** drugs, and blocked by propranolol in tremor and stage fright.
+
+**Serotonin**: harder to put into one word. It takes part in mood, patience, sleep, appetite, pain and the gut. More than **90%** of it is in the **gut**. At least 14 receptors, so no simple story.
+
+Is depression a lack of serotonin? SSRIs help many people. But a large review in 2022 found **no clear evidence** of low serotonin in depression. That a drug works by a path does not prove that the path was the cause. Aspirin helps headache, and headache is not a lack of aspirin.`, q: {q: 'SSRIs help in depression. What follows for the cause?', o: ['Nothing certain about the cause', 'Depression is a lack of serotonin', 'Depression is an excess of serotonin', 'Serotonin has no role in the brain'], a: 'Nothing certain about the cause', w: 'The way a treatment works and the cause of a disease are two questions.'}},
+  {h: 'Acetylcholine and histamine', v: {f: 'nb-ach', cap: 'Acetylcholine from the basal forebrain to the cortex and the hippocampus.'}, p: `**Acetylcholine**: "look closely and learn". From the **basal forebrain** to cortex and hippocampus, from the **pons** to the thalamus. High in waking **and** in REM sleep. The cells die early in **Alzheimer** disease and even more in **Lewy body** dementia. Donepezil slows the breakdown of what is left.
+
+**Histamine**: "stay awake". Old allergy tablets such as diphenhydramine enter the brain and make you sleepy.
+
+! Many harmless-looking drugs **block acetylcholine**: old antihistamines, bladder tablets, amitriptyline. In an old person the result is confusion, dry mouth, full bladder and a fast pulse. Look at the drug list before you order a scan.`, q: {q: 'A woman of 84 is confused since she takes a tablet for her bladder. What is blocked?', o: ['Acetylcholine', 'Glutamate', 'Glycine', 'Dopamine'], a: 'Acetylcholine', w: 'Oxybutynin is a typical example. Stopping it may be the whole treatment.'}},
+  {h: 'One table to keep', v: {f: 'nb-hist', cap: 'Histamine from the hypothalamus reaches the whole brain.'}, p: `| System | Too little | Too much |
+| **Dopamine** | Parkinson, no drive | Psychosis, gambling |
+| **Noradrenaline** | Sleepy, inattentive | Fear, tremor |
+| **Serotonin** | Irritable, poor sleep (simplified) | Serotonin syndrome |
+| **Acetylcholine** | Confusion, dry | Wet, slow pulse, cramps |
+| **Histamine** | Sleepy | Awake, itching |
+
+! **Serotonin syndrome** comes within hours after a new serotonin drug or a combination (SSRI with tramadol, linezolid, MAO inhibitors): restless, sweating, fever, and above all **clonus** and brisk reflexes in the legs. Stop the drugs, cool, benzodiazepine. In neuroleptic malignant syndrome the patient is **stiff as lead** and slow, and it comes over days.`}],
+ k: ['Small nuclei, wide branches, slow receptors: they set how the brain works, not what it says.', 'Dopamine: worth the effort. Noradrenaline: attention. Acetylcholine: look and learn. Histamine: awake.', 'An effect of a drug does not prove the cause of the disease.', 'Look at the drug list: blocked acetylcholine confuses, blocked dopamine stiffens.'],
+ x: [{q: 'Which system is silent in REM sleep?', o: ['Noradrenaline', 'Acetylcholine', 'Glutamate', 'GABA'], a: 'Noradrenaline', w: 'Serotonin is nearly silent as well, while acetylcholine is high.'},
+  {q: 'Fever, sweating, clonus in the legs, two hours after tramadol was added to an SSRI. What is it?', o: ['Serotonin syndrome', 'Neuroleptic malignant syndrome', 'Myasthenic crisis', 'Meningitis by a virus'], a: 'Serotonin syndrome', w: 'The speed and the clonus point to it. Infection must still be considered.'},
+  {q: 'Which cells are lost early in Alzheimer and Lewy body disease?', o: ['Basal forebrain, acetylcholine', 'Raphe nuclei, glycine', 'Tuberomammillary, dopamine', 'Retina, histamine'], a: 'Basal forebrain, acetylcholine', w: 'This is the reason for cholinesterase inhibitors.'}],
+ r: [['OpenStax 3.2: Neurotransmitters made from amino acids', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/3-2-neurotransmitters-made-from-amino-acids'], ['Moncrieff et al. The serotonin theory of depression: a systematic umbrella review. Mol Psychiatry 2022', 'https://doi.org/10.1038/s41380-022-01661-0'], ['Hansen et al. Receptor maps of the human brain. Nat Neurosci 2022', 'https://doi.org/10.1038/s41593-022-01186-3']]},
+
+{t: 'Peptides and hormones in the brain', m: 9, g: ['Compare small transmitters and peptides', 'Follow the stress axis', 'Judge claims about oxytocin'],
+ s: [
+  {h: 'Small and fast, large and slow', v: {f: 'nb-pept', cap: 'A peptide is made in the cell body and travels down the axon before it is released.'}, p: `| | Small transmitter | Peptide |
+| **Made** | In the ending | In the cell body, from a gene |
+| **Stored** | Small vesicles, near | Large vesicles, far |
+| **Released by** | One spike | A burst of spikes |
+| **After use** | Taken back | Cut up, new ones must travel |
+
+Many neurons have **both**. With single spikes they release glutamate or GABA. Only when they fire hard, the peptide is added. So a peptide is often a mark for "this is serious".
+
+There are more than a hundred. Names to know: **endorphin** and **enkephalin** (pain), **orexin** (wake, its loss is narcolepsy), **CGRP** (migraine), **substance P** (pain), **NPY** (hunger).`, q: {q: 'When is a peptide released?', o: ['When the cell fires in bursts', 'With each single weak spike', 'Only when the cell is resting', 'Only after the cell has died'], a: 'When the cell fires in bursts', w: 'The large vesicles lie farther from the membrane and need more calcium.'}},
+  {h: 'The brain as a gland', v: {f: 'nb-oxy', cap: 'Oxytocin goes into the blood by the posterior pituitary and is also released inside the brain.'}, p: `The **hypothalamus** turns spikes into hormones, by two roads:
+
+- **Posterior pituitary**: axons end at the blood vessels and release **oxytocin** and **vasopressin** directly.
+- **Anterior pituitary**: small hormones travel in a private blood vessel and order the gland to release its own: ACTH, TSH, LH, FSH, growth hormone, prolactin. Dopamine is the **brake** on prolactin.
+
+! After an injury, an operation near the pituitary or with a mass there: large amounts of thin urine and thirst mean **missing vasopressin** (central diabetes insipidus). The opposite, too much vasopressin (SIADH), gives a **low sodium** and confusion or seizures.`, q: {q: 'After pituitary surgery a patient passes 8 litres of pale urine. Which hormone is missing?', o: ['Vasopressin', 'Oxytocin', 'Prolactin', 'Cortisol'], a: 'Vasopressin', w: 'The kidney cannot keep water. Watch the sodium closely.'}},
+  {h: 'The stress axis', v: {f: 'nb-hpa', cap: 'Hypothalamus, pituitary, adrenal gland, and the way back that switches it off.'}, p: `Danger starts two answers:
+1. **Seconds**: the sympathetic system and adrenaline.
+2. **Minutes**: the **HPA axis**. CRH from the hypothalamus, ACTH from the pituitary, **cortisol** from the adrenal gland.
+
+Cortisol gives sugar and damps inflammation. Then it goes back to the brain, above all to the **hippocampus**, and says: enough. A loop that turns itself off.
+
+Cortisol has a daily rhythm: highest about the time you wake, lowest around midnight.
+
+! A patient who took steroids for weeks has a **sleeping** axis. Stop them suddenly, or add an infection or an operation, and he may collapse with low pressure and low sugar. Ask about steroids, also creams and injections. If in doubt give hydrocortisone.`, q: {q: 'Why must long steroid treatment end slowly?', o: ['The own axis has been switched off', 'The drug stays in the fat for years', 'The kidney cannot remove the drug', 'The pituitary has been destroyed'], a: 'The own axis has been switched off', w: 'Feedback has told the hypothalamus and pituitary to be quiet. They need time to wake.'}},
+  {h: 'Hormones that change genes', v: {f: 'nb-gr', cap: 'Cortisol enters the cell, binds its receptor, goes to the nucleus and changes which genes are read.'}, p: `Steroid hormones pass through the membrane. Their receptor is **inside**. The pair goes to the nucleus and changes which genes are read. So the effect comes after hours and stays for days.
+
+- **Cortisol**: a little sharpens memory, much for long harms the hippocampus. High-dose steroids can cause euphoria, sleeplessness, psychosis.
+- **Oestrogen**: raises excitability. Some women with epilepsy have more seizures around the period (**catamenial** epilepsy). Progesterone calms, through a product that acts on GABA-A.
+- **Thyroid hormone**: without it in the first months the brain does not develop normally. This is why every newborn is tested.`, q: {q: 'A drug acts through a receptor in the nucleus. When do you expect the main effect?', o: ['After hours to days', 'After one millisecond', 'After one second', 'Never in the brain'], a: 'After hours to days', w: 'New proteins must be made.'}},
+  {h: 'The love hormone? Be careful', v: {lab: 'consc/maps/nets', s: 12, v: 1, cap: 'Side view of the brain. A nasal spray must get from the nose to deep places, and how much arrives is uncertain.'}, p: `Oxytocin starts **labour**, lets **milk** flow, and in voles helps form pairs. In people a nasal spray was said to raise trust. The first study, in 2005, was famous. Larger repeats did **not** find the effect.
+
+Three reasons for care:
+- Little of a nasal spray may reach the brain.
+- Many early studies were small.
+- In some studies it raised closeness to one's **own** group and not to others.
+
+In autism a large trial in 2021 with children and teenagers, 290 people over 24 weeks, found **no benefit** on social behaviour.
+
+The lesson is for all brain chemistry: **one molecule, one feeling** is nearly always wrong.`, q: {q: 'What did the large trial of oxytocin spray in autism show?', o: ['No clear benefit', 'A cure in most children', 'Better language only', 'A strong harm'], a: 'No clear benefit', w: 'Animal results and small studies had raised high hopes.'}}],
+ k: ['Peptides need bursts, act slowly, and ride together with small transmitters.', 'Posterior pituitary: vasopressin and oxytocin. Anterior pituitary: ordered by the hypothalamus.', 'Cortisol switches itself off through the brain. Never stop long steroids suddenly.', 'One molecule, one feeling is nearly always wrong.'],
+ x: [{q: 'Which peptide is missing in narcolepsy with cataplexy?', o: ['Orexin', 'CGRP', 'Endorphin', 'Substance P'], a: 'Orexin', w: 'The cells in the lateral hypothalamus are lost.'},
+  {q: 'Sodium 118 and confusion in a woman with a lung tumour. Likely too much', o: ['vasopressin', 'oxytocin', 'dopamine', 'orexin'], a: 'vasopressin', w: 'SIADH. Correct slowly, because too fast a rise can damage the pons.'},
+  {q: 'What turns the stress axis off?', o: ['Cortisol acting back on the brain', 'Adrenaline acting on the muscle', 'Insulin acting on the liver', 'Glutamate acting on the gland'], a: 'Cortisol acting back on the brain', w: 'Negative feedback at the hippocampus, hypothalamus and pituitary.'}],
+ r: [['OpenStax 12.2: Neural mechanisms and circuitry of the stress response', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/12-2-neural-mechanisms-and-circuitry-of-the-stress-response'], ['Sikich et al. Intranasal oxytocin in children and adolescents with autism. N Engl J Med 2021', 'https://doi.org/10.1056/NEJMoa2103583'], ['Declerck et al. A registered replication study on oxytocin and trust. Nat Hum Behav 2020', 'https://doi.org/10.1038/s41562-020-0878-x']]},
+
+{t: 'How drugs change the brain', m: 10, g: ['Say why a drug does or does not reach the brain', 'Read a concentration curve', 'Explain agonist, partial agonist, antagonist, tolerance'],
+ s: [
+  {h: 'Getting in', v: {f: 'nb-bbb', cap: 'The wall of the brain vessels: tight junctions, and the feet of astrocytes around it.'}, p: `The vessels of the brain have cells joined without gaps: the **blood-brain barrier**. Passes easily:
+
+- **small**, **fat-soluble**, **without charge**: oxygen, alcohol, nicotine, anaesthetics.
+
+Does not pass: proteins, charged and large molecules, most antibodies. And pumps such as **P-glycoprotein** throw many drugs out again.
+
+Tricks:
+- Use a **carrier**: dopamine cannot enter, **levodopa** can, through a gate for amino acids. Carbidopa stays outside and protects it from being used up in the body.
+- Go **around**: into the CSF by lumbar puncture, as with nusinersen.
+- **Inflammation** opens the barrier. So penicillin works in meningitis and hardly enters a healthy brain.`, q: {q: 'Why is levodopa given and not dopamine?', o: ['Dopamine cannot cross the barrier', 'Dopamine would act far too slowly', 'Levodopa is the stronger transmitter', 'Levodopa blocks the breakdown of GABA'], a: 'Dopamine cannot cross the barrier', w: 'Levodopa uses the carrier for large amino acids. A meal rich in protein competes for it.'}},
+  {h: 'Up, down, and the window', v: {f: 'nb-plasma', cap: 'Three doses of one drug: too much, right, too little.'}, p: `Three numbers describe most drugs:
+
+- **Half-life**: the time in which the level falls by half.
+- **Steady state**: reached after about **five half-lives**, with equal doses. So do not judge a new dose too early.
+- **Window**: between "does nothing" and "does harm".
+
+Need it now? Give a **loading dose**. That is why status epilepticus gets a large first dose.
+
+Most drugs behave simply: double dose, double level. **Phenytoin does not.** Its enzyme is nearly full at normal doses. A **small** step up can double the level. Signs: nystagmus, ataxia, then sleepiness.`, tool: {n: 'Try it: the dose lab', d: 'Raise phenytoin from 300 to 400 mg and watch.', h: 'lab.html#nsci/dose/phen'}, q: {q: 'A drug has a half-life of 24 hours. When do you check the level after a change of dose?', o: ['After about 5 days', 'After about 5 hours', 'After about 5 weeks', 'On the same evening'], a: 'After about 5 days', w: 'Five half-lives bring you close to the steady state.'}},
+  {h: 'Key, half key, broken key', v: {f: 'nb-lig', cap: 'Partial agonist, agonist, antagonist and inverse agonist at the same receptor.'}, p: `| Type | Does | Example |
+| **Agonist** | Opens fully | Morphine |
+| **Partial agonist** | Opens a little, also blocks others | Aripiprazole, buprenorphine |
+| **Antagonist** | Sits there, does nothing itself | Naloxone, haloperidol |
+| **Allosteric** | Binds elsewhere, helps the real key | Benzodiazepines |
+
+A **partial** agonist is a stabiliser. Where there is much transmitter it lowers the effect, where there is little it raises it.
+
+! Opioid poisoning: pinpoint pupils, slow breathing, coma. **Naloxone** throws morphine off the receptor. But it lasts about an hour, and many opioids last longer. Watch the patient, he can stop breathing again.`, q: {q: 'A patient wakes after naloxone. Why must he stay?', o: ['Naloxone wears off before the opioid', 'Naloxone damages the liver badly', 'Naloxone makes him addicted at once', 'The opioid turns into another drug'], a: 'Naloxone wears off before the opioid', w: 'The antagonist leaves, the opioid is still there.'}},
+  {h: 'Where in the synapse', v: {f: 'nb-sites', cap: 'Eight places where a drug can act on one synapse.'}, p: `One synapse, many targets:
+
+1. **Making**: carbidopa, levodopa.
+2. **Packing**: tetrabenazine empties vesicles of dopamine. Used in chorea.
+3. **Release**: levetiracetam binds the vesicle protein SV2A. Botulinum.
+4. **Receptor**: see above.
+5. **Taking back**: SSRI, cocaine, methylphenidate.
+6. **Breaking down**: MAO-B blockers (rasagiline), donepezil.
+
+Ask for each new drug: **which place, which transmitter, which region?** Then you can guess effects and side effects without learning lists.
+
+And remember the placebo: in many trials for depression and pain the placebo group improves clearly as well. In Parkinson disease a placebo can release **real dopamine** in the striatum, as PET showed.`, q: {q: 'Tetrabenazine empties vesicles of dopamine. Which side effect fits?', o: ['Slowness and low mood', 'Chorea and high drive', 'Seizures and fever', 'Loss of smell'], a: 'Slowness and low mood', w: 'It treats chorea and can cause parkinsonism and depression. Ask about suicidal thoughts.'}},
+  {h: 'The brain answers back', v: {f: 'nb-tol', cap: 'Tolerance: after repeated use more drug is needed for the same effect.'}, p: `A cell that is pushed pushes back.
+
+- **Tolerance**: fewer receptors, weaker coupling. The same dose does less. Not for all effects: with opioids, tolerance to **constipation** hardly comes.
+- **Withdrawal**: the drug is gone, the counter-push is still there. So you see the **opposite** of the drug.
+
+| Stopped | Seen |
+| Alcohol, benzodiazepines | Tremor, seizures, delirium |
+| Opioids | Pain, diarrhoea, wide pupils |
+| Baclofen | Cramps, fever |
+| Antidepressants | Dizzy, electric shocks |
+
+! Alcohol withdrawal can **kill**: seizures after 6 to 48 hours, delirium after 2 to 4 days. Benzodiazepine, and **thiamine before glucose**. A drug for the brain is stopped slowly unless there is a strong reason.`}],
+ k: ['Small, fat-soluble and uncharged gets in. Levodopa uses a carrier.', 'Steady state after five half-lives. Phenytoin rises out of proportion.', 'Full, partial, blocker, helper: four ways to act on one receptor.', 'Withdrawal looks like the opposite of the drug.'],
+ x: [{q: 'Phenytoin 300 mg gives a level of 10. With 400 mg you find 32 and the patient staggers. Why?', o: ['The enzyme is full', 'The kidney has failed', 'The tablets were mixed up', 'The barrier has opened'], a: 'The enzyme is full', w: 'Above this point the level climbs steeply with small steps.'},
+  {q: 'Which drug class helps GABA but does not replace it?', o: ['Benzodiazepines', 'Opioids', 'SSRIs', 'MAO-B blockers'], a: 'Benzodiazepines', w: 'They bind at another place of the GABA-A receptor.'},
+  {q: 'A man sees insects and shakes on his third day in hospital. What did you forget to ask?', o: ['Alcohol', 'Travel', 'Family history', 'Vaccination'], a: 'Alcohol', w: 'Delirium tremens typically starts two to four days after the last drink.'}],
+ r: [['OpenStax 14.1: Basic principles of pharmacology', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/14-1-basic-principles-of-pharmacology'], ['de la Fuente-Fernandez et al. Expectation and dopamine release: the placebo effect in Parkinson disease. Science 2001', 'https://doi.org/10.1126/science.1060937']]}
+]});

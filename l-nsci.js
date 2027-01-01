@@ -82,10 +82,27 @@ function syn(app, id, h) {
   app.querySelectorAll('input').forEach(i => { i.oninput = () => { on(app, 'p', ''); paint(); }; }); app.querySelectorAll('[data-d]').forEach(b => { b.onclick = () => { drug = b.dataset.d; on(app, 'd', drug); on(app, 'p', ''); paint(); }; }); app.querySelectorAll('[data-p]').forEach(b => { b.onclick = () => set(b.dataset.p); }); again(app, paint); set(id);
 }
 
+/* ---------- dose lab: one box that fills and empties ---------- */
+const DP = [
+  ['std', 'A simple drug', {d: 200, e: 12, h: 24, l: 0}, {lo: 8, hi: 20, V: 40}, 'The level climbs for about five half-lives and then stays in a band. Give the same dose twice as often and watch the band rise.'],
+  ['load', 'With a loading dose', {d: 200, e: 12, h: 24, l: 500}, {lo: 8, hi: 20, V: 40}, 'A large first dose brings you into the window at once. The later doses only keep you there.'],
+  ['phen', 'Phenytoin', {d: 300, e: 24, h: 0, l: 0}, {lo: 10, hi: 20, V: 45, mm: 1}, 'The enzyme is nearly full. Go from 300 to 350 and to 400 mg: the level does not rise by a third, it runs away. There is no fixed half-life.'],
+  ['ldopa', 'Short-lived drug, late disease', {d: 200, e: 5, h: 1.5, l: 0}, {lo: 1.2, hi: 2.4, V: 65}, 'This is the trouble of late Parkinson disease. Levodopa lasts about 90 minutes. Below the band: stiff. Above it: too much movement. Make the gaps shorter and the doses smaller.']];
+function dose(app, id, h) {
+  const $ = s => app.querySelector(s), v = k => +$('#' + k).value; let C = DP[0][3];
+  app.innerHTML = `${h.head()}<div class="wv"><div class="wvl">${chips(DP.map(p => [p[0], p[1]]), 'p')}</div><div class="wvm nm"><canvas role="img" aria-label="Level of the drug in the blood"></canvas><p class="nr"></p><p class="nx"></p><div class="ng"><div>${sl('d', 'Each dose', 25, 600, 25, 200, ' mg')}${sl('e', 'Every', 1, 24, 1, 12, ' hours')}</div><div id="hl">${sl('h', 'Half-life', 1, 72, .5, 24, ' hours')}${sl('l', 'Extra first dose', 0, 1500, 50, 0, ' mg')}</div></div><p class="src">A model for learning, never for dosing a patient. One compartment, quick uptake. Phenytoin: removal that fills up (largest rate 450 mg a day, half rate at 5 mg/L, volume 45 L), average textbook values; people differ widely, and low albumin changes the reading.</p></div></div>`;
+  const paint = () => { app.querySelectorAll('input').forEach(i => { $('#' + i.id + 'v').textContent = i.value + i.dataset.u; }); const D = v('d'), E = v('e'), HL = v('h'), L = v('l'), days = C.mm ? 21 : HL < 4 ? 1 : Math.max(4, Math.min(16, Math.ceil(HL * 6 / 24))), T = days * 24, dt = T / 2400, ka = C.mm ? .12 : HL < 4 ? 2.5 : .8, P = []; let g = L, c = 0, nx = 0; for (let t = 0; t <= T; t += dt) { if (t >= nx - 1e-9) { g += D; nx += E; } const up = g * (1 - Math.exp(-ka * dt)); g -= up; c += up / C.V; c -= C.mm ? 450 / 24 / C.V * c / (5 + c) * dt : c * (1 - Math.exp(-Math.LN2 / HL * dt)); P.push([t / (days > 1 ? 24 : 1), c]); }
+    const end = P.slice(-Math.max(2, Math.round(E / dt))), mx = Math.max(...end.map(p => p[1])), mn = Math.min(...end.map(p => p[1])), top = Math.max(C.hi * 1.5, ...P.map(p => p[1])) * 1.05, xe = days > 1 ? days : 24, st = days > 1 ? Math.ceil(days / 7) : 4, xt = []; for (let x = 0; x <= xe; x += st) xt.push(x); plot($('canvas'), tall(240, 300), {x0: 0, x1: xe, y0: 0, y1: top, xt, yt: [0, C.lo, C.hi], ux: days > 1 ? 'days' : 'h', uy: 'mg/L', hl: [[C.hi, 'harm above', '#ff9a8f'], [C.lo, 'no effect below', MU]], lines: [[P, GR, 2]]});
+    const ok = mn >= C.lo && mx <= C.hi; $('.nr').innerHTML = `At the end: between <b>${mn.toFixed(1)}</b> and <b>${mx.toFixed(1)}</b> mg/L. ${ok ? 'Inside the window.' : mx > C.hi && mn < C.lo ? 'Too high and too low in turn.' : mx > C.hi ? 'Too high.' : 'Too low for part of the time.'}`; };
+  const set = k => { const p = DP.find(q => q[0] === k) || DP[0]; C = p[3]; for (const q in p[2]) $('#' + q).value = p[2][q]; $('#h').disabled = !!C.mm; $('#h').style.display = C.mm ? 'none' : ''; $('label[for=h]').style.display = C.mm ? 'none' : ''; on(app, 'p', p[0]); $('.nx').textContent = p[4]; paint(); };
+  app.querySelectorAll('input').forEach(i => { i.oninput = paint; }); app.querySelectorAll('[data-p]').forEach(b => { b.onclick = () => set(b.dataset.p); }); again(app, paint); set(id);
+}
+
 const it = (A, t, s) => A.map(p => ({id: p[0], n: p[1], w: p[t].replace(/\*\*/g, ''), src: s}));
 (window.LAB = window.LAB || {}).nsci = {n: 'Neuroscience', short: 'Neuroscience', tools: {
 volt: {type: 'custom', t: 'Voltage lab', d: 'Why is a cell negative inside? Change the salts and the channels and watch the voltage follow.', render: volt, items: it(VP, 3, 'Nernst and Goldman equations')},
 spike: {type: 'custom', t: 'Spike lab', d: 'Send current into a model of a nerve fibre. Block its channels and see what is left of the spike.', render: spike, items: it(SP, 3, 'Hodgkin and Huxley model, 1952')},
 cells: {type: 'custom', t: 'Real neurons', d: 'Three living neurons, each with a glass pipette inside. Push current into them and count the spikes.', render: cells, items: [['reg', 'Slow, regular'], ['fsi', 'Fast-spiking'], ['pace', 'Fires by itself']].map(([a, b]) => ({id: a, n: b, w: CT[a].replace(/\*\*/g, ''), src: 'pyABF sample recordings, MIT'}))},
-syn: {type: 'custom', t: 'Synapse lab', d: 'A neuron adds up yes and no, and then decides. You send the inputs.', render: syn, items: it(YP, 4, 'A simple model cell')}}};
+syn: {type: 'custom', t: 'Synapse lab', d: 'A neuron adds up yes and no, and then decides. You send the inputs.', render: syn, items: it(YP, 4, 'A simple model cell')},
+dose: {type: 'custom', t: 'Dose lab', d: 'Give a drug, wait, give it again. Will the level stay in the window?', render: dose, items: it(DP, 4, 'A one-compartment model')}}};
 })();
