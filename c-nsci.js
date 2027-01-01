@@ -571,3 +571,215 @@ What does not: in the large AVERT trial very early and very frequent getting up 
   {q: 'What is the strongest tool for recovery after stroke that we have?', o: ['Repeated practice of real tasks', 'Complete rest for three months', 'High doses of vitamins', 'Getting up every hour on day one'], a: 'Repeated practice of real tasks', w: 'Use strengthens the new paths.'}],
  r: [['Saver. Time is brain, quantified. Stroke 2006', 'https://doi.org/10.1161/01.STR.0000196957.55928.ab'], ['van Dyck et al. Lecanemab in early Alzheimer disease. N Engl J Med 2023', 'https://doi.org/10.1056/NEJMoa2212948'], ['AVERT: Efficacy and safety of very early mobilisation after stroke. Lancet 2015', 'https://doi.org/10.1016/S0140-6736(15)60690-0'], ['Dumitru et al. Identification of proliferating neural progenitors in the adult human hippocampus. Science 2025', 'https://doi.org/10.1126/science.adu9575']]}
 ]});
+window.COURSES.nsci.units.push({n: 'Sensing', d: 'How light, sound, touch and molecules become spikes, and how spikes become a world.', l: [
+{t: 'How the brain codes information', m: 10, g: ['Name four ways to code with spikes', 'Define a receptive field', 'Explain why the brain reports changes'],
+ s: [
+  {h: 'All spikes look the same', v: {f: 'nb-cells', cap: 'Real neurons. The height of a spike tells nothing. The number and the times do.'}, p: `Light, sound and pain all arrive as the same spikes. How does the brain know which is which?
+
+| Code | Means | Example |
+| **Line** | **Which** fibre is active | Optic nerve = light |
+| **Rate** | **How many** spikes | Stronger pressure |
+| **Timing** | **When** exactly | Where a sound comes from |
+| **Population** | The **pattern** over many cells | Direction of an arm |
+
+The first explains strange things. Press on the closed eye and you **see** a ring. Hit the ulnar nerve and the little **finger** tingles. The brain trusts the line and not the cause.`, q: {q: 'Why do you see light when you press on your closed eye?', o: ['The optic nerve always means light', 'Pressure creates light in the lens', 'The skin of the lid has light cells', 'The brain remembers the last picture'], a: 'The optic nerve always means light', w: 'This is the labelled line. Whatever excites the fibre, the message is the same.'}},
+  {h: 'The receptive field', v: {f: 'nb-rgc', cap: 'Two ganglion cells of the retina and their spikes to light and dark in the centre and around it.'}, p: `Each sensory cell watches a small window of the world. This window is its **receptive field**: the place where a stimulus changes its firing.
+
+- **Small** field: fine detail. Fingertip, lips, centre of sight.
+- **Large** field: coarse, but sensitive. Back, edge of sight.
+
+Most fields have a **centre** and a **surround** that do the opposite. Neighbours hold each other down. This is **lateral inhibition**. So a cell answers best to an **edge**, and hardly to an even surface. Edges are where the news is.`, tool: {n: 'Try it: find the field', d: 'Move a light and listen to one cell, as Hubel and Wiesel did.', h: 'lab.html#nsci/rf/on'}, q: {q: 'A cell with centre and surround is lit over its whole field. It answers', o: ['hardly at all', 'with its maximum', 'only with a delay', 'by dying slowly'], a: 'hardly at all', w: 'Centre and surround cancel each other out. There is no edge in the field.'}},
+  {h: 'News, not facts', v: {f: 'nb-mech', cap: 'Four touch receptors. Below: two keep firing while the skin is pressed, two fire only at the start and the end.'}, p: `You do not feel your clothes. Receptors **adapt**:
+
+- **Slow** ones keep firing as long as the pressure lasts: shape, weight.
+- **Fast** ones fire only at the start and the end: touch, slip, vibration.
+
+The same happens in the whole brain. Constant things fade, changes stand out. This saves energy. Spikes are expensive, and a good code uses few of them.
+
+Adaptation also shifts the **scale**. Your eye works in starlight and in the desert sun, which differ about a billion times. A single cell can only fire from 0 to some hundred spikes per second. So it measures against the **recent average** and not in absolute numbers.`, q: {q: 'Why do you stop feeling your watch?', o: ['The receptors and the brain adapt', 'The nerve under it has died', 'The skin becomes numb and cold', 'The watch becomes lighter'], a: 'The receptors and the brain adapt', w: 'Pain is an exception: it adapts little, and that is useful.'}},
+  {h: 'Maps', v: {f: 'os-homun', cap: 'The map of the body in the sensory strip. Lips and hand are large because their fields are small and many.'}, p: `Neighbours in the world stay neighbours in the brain:
+
+- **Body map** in the sensory strip.
+- **Map of the field of view** in V1. The centre takes a large part of it.
+- **Map of pitch** in the auditory cortex.
+
+The map is not true to size. It gives space by **importance** and by **use**. In people who read Braille, the area of the reading finger is larger.
+
+Why maps? Short wires. Cells that must compare their signals lie side by side.
+
+! Maps make the exam work. Numb **lip and thumb** together: they are neighbours in the cortex and in the thalamus, so think of a small stroke there, and not of two nerves.`, q: {q: 'Numbness of the corner of the mouth and the same hand, sudden. Where is the lesion most likely?', o: ['Thalamus or cortex', 'Two separate nerves', 'The cervical cord', 'The brachial plexus'], a: 'Thalamus or cortex', w: 'Cheiro-oral syndrome: the two areas are neighbours in the map.'}},
+  {h: 'Reading the code', v: {f: 'nb-conn', cap: 'Several simple fields in a row make a new field that answers to a bar.'}, p: `Cells in the motor cortex each like one direction, but broadly. One cell is a poor guide. Add up **hundreds**, each pulling to its own side with the strength of its firing, and the sum points exactly where the arm will go. This is a **population vector**.
+
+This is more than theory. People with paralysis have small electrode plates in the motor cortex. A computer reads the pattern and moves a cursor or a robot arm. Since 2023 such devices turned the **attempt to speak** into text at 62 to 78 words per minute. Normal speech is about 150.
+
+So we can **read** some of the code. To know what it means for the brain itself is the larger question.`, q: {q: 'Why is a group of cells a better guide than one cell?', o: ['Each cell is broadly tuned and noisy', 'One cell cannot fire more than once', 'A group needs less energy than one', 'Single cells fire only during sleep'], a: 'Each cell is broadly tuned and noisy', w: 'Averaging over many cells removes the noise and sharpens the answer.'}}],
+ k: ['Line, rate, timing, population: four codes, used together.', 'A receptive field is the window of a cell. Centre and surround make it an edge detector.', 'Neurons report changes and measure against the recent average.', 'Maps give space by importance. Mouth and hand together point to cortex or thalamus.'],
+ x: [{q: 'Which code tells you that a sound comes from the left?', o: ['Timing between the ears', 'The height of the spikes', 'The colour of the fibres', 'The number of hair cells'], a: 'Timing between the ears', w: 'Differences of less than a thousandth of a second are used.'},
+  {q: 'What does lateral inhibition do?', o: ['It sharpens edges', 'It makes everything brighter', 'It slows the nerve', 'It removes colour'], a: 'It sharpens edges', w: 'Each active cell holds its neighbours down.'},
+  {q: 'Why is the hand so large in the body map?', o: ['It has many small receptive fields', 'It is the largest part of the body', 'It lies nearest to the brain', 'It has the thickest skin'], a: 'It has many small receptive fields', w: 'More fibres need more cortex.'}],
+ r: [['OpenStax 9.1: Somatosensory receptors', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-1-somatosensory-receptors'], ['Georgopoulos et al. Neuronal population coding of movement direction. Science 1986', 'https://doi.org/10.1126/science.3749885'], ['Willett et al. A high-performance speech neuroprosthesis. Nature 2023', 'https://doi.org/10.1038/s41586-023-06377-x'], ['Metzger et al. A high-performance neuroprosthesis for speech decoding and avatar control. Nature 2023', 'https://doi.org/10.1038/s41586-023-06443-4']]},
+
+{t: 'Vision: from light to edges, colour and motion', m: 11, g: ['Follow one photon to one spike', 'Explain colour vision and its failure', 'Describe what V1 adds'],
+ s: [
+  {h: 'The retina is brain', v: {f: 'nb-retina', cap: 'Light passes all layers before it reaches the rods and cones at the back.'}, p: `The retina grows out of the brain and has the same kind of circuits.
+
+| | Rods | Cones |
+| **Number** | 120 million | 6 million |
+| **Where** | Everywhere but the centre | Dense in the **fovea** |
+| **Light** | Night, single photons | Day |
+| **Colour** | No | Yes |
+
+All this goes through about **one million** fibres of the optic nerve. So the eye must **compress**: in the centre nearly one cone per fibre, at the edge hundreds of rods share one.
+
+! Look slightly **beside** a faint star and it appears. The centre has no rods. And in an old person who cannot read but walks well, think of the **macula**. One who bumps into things but reads well: **glaucoma** or retinitis pigmentosa.`, q: {q: 'A man reads the smallest line but falls over chairs. Which part of the retina has failed?', o: ['The edge', 'The fovea', 'The blind spot', 'The macula only'], a: 'The edge', w: 'Tunnel vision. Check the pressure, the optic disc and the field.'}},
+  {h: 'Light switches off', v: {f: 'nb-rod', cap: 'A flash makes the rod more negative. The stronger the flash, the deeper the curve.'}, p: `Here is a surprise. Photoreceptors are **active in the dark** and light **calms** them.
+
+1. In the dark a messenger, **cGMP**, holds sodium channels open.
+2. Light bends **retinal**, a form of **vitamin A**, inside rhodopsin.
+3. An enzyme destroys cGMP. Channels close.
+4. The cell becomes more negative and releases **less** glutamate.
+
+One photon stops about a million sodium ions. That is why a rod can report a single photon.
+
+The next cells turn the sign around: **on** cells like light, **off** cells like dark.
+
+! Lack of **vitamin A** begins with **night blindness**. In poor regions it is a leading cause of blindness in children. Think of it after bowel surgery too.`, q: {q: 'What does a rod do when light hits it?', o: ['It releases less glutamate', 'It fires many more spikes', 'It opens its sodium channels', 'It releases more dopamine'], a: 'It releases less glutamate', w: 'Rods and cones make no spikes at all. They change their release smoothly.'}},
+  {h: 'Three cones, millions of colours', v: {f: 'nb-oppo', cap: 'Opponent cells: red against green, yellow against blue.'}, p: `One cone cannot see colour. It reports only "more or less". Colour is the **comparison** of three: long, medium and short wavelengths.
+
+Ganglion cells compute differences: **red against green**, **blue against yellow**. So you can imagine a bluish green but never a reddish green. And if you stare at yellow and look away, you see **blue**.
+
+- **Red-green weakness**: about **8% of men**, 0.5% of women. The genes lie on the **X** chromosome.
+- Optic neuritis takes colour away **early**. Hold up a red cap: "It looks washed out on this side."
+
+! New red weakness in one eye with pain on movement: **optic neuritis** until shown otherwise. Check the pupils for a relative afferent defect.`, q: {q: 'Why does a red bottle top look pale to one eye in optic neuritis?', o: ['The nerve carries less signal from this eye', 'The lens of this eye has become yellow', 'The cones of this eye have changed type', 'The other eye has become too strong'], a: 'The nerve carries less signal from this eye', w: 'Small fibres for colour and the centre suffer early.'}},
+  {h: 'V1 likes lines', v: {f: 'nb-simple', cap: 'Fields of simple cells in V1: long stripes, each with its own direction.'}, p: `In 1958 Hubel and Wiesel showed spots to a cat, and the cell was silent. Then the **edge** of a glass slide moved over the screen, and the cell fired like a machine gun.
+
+- **Simple cells**: a bar at one place, one angle. Built from on-centre cells in a row.
+- **Complex cells**: the angle matters, the exact place does not. Many want movement in **one direction**.
+
+V1 is ordered: cells of one angle stand in a **column**. Side by side lie columns for the left and the right eye.
+
+Later areas build on it: corners, shapes, faces, motion. What gets lost when they fail is in [[Consciousness::course.html#consc/15]].
+
+Computers that recognise pictures, trained on millions of photos, develop edge detectors in their first layer **by themselves**. It seems to be a good solution.`, tool: {n: 'Try it: cell C and cell D', d: 'Find the angle. Then find the direction.', h: 'lab.html#nsci/rf/simple'}, q: {q: 'What is new in a complex cell compared with a simple one?', o: ['The exact place no longer matters', 'The angle of the bar no longer matters', 'It answers to small spots of light', 'It lies in the retina and not in V1'], a: 'The exact place no longer matters', w: 'Tolerance for place is a first step to recognising things anywhere.'}},
+  {h: 'Repairing sight', v: {f: 'ms-vep', cap: 'Visual evoked potentials: the time from the eye to the cortex, normally about 100 ms.'}, p: `- **Testing the line**: the visual evoked potential shows a delay after optic neuritis, also when sight has returned.
+- **Gene therapy**: in one rare blindness of children (gene **RPE65**) an injected gene restores part of night vision. Approved since 2017.
+- **Retina chips**: in 2025 a small light-driven implant under the retina let many patients with advanced macular degeneration read letters again.
+- **Light switches**: in 2021 a blind man got a light-sensitive protein from algae into his ganglion cells and could locate objects with special glasses. One person, but a proof.
+
+All of them use the fact that the circuits **behind** the lost part still live. If the nerve itself is dead, as in late glaucoma, nothing of this works yet.`, q: {q: 'Why can a retina chip help in macular degeneration but not in end-stage glaucoma?', o: ['In glaucoma the ganglion cells are lost', 'In glaucoma the lens is too cloudy', 'In glaucoma the cortex has shrunk', 'In glaucoma the rods are too active'], a: 'In glaucoma the ganglion cells are lost', w: 'The chip replaces photoreceptors and needs a living nerve behind it.'}}],
+ k: ['Rods for night, cones for detail and colour. One million fibres carry it all.', 'Light makes photoreceptors release less.', 'Colour is comparison. Red loss is an early sign of optic neuritis.', 'V1 cells want lines at an angle, and complex cells often a direction.'],
+ x: [{q: 'Night blindness after bowel surgery. Which vitamin?', o: ['A', 'B12', 'C', 'K'], a: 'A', w: 'Retinal is made from it, and it is absorbed with fat.'},
+  {q: 'You stare at a yellow square and then at a white wall. You see', o: ['blue', 'red', 'green', 'more yellow'], a: 'blue', w: 'The yellow side of the opponent cell is tired, so blue wins.'},
+  {q: 'What made the first V1 cell of Hubel and Wiesel fire?', o: ['The moving edge of a slide', 'A bright spot in the centre', 'A picture of a mouse', 'Total darkness'], a: 'The moving edge of a slide', w: 'An accident, and prepared minds.'}],
+ r: [['OpenStax 6.2: The retina', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-2-the-retina'], ['OpenStax 6.4: The thalamus and primary visual cortex', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-4-the-thalamus-and-primary-visual-cortex'], ['Hubel and Wiesel. Receptive fields, binocular interaction and functional architecture. J Physiol 1962', 'https://doi.org/10.1113/jphysiol.1962.sp006837'], ['Sahel et al. Partial recovery of visual function after optogenetic therapy. Nat Med 2021', 'https://doi.org/10.1038/s41591-021-01351-4'], ['Holz et al. Subretinal photovoltaic implant in geographic atrophy. N Engl J Med 2025', 'https://doi.org/10.1056/NEJMoa2501396']]},
+
+{t: 'Hearing and speech sounds', m: 10, g: ['Explain how the cochlea splits sound', 'Say how we find a sound in space', 'Describe what makes speech special'],
+ s: [
+  {h: 'A piano rolled up', v: {f: 'nb-coch', cap: 'The cochlea unrolled: high tones at the entrance, low tones at the tip.'}, p: `Sound is a wave of pressure. The ear drum and three tiny bones carry it into the fluid of the **cochlea**. There the **basilar membrane** swings, and its stiffness changes along its length:
+
+- **Entrance**: stiff, **high** tones (20,000 Hz).
+- **Tip**: soft, **low** tones (20 Hz).
+
+So each place stands for one tone. The ear splits a sound into its parts before any neuron has worked.
+
+Loss of hearing begins at the **entrance**, where every sound passes. So **high** tones go first. The consonants s, f and t live there. An old person says: "I hear you, but I do not **understand** you."
+
+! Shouting does not help him, since it raises the vowels. Speak slowly, show your face, switch off the television.`, q: {q: 'Why do consonants go first in the hearing loss of age?', o: ['They are high tones', 'They are the loudest tones', 'They are made by the lips', 'They come from the left'], a: 'They are high tones', w: 'The entrance of the cochlea is worn first.'}},
+  {h: 'The fastest channel of the body', v: {f: 'nb-tip', cap: 'The hairs bend, a thread pulls the channel open, ions flow in.'}, p: `On each **hair cell** stand small hairs joined by threads, the **tip links**. The hairs bend, the thread pulls a channel open. No messenger in between: it takes some **millionths** of a second. Movements smaller than an atom are enough at the border of hearing.
+
+- **Inner** hair cells, about 3,500: they send the sound to the brain.
+- **Outer** hair cells, three rows: they **dance**. They shorten and lengthen with each wave and amplify it about a hundred times. Their echo can be recorded in the ear canal. This is the hearing test of **newborns**.
+
+They do not grow back. Loud music, **gentamicin** and **cisplatin** kill them.
+
+! Ringing in the ears after a few days of gentamicin: stop and test. Balance can be lost without any dizziness: ask whether the street jumps when he walks.`, q: {q: 'What does the newborn hearing screen with otoacoustic emissions test?', o: ['The outer hair cells', 'The auditory cortex', 'The ear drum only', 'The facial nerve'], a: 'The outer hair cells', w: 'It misses damage behind them, for example auditory neuropathy. The brainstem response tests further.'}},
+  {h: 'Where is it?', v: {f: 'nb-locate', cap: 'Sound from one side arrives there first and louder.'}, p: `The cochlea has no map of space. The brain must **calculate** the place:
+
+- **Time**: a sound from the left reaches the left ear at most about **0.7 ms** earlier. Cells in the brainstem compare the two. People notice differences of 10 millionths of a second.
+- **Loudness**: the head throws a shadow, best for high tones.
+- **Shape of the ear**: for up and down.
+
+The paths cross early, several times. So a lesion **above** the cochlear nucleus on one side hardly makes anyone deaf on one side.
+
+! Deaf in **one** ear: the cause is in the ear, in the nerve, or where the nerve enters the brainstem. Slow loss on one side, unclear speech on the telephone: MRI for a **vestibular schwannoma**. Sudden loss: an emergency, steroids early.`, q: {q: 'Deafness in one ear cannot come from a lesion of', o: ['one auditory cortex', 'the cochlear nerve', 'the inner ear', 'the cochlear nucleus'], a: 'one auditory cortex', w: 'Each cortex gets input from both ears.'}},
+  {h: 'Speech', v: {f: 'nb-spec', cap: 'Above: the song of a sparrow. Below: a human sentence. Dark means loud, high tones are on top.'}, p: `Look at the lower picture. There are no gaps between the words. The gaps you hear are made by your brain.
+
+- **Vowels**: bands of energy, lasting.
+- **Consonants**: quick jumps of some hundredths of a second.
+
+The difference between **b** and **p** is one thing: how soon the voice starts after the lips open. Move this time step by step, and people do not hear a smooth change. They hear b, b, b and then suddenly p. This is **categorical perception**.
+
+Which borders you hear depends on your language. Babies of 6 months can tell most sounds of the world apart. By **12 months** they keep those of their own language. Arabic has sounds that others can hardly hear, and p and b are one family for many Arabic speakers.`, q: {q: 'Why do many adults confuse two sounds of a foreign language?', o: ['Their categories were set in the first year', 'Their cochlea lacks the needed hair cells', 'The sounds are too quiet to be heard at all', 'The right hemisphere blocks the new sounds'], a: 'Their categories were set in the first year', w: 'The ear hears the difference, the learned borders hide it. Training can improve it.'}},
+  {h: 'Giving hearing back', v: {f: 'nb-aud', cap: 'The path from the ear to the cortex. The brainstem response follows its first stations.'}, p: `A **cochlear implant** jumps over dead hair cells. About 12 to 22 contacts lie along the cochlea and excite the nerve directly. It gives only a rough picture of the tones, and still most people can understand speech. The brain **learns** it, best before the age of three.
+
+It needs a living nerve. In deafness by two lost nerves, as in NF2, only a brainstem implant is left.
+
+Since 2024 **gene therapy** has given hearing to children born deaf because of the **otoferlin** gene. Here the hair cells live but cannot release.
+
+**Tinnitus** is often the brain itself: it turns up the gain when input is missing. Like a phantom limb. In most people no dangerous cause is found.
+
+! Tinnitus in time with the **pulse** is different. Listen over the skull and ask for vessel images: fistula, stenosis, raised pressure.`, q: {q: 'Which tinnitus needs pictures of the vessels?', o: ['One that beats with the pulse', 'One that comes in quiet rooms', 'One that is the same on both sides', 'One that began after loud music'], a: 'One that beats with the pulse', w: 'A dural fistula can announce itself in this way.'}}],
+ k: ['High tones at the entrance, low at the tip. High tones go first with age.', 'Inner hair cells report, outer hair cells amplify. Neither grows back.', 'Deafness in one ear: ear, nerve or its entry, never the cortex alone.', 'Speech has no gaps and its borders are learned in the first year.'],
+ x: [{q: 'Which drug can destroy hair cells?', o: ['Gentamicin', 'Penicillin', 'Paracetamol', 'Omeprazole'], a: 'Gentamicin', w: 'Aminoglycosides harm hearing and balance. Check levels and kidneys.'},
+  {q: 'How does the brain find a low tone in space?', o: ['By the time between the ears', 'By the shadow of the head', 'By the colour of the sound', 'By turning the eyes first'], a: 'By the time between the ears', w: 'Low tones bend around the head, so the shadow is weak.'},
+  {q: 'A girl of two is deaf from birth, the nerve is present. When should an implant be given?', o: ['As early as possible', 'At school age', 'After puberty', 'Only if she asks'], a: 'As early as possible', w: 'The critical period for language does not wait.'}],
+ r: [['OpenStax 7.2: How does acoustic information enter the brain?', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-2-how-does-acoustic-information-enter-the-brain'], ['OpenStax 7.3: How does the brain process acoustic information?', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-3-how-does-the-brain-process-acoustic-information'], ['Lv et al. AAV1-hOTOF gene therapy for autosomal recessive deafness 9. Lancet 2024', 'https://doi.org/10.1016/S0140-6736(23)02874-X']]},
+
+{t: 'Touch, pain, smell and taste', m: 11, g: ['Match receptors to what they feel', 'Explain why pain is not damage', 'Use smell in the clinic'],
+ s: [
+  {h: 'Doors that open by pressure and heat', v: {f: 'nb-som', cap: 'The path of touch and position: same side up to the medulla, then across.'}, p: `In 2021 the Nobel Prize went to two families of channels:
+
+- **PIEZO2**: opens when the membrane is stretched. Touch and the **position** of the limbs. People born without it cannot walk in the dark. They still feel pain and heat.
+- **TRPV1**: opens above about 43 °C, and by **capsaicin** from chilli. So chilli is "hot". **TRPM8** opens by cold and by menthol.
+
+Fibres differ in speed:
+
+| Fibre | Carries | Speed |
+| **A-beta**, thick | Touch, position | 50 m/s |
+| **A-delta**, thin | Sharp pain, cold | 15 m/s |
+| **C**, no myelin | Burning pain, warmth, itch | 1 m/s |
+
+Hit your toe: first the sting, a second later the burning. You have just felt two fibres. The tracts are in [[Anatomy::course.html#anat/17]].`, q: {q: 'Which fibre carries the second, burning pain?', o: ['C fibres', 'A-beta fibres', 'A-alpha fibres', 'Optic fibres'], a: 'C fibres', w: 'Without myelin, about one metre per second.'}},
+  {h: 'Pain is made in the brain', v: {f: 'nb-nocic', cap: 'Injury: cells release substances, the nerve ending releases CGRP and substance P, and the area becomes red and sore.'}, p: `A **nociceptor** reports danger. **Pain** is what the brain makes of it. The two can separate: soldiers feel a wound only hours later, and a healed back can hurt for years.
+
+**Sensitisation** explains much:
+- **Outside**: prostaglandins lower the border of the nerve ending. Warm water burns on sunburnt skin. Ibuprofen and aspirin stop their making.
+- **Inside**: the cord turns up the gain with NMDA receptors. Then even a light touch hurts. This is **allodynia**.
+
+| | Damaged tissue | Damaged nerve |
+| **Words** | Aching, throbbing | Burning, electric, numb |
+| **Helps** | Ibuprofen, paracetamol | Amitriptyline, duloxetine, gabapentin |
+
+! Shingles, diabetes, a cut nerve: if the word is **burning**, ibuprofen will disappoint.`, q: {q: 'A bed sheet hurts on the skin after shingles. This is', o: ['allodynia', 'anaesthesia', 'agnosia', 'analgesia'], a: 'allodynia', w: 'Pain from something that should not hurt: the gain is turned up.'}},
+  {h: 'The brain can close the gate', v: {f: 'nb-pain', cap: 'From the midbrain down to the cord: cells that release noradrenaline, serotonin and endorphins on the pain path.'}, p: `**From below**: rub the place you hit. Touch fibres excite an inhibitory cell in the cord, and the gate for pain closes.
+
+**From above**: the **periaqueductal grey** of the midbrain sends signals down that weaken pain in the cord. It uses noradrenaline, serotonin and the body's own **opioids**. Attention, fear and expectation act by this path. This is why duloxetine helps in pain without depression.
+
+**Morphine** acts at all these places: less release from the nerve ending, and the next cell becomes more negative.
+
+**Migraine** is pain with **CGRP** around the vessels of the meninges. Antibodies and tablets against CGRP have changed its treatment.
+
+In **2025** the first blocker of the sodium channel **Nav1.8**, suzetrigine, was approved for acute pain. This channel is mostly in pain nerves, so it does not make people addicted.`, q: {q: 'Why does rubbing help after a knock?', o: ['Touch fibres inhibit the pain path in the cord', 'Rubbing removes the damaged cells at once', 'Warmth blocks the sodium channels of the nerve', 'The brain forgets the knock while you rub'], a: 'Touch fibres inhibit the pain path in the cord', w: 'The gate control idea of Melzack and Wall, 1965.'}},
+  {h: 'Smell: the direct way', v: {f: 'nb-smell', cap: 'From the bulb straight to the cortex and the amygdala. The thalamus comes later.'}, p: `About **400 types** of receptor, each nose cell with **one** type. One smell excites a pattern of types, as letters make a word. With 400 letters there are countless words.
+
+Smell is the only sense that reaches the cortex **without** the thalamus first. It goes straight to the **amygdala** and near the hippocampus. Perhaps this is why one smell can bring back a day of your childhood.
+
+Nose cells are neurons that are **renewed** all life long. So smell can return after a virus. Training with four smells twice a day helps a little.
+
+! Loss of smell after a **fall on the head**: torn fibres at the cribriform plate. Look for clear fluid from the nose. Slow loss at 60: ask about acting out dreams, constipation, slowness. It can come years before **Parkinson** disease.`, q: {q: 'What is special about the path of smell?', o: ['It reaches the cortex without the thalamus', 'It crosses to the other side three times', 'It runs through the spinal cord first', 'It uses only one type of receptor'], a: 'It reaches the cortex without the thalamus', w: 'All other senses stop in the thalamus first.'}},
+  {h: 'Taste and itch', v: {f: 'nb-taste', cap: 'Taste runs by three nerves to the solitary nucleus, the thalamus and the insula.'}, p: `The tongue knows **five** tastes: sweet, sour, salty, bitter, umami. The old map of the tongue is **wrong**: every region can taste all five. The fine flavour of food is mostly **smell** from behind. Hold your nose and an apple is like an onion.
+
+"I cannot taste anything" usually means "I cannot **smell**". Test both apart.
+
+Nerves for taste: **VII** in front, **IX** behind, **X** in the throat. A facial palsy with lost taste in front of the tongue lies in the nerve itself and not in the brain.
+
+**Itch** is a sense of its own, with its own fibres and a messenger in the cord. Scratching helps because pain holds it down. Opioids relieve pain and can **cause** itch.
+
+! Itch in one small area on the back that never ends, with normal skin: think of the **nerve root** and not only of the skin.`, q: {q: 'A patient says that food has no taste since a cold. Salt and sugar are recognised on the tongue. What is lost?', o: ['Smell', 'Taste', 'Touch of the tongue', 'The facial nerve'], a: 'Smell', w: 'Flavour is mostly smell.'}}],
+ k: ['PIEZO2 for touch and position, TRP channels for heat, cold and chilli.', 'Pain is the judgement of the brain. Sensitisation turns up the gain.', 'The gate can be closed from below by touch and from above by the midbrain.', 'Smell goes straight to the cortex. Its slow loss can come before Parkinson disease.'],
+ x: [{q: 'Which medicine fits burning feet in diabetes best?', o: ['Duloxetine', 'Ibuprofen', 'Paracetamol', 'Penicillin'], a: 'Duloxetine', w: 'Nerve pain needs drugs that act on the gain in the cord and brain.'},
+  {q: 'What is missing in people without PIEZO2?', o: ['The sense of position', 'The sense of smell', 'Pain from heat', 'Hearing'], a: 'The sense of position', w: 'With closed eyes they do not know where their limbs are.'},
+  {q: 'A migraine antibody acts against', o: ['CGRP', 'dopamine', 'GABA', 'histamine'], a: 'CGRP', w: 'Or against its receptor. Both lower the number of attacks.'}],
+ r: [['OpenStax 9.3: Pain and itch', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/9-3-pain-and-itch'], ['OpenStax 8.3: The olfactory system', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/8-3-the-olfactory-system'], ['Chesler et al. The role of PIEZO2 in human mechanosensation. N Engl J Med 2016', 'https://doi.org/10.1056/NEJMoa1602812'], ['Nobel Prize in Physiology or Medicine 2021', 'https://www.nobelprize.org/prizes/medicine/2021/summary/']]}
+]});

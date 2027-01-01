@@ -13,4 +13,6 @@
 
 - **Dose lab**: one compartment with uptake; phenytoin with removal that fills up (450 mg a day, 5 mg/L, 45 L).
 
+- **Find the field**: four model cells after Kuffler 1953 and Hubel and Wiesel 1959, 1962; spikes by chance.
+
 Text: written new. Checked against the OpenStax book and the papers listed in each lecture.
