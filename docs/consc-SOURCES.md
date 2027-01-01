@@ -17,3 +17,7 @@ Rhythm meter: one bipolar pair, 0.5 to 30 Hz, resampled to 128 per second, 8 s. 
 
 Looked at and not used: github.com/teijisw/EEG_DataSet (anaesthesia EEG) has no licence.
 Pictures are added with a small own block in `figs.js` ("consciousness course"), before the block that `tools/merge.py` writes.
+
+## Try it on yourself (`lab.html#consc/self`)
+
+Eight demonstrations drawn live by `l-consc.js`: blind spot, simultaneous contrast, Troxler fading, motion-induced blindness, Necker cube, backward masking, attentional blink, change blindness. No recordings, no stored answers, nothing copied: simple shapes made by the code. They show an effect in one person; they are not tests. Tested in Chrome only: on a slow screen the 20 ms digit may last one frame longer.

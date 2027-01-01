@@ -686,3 +686,203 @@ What is missing: large studies from many centres, and an easy machine. Few hospi
   {q: 'An EEG full of muscle has very high complexity. What now?', o: ['Clean it before you interpret', 'Report high consciousness', 'Lower the border', 'Add more electrodes'], a: 'Clean it before you interpret', w: 'Muscle is irregular, so it raises the number without any change in the brain.'}],
  r: [['Casali et al. A theoretically based index of consciousness. Sci Transl Med 2013', 'https://doi.org/10.1126/scitranslmed.3006294'], ['Casarotto et al. Stratification of unresponsive patients. Ann Neurol 2016', 'https://doi.org/10.1002/ana.24779'], ['Sarasso et al. Consciousness and complexity during propofol, xenon and ketamine. Curr Biol 2015', 'https://doi.org/10.1016/j.cub.2015.10.014']]}
 ]});
+window.COURSES.consc.units.push({n: 'The mind', d: 'Seeing, attending, remembering, being someone.', l: [
+{t: 'How the brain builds what you see', m: 11, g: ['Explain why seeing is a construction', 'Separate the quick path up from the path back', 'Name what each visual area adds'],
+ s: [
+  {h: 'The eye sends less than you think', v: {f: 'os-field', cap: 'From the eye to the cortex. Each half of the world goes to the opposite hemisphere.'}, p: `Your experience of this page is wide, sharp, coloured and steady. The signal from the eye is none of these.
+
+- It is **sharp only in the centre**, about the size of your thumbnail at arm's length.
+- It has a **hole** in each eye, where the nerve leaves.
+- It **jumps** about three times a second with the eyes.
+
+You notice none of it. So experience is not a copy of the signal. Something is added and something is hidden on the way.`, tool: {n: 'Try it: find your blind spot', d: 'You need one hand and ten seconds.', h: 'lab.html#consc/self/spot'}, q: {q: 'Why do you not see a black hole in your blind spot?', o: ['The brain fills it from its surroundings', 'The optic nerve has light cells of its own', 'The hole moves too fast for the eye', 'The lens bends the light around it'], a: 'The brain fills it from its surroundings', w: 'With both eyes open the other eye helps as well. With one eye, a line is often seen to continue.'}},
+  {h: 'Areas with a job', v: {lab: 'consc/maps/nets', s: 11, cap: 'The purple network at the back does vision. The green one next to it directs the eyes and attention.'}, p: `The first area, **V1**, answers to small edges at one place. Later areas answer to larger and more complex things.
+
+| Area lost | What is lost | Still there |
+| V4 region | Colour: the world turns grey | Shape, movement |
+| V5 / MT | Movement: poured tea looks frozen | Colour, shape |
+| Fusiform area | Known faces | Voices, objects |
+
+Two big routes leave V1. The **lower** one, to the temporal lobe, asks **what** is it. The **upper** one, to the parietal lobe, asks **where** is it and how do I grasp it.
+
+Patient **D.F.** had damage in the lower route. She could not say how a slot was turned. But she posted a card through it without trouble. Her hand knew more than she could report.`, d: `How clean this split is, is debated. Later work found that D.F. also has damage in other places and that she uses touch and eye movements to help. The main point is accepted: action can use visual information that does not reach report.`, q: {q: 'A patient pours tea and sees the stream frozen like ice. Which region?', o: ['V5 / MT', 'V4', 'Fusiform face area', 'The optic nerve'], a: 'V5 / MT', w: 'Loss of motion vision is called akinetopsia. It is rare and needs damage on both sides.'}},
+  {h: 'Up, and then back', v: {eeg: 'open', t: 2, win: 8, cap: 'Awake with open eyes. Signals run up and down the visual system all the time.'}, p: `When a picture appears, a first wave runs up through the areas. It is fast: in about **100 ms** it has reached most of them. This is the **feedforward sweep**.
+
+Then the signal comes **back**: higher areas talk to lower ones. This is **recurrent**, or re-entrant, processing. The fibres for the way back are at least as many as those for the way up.
+
+Why does it matter here? A group around Victor Lamme says: the sweep up is unconscious, and seeing starts with the way back. One kind of test uses magnetic pulses. A pulse on V5 makes people see a moving flash. A second pulse on **V1**, a few hundredths of a second **later**, takes the flash away. So V1 is needed after V5, as the idea predicts.
+
+Objection: this shows that feedback is **needed** for that flash. It does not show that it is **enough**.`, q: {q: 'What does "feedforward sweep" mean?', o: ['The first fast wave from V1 to higher areas', 'The slow return from the frontal lobe to V1', 'The movement of the eyes over a picture', 'A wave of sleep that crosses the cortex'], a: 'The first fast wave from V1 to higher areas', w: 'It takes about a tenth of a second. What happens after it is the centre of the debate.'}},
+  {h: 'Seeing as a best guess', v: {f: 'cs-conn', cap: 'Cortical areas are strongly linked in both directions. Expectations can travel against the stream.'}, p: `The signal is always open to several readings. A dark patch can be dark paint or a shadow. The brain must choose. In the 1860s Helmholtz called this **unconscious inference**.
+
+The modern form is **predictive processing**:
+
+1. Higher areas guess what is there.
+2. Lower areas compare the guess with the signal.
+3. Only the **error** is sent up, and the guess is corrected.
+
+What you see is then the best guess. In one study sound and a faint picture were paired many times. After that some people heard the sound when only the picture came. People who hear voices did so more often. This fits the idea that a **too strong guess** becomes a hallucination.
+
+Objection: the idea is so flexible that it can explain almost any result afterwards. The cells for "guess" and "error" have not been clearly separated in people.`, tool: {n: 'Try it: the same grey', d: 'Is the bar lighter on the left?', h: 'lab.html#consc/self/same'}, q: {q: 'In predictive processing, what travels upwards?', o: ['The difference between guess and signal', 'The complete picture from the eye', 'The name of the object in words', 'The plan for the next movement'], a: 'The difference between guess and signal', w: 'What was predicted well need not be sent again. That saves traffic.'}},
+  {h: 'In the clinic', v: {f: 'ha-draw-aura', cap: 'A girl of eight drew her migraine: pain on the left and zigzag lines. The lines were real for her, but no light made them.'}, p: `Seeing without a stimulus, or a stimulus without seeing:
+
+- **Charles Bonnet syndrome**: a person who loses sight sees people, patterns or flowers, and knows they are not real. The cortex lacks input and makes its own. The mind is healthy.
+- **Migraine aura**: a slow wave crosses the visual cortex and is **seen** as a growing zigzag line.
+- **Occipital seizure**: coloured balls for seconds.
+- **Anton syndrome**: both visual cortices are destroyed, and the patient insists that he can see.
+
+! Ask every person with poor sight: "Do you sometimes see things that others do not?" Most are afraid to tell. Explain that the eyes are the cause and not madness.`}],
+ k: ['The signal from the eye is small, jumpy and has a hole. Experience is not.', 'Each visual area adds something, and damage takes away exactly that.', 'The first wave up takes about 100 ms. Whether the way back makes it conscious is debated.', 'Predictive processing says: you see the best guess. Strong idea, hard to test.'],
+ x: [{q: 'D.F. cannot tell how a slot is turned but posts a card through it. What does this suggest?', o: ['Action can use vision that is not reported', 'She is pretending not to see the slot', 'Her eyes are damaged and not her brain', 'The temporal lobe guides the hand'], a: 'Action can use vision that is not reported', w: 'The upper route, to the parietal lobe, was mostly working.'},
+  {q: 'A blind man of 80 sees small children in his room and knows they are not real. Most likely?', o: ['Charles Bonnet syndrome', 'Schizophrenia', 'Anton syndrome', 'Delirium'], a: 'Charles Bonnet syndrome', w: 'Loss of sight, insight kept, only visual. In delirium attention and waking would be disturbed.'},
+  {q: 'A pulse on V1 after a pulse on V5 removes the moving flash. What is the careful conclusion?', o: ['V1 is still needed after V5 was active', 'V1 alone creates all visual experience', 'V5 has no role in seeing movement', 'Magnetic pulses make people blind'], a: 'V1 is still needed after V5 was active', w: 'Needed is not the same as enough.'}],
+ r: [['Goodale et al. A neurological dissociation between perceiving objects and grasping them. Nature 1991', 'https://doi.org/10.1038/349154a0'], ['Lamme and Roelfsema. The distinct modes of vision offered by feedforward and recurrent processing. Trends Neurosci 2000', 'https://doi.org/10.1016/S0166-2236(00)01657-X'], ['Pascual-Leone and Walsh. Fast backprojections from the motion to the primary visual area. Science 2001', 'https://doi.org/10.1126/science.1057099'], ['Powers et al. Pavlovian conditioning-induced hallucinations. Science 2017', 'https://doi.org/10.1126/science.aan3458']]},
+
+{t: 'Attention and awareness are not the same', m: 11, g: ['Say what attention does in the brain', 'Explain two ways to miss something in plain sight', 'Argue for and against separating the two'],
+ s: [
+  {h: 'What attention does', v: {lab: 'consc/maps/nets', s: 17, cap: 'Green: dorsal attention, you choose. Pink: salience, the world calls you.'}, p: `More arrives than you can use. **Attention** selects.
+
+- **By choice**: you look for your keys. The dorsal network, in the parietal lobe and the frontal eye field.
+- **By call**: a door slams. The ventral or salience network, stronger on the right.
+
+Attention works like a volume knob. Cells for the chosen place or feature answer more strongly and more reliably. You can move it **without moving the eyes**.
+
+**Awareness** is something else: that there is an experience at all. In daily life the two travel together. Do they always?`, q: {q: 'You keep your eyes on the speaker but attend to your neighbour. This is', o: ['covert attention', 'neglect', 'a saccade', 'change blindness'], a: 'covert attention', w: 'The eyes stay. Only the selection inside the brain moves.'}},
+  {h: 'Blind in plain sight', v: {f: 'tb-contusion', cap: 'Every scan is a search. What you look for decides what you find.'}, p: `In 1999 people counted ball passes in a film. A person in a **gorilla suit** walked through the scene. About **half** did not see it. This is **inattentional blindness**.
+
+Experts are not safe. In 2013 radiologists searched lung scans for nodules. In the last case a gorilla, 48 times the size of a nodule, was put into the picture. **20 of 24** did not report it, and most of them had looked **straight at it**.
+
+**Change blindness** is the cousin: a large change goes unnoticed when a short gap hides the jolt.
+
+! Read a scan with a fixed list, every region, every time. And after the first finding, go on: the second one is the one that gets missed.`, tool: {n: 'Try it: what is different?', d: 'First with the gap, then without.', h: 'lab.html#consc/self/change'}, q: {q: 'Most radiologists had looked at the gorilla. What does this show?', o: ['Looking is not the same as noticing', 'Their eyesight was poor in the dark room', 'The picture was too small to be seen', 'Experts never make this type of error'], a: 'Looking is not the same as noticing', w: 'The image fell on the sharp centre of the eye and still was not reported.'}},
+  {h: 'The blink of attention', v: {f: 'cs-n400', cap: 'The wave for meaning. It also appears for words that fall into the attentional blink.'}, p: `Letters run past, ten per second. Find two digits. If the second comes **200 to 500 ms** after the first, it is often missed. Later than that it is seen again. Attention is busy and cannot be called back at once.
+
+What happens to the missed item? In 1996 words were placed in the blink. People could not report them. But a word that did not fit the sentence frame still gave an **N400**, as large as for seen words. So the brain had read the **meaning** of a word that the person denied seeing.
+
+This is one of the best cases of deep processing without report.`, tool: {n: 'Try it: the blink of attention', d: '16 short rounds. Then see your own numbers.', h: 'lab.html#consc/self/blink'}, q: {q: 'A word in the blink gives a normal N400 but is not reported. What was lost?', o: ['The step to report, not the reading', 'The image on the retina', 'The reading of the letters', 'The hearing of the word'], a: 'The step to report, not the reading', w: 'Meaning was worked out. Whether the word was not experienced, or experienced and at once forgotten, is open.'}},
+  {h: 'Can you have one without the other?', v: {eeg: 'closed', t: 0, win: 8, cap: 'Alpha waves are linked to attention: they grow over areas that are not in use.'}, p: `Christof Koch and Naotsugu Tsuchiya said yes, in both directions:
+
+| | Evidence | Objection |
+| **Attention without awareness** | An invisible picture can still draw attention and improve the next answer at that place | Was it truly invisible? |
+| **Awareness without attention** | The gist of a scene is reported while the eyes and mind do a hard task elsewhere | A little attention may be left over |
+
+Attention and awareness can even pull in **opposite** directions. In one study on afterimages, more attention made them weaker and more visibility made them stronger.
+
+Most researchers accept the first row. The second row is disputed: when the other task is hard enough, people miss the scene too.`, q: {q: 'Which finding is accepted by most?', o: ['Attention can go to something not seen', 'Awareness never needs any attention', 'The two words mean exactly the same', 'Attention exists only in humans'], a: 'Attention can go to something not seen', w: 'So attention is not enough for awareness. Whether it is needed is still argued.'}},
+  {h: 'Is experience rich or thin?', v: {lab: 'consc/maps/nets', s: 20, cap: 'The upper brain. Orange control areas hold the few things you can report.'}, p: `Look up for one second. You feel that you saw the **whole** room. But you can name only a few things.
+
+- **Rich view** (Ned Block): experience holds more than you can report. He separates **phenomenal** consciousness, what it is like, from **access** consciousness, what you can use and tell.
+- **Thin view** (Daniel Dennett, Michael Cohen): you get a few objects plus a **summary** of the rest, and a false feeling of richness.
+
+The problem: to test the rich view you must ask, and asking tests only access. This is why the same data are used by both sides. Keep the two words apart. Much confusion in this field comes from mixing them.
+
+! In delirium attention comes and goes. A patient who did not answer in the morning may answer at noon. For a question about consciousness, one bad moment proves nothing.`}],
+ k: ['Attention selects. Awareness is having an experience.', 'About half miss the gorilla; 20 of 24 radiologists missed it on a lung scan.', 'In the attentional blink, meaning is still read from words that cannot be reported.', 'Phenomenal means what it is like. Access means what you can use and tell.'],
+ x: [{q: 'You find a fracture on a CT and overlook a small bleed on the next slice. Which habit helps most?', o: ['A fixed list for every scan', 'Looking longer at the fracture', 'A brighter screen', 'Reading faster'], a: 'A fixed list for every scan', w: 'The first finding takes the attention. A list brings it back.'},
+  {q: 'The second of two digits is missed most often when it follows the first after', o: ['300 ms', '20 ms', '1 second', '2 seconds'], a: '300 ms', w: 'The blink lasts from about 200 to 500 ms. An item directly after the first is often spared.'},
+  {q: 'What is the main difficulty in proving that experience is richer than report?', o: ['Every test needs a report', 'The eye is too slow', 'EEG cannot be recorded', 'Animals cannot be used'], a: 'Every test needs a report', w: 'This is the reason for no-report experiments, see the part on evoked potentials.'}],
+ r: [['Koch and Tsuchiya. Attention and consciousness: two distinct brain processes. Trends Cogn Sci 2007', 'https://doi.org/10.1016/j.tics.2006.10.012'], ['Drew et al. The invisible gorilla strikes again. Psychol Sci 2013', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612'], ['Luck et al. Word meanings can be accessed but not reported during the attentional blink. Nature 1996', 'https://doi.org/10.1038/383616a0'], ['van Boxtel et al. Opposing effects of attention and consciousness on afterimages. PNAS 2010', 'https://doi.org/10.1073/pnas.0913292107'], ['Cohen et al. What is the bandwidth of perceptual experience? Trends Cogn Sci 2016', 'https://doi.org/10.1016/j.tics.2016.03.006']]},
+
+{t: 'Memory: what you keep of your experience', m: 11, g: ['Separate working memory from long-term memory', 'Show what a patient without new memories teaches', 'Judge reports that come after the event'],
+ s: [
+  {h: 'The small desk', v: {lab: 'consc/maps/nets', s: 18, cap: 'Orange: control network. It keeps things in mind and works on them.'}, p: `**Working memory** holds things for seconds while you use them: a phone number, the start of this sentence.
+
+It is small: about **four** things for most people. You can cheat by making larger pieces: 1-9-9-0 is four digits but one year.
+
+The frontal and parietal control areas keep it going, together with the area that first saw or heard the thing. The cells need not fire the whole time. Some of it may be stored in synapses for a few seconds, "silent" on the EEG.
+
+Everything you are thinking about now is in it. So is working memory the **same** as consciousness?`, q: {q: 'About how many separate things can most adults keep in mind?', o: ['Four', 'One', 'Twelve', 'Thirty'], a: 'Four', w: 'The old number seven counted items that people had grouped.'}},
+  {h: 'Can you hold what you never saw?', v: {eeg: 'open', t: 0, win: 8, cap: 'A few seconds of one brain. To prove an effect of 5 in 100 you need hundreds of rounds and hundreds of people.'}, p: `In 2011 a small study said yes. People saw a striped patch so briefly that they said "nothing". Two seconds later they judged its direction a little better than chance.
+
+Was it real? In 2026 came a large answer: **19 laboratories, 531 people, 720 rounds each**.
+
+- Right in "unseen" rounds: **55%**. Pure guessing gives 50%.
+- People who could detect the patch better also did better on the "unseen" rounds.
+- The authors conclude that some unconscious working memory exists.
+
+How to read this: the effect is there and it is **tiny**. And the second result warns us: some "unseen" rounds may have been seen a little. Working memory and awareness overlap greatly, but they are probably not identical.`, q: {q: 'Why does it matter that better detectors did better on "unseen" rounds?', o: ['Some of those rounds may have been seen a little', 'It proves that nobody saw the patch at all', 'It shows that the computers were broken', 'It means that the sample was too small'], a: 'Some of those rounds may have been seen a little', w: 'The word "unseen" comes from a report, and people differ in how careful they are with it.'}},
+  {h: 'The patient who stayed in the present', v: {f: 'dm-mta4', cap: 'Very small hippocampi on both sides, here from ageing and disease. New events no longer stay.'}, p: `In 1953 a surgeon removed the inner part of both temporal lobes of **Henry Molaison**, "H.M.", to treat epilepsy. The seizures improved. But he kept no new event for the rest of his life. He met his doctors every day for the first time.
+
+And yet he was awake, polite and funny. He could talk, hold a number in mind, and answer questions about his childhood. So:
+
+- **Consciousness does not need new long-term memories.**
+- Memory is not one thing. He learned to draw in a mirror, better each day, and each day he said he had never done it.
+
+| Kind | Example | Conscious recall? |
+| Events | Your last birthday | Yes |
+| Facts | Riyadh is a capital | Yes |
+| Skills and habits | Riding a bicycle | No |`, q: {q: 'H.M. improves at mirror drawing but does not remember any practice. Which memory works?', o: ['Skill memory', 'Memory for events', 'Memory for facts', 'None of them'], a: 'Skill memory', w: 'It depends on the basal ganglia, the cerebellum and the cortex, and not on the hippocampus.'}},
+  {h: 'No memory is not no experience', v: {f: 'cs-prop', cap: 'Propofol and waking. What the person says later is only one source.'}, p: `This is the trap of the whole field. Nearly all evidence is a **report afterwards**. If memory fails, the report fails too.
+
+- **Midazolam**: the patient talks with you and obeys, and remembers nothing. He was conscious.
+- **Transient global amnesia**: for some hours a person asks the same question every few minutes. Fully awake, no new memory.
+- **Dreams**: wake someone in REM and there is a story. Ask at breakfast and it is gone.
+- **Focal seizure**: some patients answered the nurse and deny it later. So test **during** the seizure: say a word, give an order, ask for the word afterwards.
+
+! "I do not remember" and "I was not there" are two different sentences. Ask what the witnesses saw.`, q: {q: 'After a sedated endoscopy a patient recalls nothing. The nurse says he obeyed every order. He was', o: ['conscious without memory', 'unconscious the whole time', 'in REM sleep and dreaming', 'in a minimally conscious state'], a: 'conscious without memory', w: 'Obeying orders shows awareness. The drug blocked the storing.'}},
+  {h: 'Memory writes as well as reads', v: {eeg: 's2', t: 0, win: 10, cap: 'Stage N2. Spindles and slow waves of sleep are linked to storing the day.'}, p: `Each time you recall something, you **build** it again from pieces. New pieces slip in.
+
+In the "lost in the mall" study of 1995 relatives helped to suggest a childhood event that never happened. **25%** of 24 people came to report it at least in part. A repeat in 2023 with 123 people counted **35%**.
+
+But in 2025 other researchers went through the same transcripts. They argued that most of these were vague or partial, and that a full false memory is **much rarer**. The dispute goes on. So: memories can be changed, and it is **not** shown that whole events are easily planted.
+
+For consciousness research this means: ask **early**, ask **open** questions ("What was the last thing in your mind?"), and never suggest the answer.`}],
+ k: ['Working memory holds about four things for seconds.', 'Unconscious working memory exists perhaps, but the effect is tiny: 55% against 50%.', 'H.M. was fully conscious without new memories of events.', 'No memory does not prove no experience.'],
+ x: [{q: 'Which question after an awakening in the sleep laboratory is best?', o: ['What was in your mind just before I called?', 'Did you dream of something nice or sad?', 'You were dreaming of water, is that right?', 'Why did you not have a dream tonight?'], a: 'What was in your mind just before I called?', w: 'Open, early and without a hint.'},
+  {q: 'Which patient shows that consciousness does not need new memories of events?', o: ['H.M.', 'A patient in coma', 'A patient in deep sleep', 'D.F.'], a: 'H.M.', w: 'He lived for 55 years after the operation, awake and able to talk.'},
+  {q: 'A woman of 62 asks "What are we doing here?" every two minutes for five hours and knows her name. No weakness, next day well. Most likely?', o: ['Transient global amnesia', 'Minimally conscious state', 'Absence status', 'Alzheimer disease'], a: 'Transient global amnesia', w: 'Sudden loss of new memory with clear consciousness, over within a day. Stroke and seizures must still be considered.'}],
+ r: [['Scoville and Milner. Loss of recent memory after bilateral hippocampal lesions. 1957', 'https://doi.org/10.1136/jnnp.20.1.11'], ['Franco-Martínez et al. Replicating the unconscious working memory effect. Neurosci Conscious 2026', 'https://doi.org/10.1093/nc/niaf046'], ['Cowan. The magical number 4 in short-term memory. Behav Brain Sci 2001', 'https://doi.org/10.1017/S0140525X01003922'], ['Murphy et al. Lost in the mall again. Memory 2023', 'https://doi.org/10.1080/09658211.2023.2198327'], ['University College London. Implanting false memories much harder than claimed in court. 2025', 'https://www.ucl.ac.uk/news/2025/jan/implanting-false-memories-much-harder-claimed-court']]},
+
+{t: 'The self: who is having the experience?', m: 11, g: ['Split the self into parts that can be lost alone', 'Explain the rubber hand and what weakens it', 'Read the Libet experiment with care'],
+ s: [
+  {h: 'Not one thing', v: {lab: 'consc/maps/nets', s: 12, v: 1, cap: 'Side view near the midline. Red: default mode network, active when you think about yourself.'}, p: `"I" feels like one thing. The clinic shows several:
+
+| Part | The feeling | Lost in |
+| **Ownership** | This is my arm | Right parietal stroke: "It is my brother's arm" |
+| **Agency** | I move it | Alien hand, functional movement disorder |
+| **Place** | I am here, behind my eyes | Out-of-body experience |
+| **Story** | I am the person who did that | Severe amnesia, dementia |
+
+Each can go while the others stay. And in all of them the person is **conscious**. So a normal self is not needed for experience. Whether some **minimal** self, a bare feeling that this is mine, is always there, is a live debate in philosophy.`, q: {q: 'A man sees his hand button his shirt and says: "It does this on its own." What is disturbed?', o: ['Agency', 'Ownership', 'Place', 'Story'], a: 'Agency', w: 'He knows the hand is his. He does not feel that he moves it.'}},
+  {h: 'The rubber hand', v: {f: 'os-homun', cap: 'The body map of the sensory strip. Ownership needs more than this map: sight, touch and position must agree.'}, p: `Hide your real hand. Put a rubber hand in front of you. Somebody strokes **both with a brush at the same time**. After a short while most people feel the touch **on the rubber hand**, and it seems to be theirs.
+
+- Strokes **out of step**: the effect mostly goes.
+- Hand in an **impossible position**: it goes too.
+- On the scanner: activity in the **premotor** and the **intraparietal** cortex, where sight, touch and position meet.
+
+So the feeling of "mine" is also a best guess, made from signals that fit together.
+
+A warning from 2020: people who respond strongly to **suggestion** also report a stronger rubber hand. Part of the effect may be expectation. Ask whether a study tested for it.`, q: {q: 'Which change weakens the illusion most clearly?', o: ['Brush strokes at different times', 'A softer brush on both hands', 'A longer time with equal strokes', 'A rubber hand of the same size'], a: 'Brush strokes at different times', w: 'Sight and touch must agree in time. Otherwise the brain keeps them apart.'}},
+  {h: 'Where am I?', v: {f: 'vt-labyrinth', cap: 'The balance organ of the inner ear. Its signal helps to tell you where you are.'}, p: `In 2002 surgeons in Switzerland tested the brain of an awake patient with epilepsy. When they stimulated the **right angular gyrus** she said that she saw herself lying in bed, from above. They could repeat it.
+
+The idea: at the **temporoparietal junction** sight, touch and **balance** are joined into one place for "I". If they do not match, the place can slip.
+
+The same feeling is known in:
+- seizures and migraine,
+- falling asleep and sleep paralysis,
+- ketamine, and danger to life.
+
+What does it show? The experience is **real as an experience**, and it can be made with a small current. It is not evidence that anything left the body.
+
+! Do not laugh at it. Ask about jerks, loss of time and headaches: repeated attacks deserve an EEG.`, q: {q: 'Which signals are joined at the temporoparietal junction?', o: ['Sight, touch and balance', 'Smell, taste and hunger', 'Speech, reading and writing', 'Pulse, pressure and sugar'], a: 'Sight, touch and balance', w: 'A mismatch between them can move the felt position of the self.'}},
+  {h: 'Did I decide this?', v: {f: 'cs-n400', cap: 'An average, aligned to an event. Averaging can also create shapes, as the critics of Libet say.'}, p: `In 1983 Benjamin Libet asked people to move a finger when they liked and to note the time of the urge. On average:
+
+- The **readiness potential**, a slow rise over the motor areas, began about **550 ms** before the movement.
+- The felt **urge** came about **200 ms** before it.
+
+So did the brain decide before the person did? Many books say so. In 2012 Schurger, Sitt and Dehaene gave another reading. Brain activity always drifts up and down. If you have a weak wish to move, the movement comes when a random drift happens to be high. Then you average many trials, all aligned to the movement, and a slow rise **appears**. It is not a decision.
+
+Also: noting the time of an urge is hard, and moving a finger for no reason is not like choosing a job. The experiment does **not** settle the question of free will.`, q: {q: 'What is the readiness potential in the view of Schurger?', o: ['Random drift made visible by averaging', 'A hidden decision of the brain stem', 'A wave made by the finger muscle', 'Proof that there is no free will'], a: 'Random drift made visible by averaging', w: 'The real commitment to move would come later, close to the felt urge.'}},
+  {h: 'When the self does not know', v: {f: 'sl-fnd-fmri', cap: 'Functional tremor or jerks: areas that join intention and movement worked differently in a group of patients.'}, p: `**Anosognosia**: after a right-sided stroke a patient cannot move the left arm and says "I can move it well". It is common early: about **one in three** patients with paralysis in the first days of one study, and about half as many after a week. In a well-known study the damage lay in the **premotor** areas that plan movement. Perhaps the plan is felt and the missing movement is not noticed.
+
+**Depersonalisation**: "I watch my life like a film." Insight is kept. It is frequent in panic and after trauma.
+
+**Ego dissolution**: under psilocybin or LSD the border between self and world fades, yet people report a strong experience. See [[lecture 9::course.html#consc/9]].
+
+! Do not argue with a patient who denies his paralysis. Protect him from falling, show the weakness gently, and tell the family that it is part of the stroke and not stubbornness.`}],
+ k: ['Ownership, agency, place and story can each be lost alone.', 'The feeling of "mine" is a guess from sight, touch and position that fit together.', 'Stimulating the right angular gyrus can make a person see herself from above.', 'The readiness potential may be drift made visible by averaging, not a hidden decision.'],
+ x: [{q: 'A patient says that the paralysed arm in his bed belongs to the nurse. This is a loss of', o: ['ownership', 'agency', 'story', 'attention only'], a: 'ownership', w: 'It is called somatoparaphrenia and is seen mostly after right-sided strokes.'},
+  {q: 'Which sentence about the Libet experiment is fair?', o: ['A rise comes before the urge; its meaning is debated', 'It has proved that people never decide anything', 'It was never repeated by any other laboratory', 'The urge came before every brain signal'], a: 'A rise comes before the urge; its meaning is debated', w: 'The data hold. The reading is the problem.'},
+  {q: 'What do ego dissolution and out-of-body experiences have in common?', o: ['Experience goes on with a changed self', 'Consciousness is absent in both', 'Both prove that the mind leaves the body', 'Both happen only during seizures'], a: 'Experience goes on with a changed self', w: 'This is why they are interesting: self and experience can come apart.'}],
+ r: [['Blanke et al. Stimulating illusory own-body perceptions. Nature 2002', 'https://doi.org/10.1038/419269a'], ['Ehrsson et al. Touching a rubber hand. J Neurosci 2005', 'https://doi.org/10.1523/JNEUROSCI.0800-05.2005'], ['Lush et al. Trait phenomenological control predicts the rubber hand illusion. Nat Commun 2020', 'https://doi.org/10.1038/s41467-020-18591-6'], ['Schurger et al. An accumulator model for activity before self-initiated movement. PNAS 2012', 'https://doi.org/10.1073/pnas.1210467109'], ['Schurger et al. What is the readiness potential? Trends Cogn Sci 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8192467'], ['Berti et al. Shared cortical anatomy for motor awareness and motor control. Science 2005', 'https://doi.org/10.1126/science.1110625'], ['Vocat et al. Anosognosia for hemiplegia: a clinical-anatomical prospective study. Brain 2010', 'https://doi.org/10.1093/brain/awq297']]}
+]});
