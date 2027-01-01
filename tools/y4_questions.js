@@ -79,6 +79,14 @@ const NOTE = {
   'pr-path3-p102-q154': 'Two options are defensible in standard texts.',
   'pr-path3-p105-q164': 'Trauma is the commonest cause of subarachnoid blood overall. The key is right only for the spontaneous form.',
   'pr-rad3-p010-q11': 'A single enhancing lesion without known cancer can also be a high-grade glioma. The question does not separate them.',
+  'lec-neurology-03-16': 'Older keys name andexanet for apixaban. It left the US market in December 2025. Today PCC is used.',
+  'lec-neurology-03-05': 'The 2026 American guideline decides case by case when apixaban or a relative was taken in the last 48 hours.',
+  'b3-p010c-20': 'Since March 2025 tenecteplase is also FDA approved for stroke.',
+  'b3-p019j-15': 'The key follows the older rule for young patients. Today levodopa is also accepted when daily life suffers. At this age also test for Wilson disease.',
+  'lec-neurology-06-14': 'The slides give dexamethasone by weight. Guidelines today give adults 10 mg every 6 hours for 4 days.',
+  'lec-neurology-06-12': 'British advice from 2026 accepts platelets over 40,000. This patient is below both limits.',
+  'b3-p003c': 'Once pneumococcus is proven, ampicillin is usually no longer needed.',
+  'sh-neurology-05': 'Vasospasm: many sources say day 4 to 14, your slides say day 3 to 14.',
   'pr-rad3-p018-q2': 'At 10 days the exact term is subacute. "Chronic" is the best choice in this list.'};
 
 /* ---- "See it": opens the real scan, tracing or model of the site. First rules win, two at most ---- */
