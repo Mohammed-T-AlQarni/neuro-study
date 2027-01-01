@@ -86,8 +86,8 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | F2 | Module 2: Brain chemistry (5 to 8) | DONE 1 Jan 2027, d739cd6. Lectures 5 to 8; Dose lab |
 | F3 | Module 3: Support and growth (9 to 11) | DONE 1 Jan 2027, 89b5f8a. Lectures 9 to 11 |
 | F4 | Module 4: Sensing (12 to 15) | DONE 1 Jan 2027, c07d65d. Lectures 12 to 15; tool Find the field |
-| F5 | Module 5: Moving (16 to 18) | IN PROGRESS (1 Jan 2027) |
-| F6 | Module 6: Learning, feeling, thinking (19 to 24) | TODO |
+| F5 | Module 5: Moving (16 to 18) | DONE 1 Jan 2027, ad5f4de. Lectures 16 to 18; tool Learn a movement (own error, nothing stored) |
+| F6 | Module 6: Learning, feeling, thinking (19 to 24) | IN PROGRESS (1 Jan 2027) |
 | F7 | Module 7: How we know (25 to 26), then all tests | TODO |
 | F8 | Fact check by a session or agent that wrote none of it (ask the owner first) | TODO |
 
