@@ -454,3 +454,235 @@ What these drugs give to science is a third comparison. Sleep and anaesthesia ta
   {q: 'Complexity is above waking values under a psychedelic. The safest conclusion is:', o: ['Brain states vary more than usual', 'The person is more intelligent', 'The person is unconscious', 'The EEG is an artefact'], a: 'Brain states vary more than usual', w: 'The measure counts variety in the signal. It does not measure truth, value or intelligence.'}],
  r: [['Englot et al. Impaired consciousness in temporal lobe seizures: cortical slow activity. Brain 2010', 'https://doi.org/10.1093/brain/awq316'], ['Blumenfeld. What is a seizure network? 2014', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6287499'], ['Siegel et al. Psilocybin desynchronizes the human brain. Nature 2024', 'https://doi.org/10.1038/s41586-024-07624-5'], ['Schartner et al. Increased signal diversity with ketamine, LSD and psilocybin. Sci Rep 2017', 'https://doi.org/10.1038/srep46421']]}
 ]});
+window.COURSES.consc.units.push(
+{n: 'Measuring the brain', d: 'What each method sees, what it misses, and how it is used.', l: [
+{t: 'EEG in numbers: power and connectivity', m: 12, g: ['Turn a raw EEG into a spectrum and a connectivity value', 'Name the traps: reference, volume conduction, muscle', 'Say how well EEG numbers separate patient groups'],
+ s: [
+  {h: 'From lines to numbers', v: {eeg: 'closed', t: 0, win: 8, cap: 'Real EEG, eyes closed. The eye sees alpha at once. A computer needs a recipe.'}, p: `Reading by eye is fast and good for spikes. For consciousness research we need numbers that can be compared. The path is always similar:
+
+1. **Clean**: filter, remove bad electrodes, blinks and muscle.
+2. **Choose a reference**, for example the average of all electrodes.
+3. **Cut** into pieces of some seconds.
+4. **Compute**: power, connectivity, complexity.
+5. **Compare** with statistics that were planned before.
+
+Each step has choices. Two honest teams can take the same file and get different numbers. So a good paper writes down every choice, or shares the code.`},
+  {h: 'Power', v: {f: 'cs-night', cap: 'The power of one night. Each column is the spectrum of 30 seconds.'}, p: `**Absolute power** is how strong a band is, in µV². It depends on the skull, the electrodes and the age.
+
+**Relative power** is the share of a band in the whole. It avoids some of this, but it has its own trap: the shares add up to 100%. If delta rises, alpha **must** fall in the numbers, even if the alpha cells do exactly what they did before.
+
+In patients with disorders of consciousness the usual picture is: more **delta**, less **alpha**. Alpha that is present, lies at the back and reacts is a good sign.`, tool: {n: 'Try it: relative power', d: 'Open N3, then eyes closed. Watch how the four shares move together.', h: 'lab.html#consc/waves/s3'}, q: {q: 'Relative alpha falls from 40% to 20% while absolute alpha is unchanged. What happened?', o: ['Another band grew', 'Alpha cells died', 'The eyes closed', 'The filter was off'], a: 'Another band grew', w: 'Shares must add up to 100%. Always look at absolute values too.'}},
+  {h: 'Connectivity', v: {f: 'cs-conn', cap: 'A connectivity matrix, here from resting MRI. EEG gives the same kind of picture, for each band.'}, p: `Connectivity asks: do two places behave alike **more than by chance**?
+
+| Measure | Asks |
+| Coherence | Same rhythm, steady relation? |
+| Phase lag index | Steady relation **with a delay**? |
+| wSMI | Do the patterns share information? |
+| Granger, transfer entropy | Does the past of A help to predict B? |
+
+The last row is called "directed". It is a prediction, not a proof of a cause.
+
+Why insist on a delay? One strong source reaches **many electrodes at the same instant**, because current spreads through the head. This is **volume conduction**. Two electrodes then look connected although only one place is active. A real signal through nerve fibres needs milliseconds.`, q: {q: 'Two neighbouring electrodes show a perfect relation with zero delay. First thought?', o: ['One source seen twice', 'A very strong tract', 'A seizure on both sides', 'High consciousness'], a: 'One source seen twice', w: 'Volume conduction is instant. Measures that ignore zero delay protect against it, and may miss some true zero-delay links.'}},
+  {h: 'What works in patients', v: {eeg: 's3', t: 0, win: 12, cap: 'Deep sleep in a healthy person: much delta, little variety. Many unresponsive patients show a similar picture while their eyes are open.'}, p: `**2014, Paris**: 181 recordings with many electrodes, patients and healthy people. Dozens of measures were compared. The best families were:
+- power of **slow** waves (too much),
+- **complexity** (too low),
+- **information shared** over long distance (too little).
+
+**2018, Paris and Liège**: 327 recordings of patients. A computer learned on one group and was tested on another. It told unresponsive from minimally conscious with an area under the curve of about **0.77**.
+
+What is 0.77? Take one patient from each group: the computer orders them correctly in 77 of 100 pairs. A coin gives 50. That is useful for research and **not enough** for a decision about one person.`, q: {q: 'AUC 0.77 means that', o: ['77 of 100 mixed pairs are ordered correctly', '77% of patients are conscious', '77% will recover', '23% have no EEG'], a: '77 of 100 mixed pairs are ordered correctly', w: 'It describes how well two groups are separated, not the chance for one person.'}},
+  {h: 'Traps that fool good people', v: {eeg: 'mus', t: 4, win: 8, cap: 'Movement and muscle. Patients move more, or differently, than healthy people.'}, p: `- **Muscle and movement.** They differ between groups, so they create differences between groups.
+- **Drugs.** Benzodiazepines add beta, antiseizure medicines slow alpha.
+- **Drowsiness.** An unresponsive patient may be asleep during the recording. Note the eyes and the time.
+- **Circular diagnosis.** If the bedside label is wrong in 4 of 10, a perfect test will seem imperfect, and a test that copies the error will seem perfect.
+- **Too many measures, too few people.** 50 measures in 20 patients will always give "significant" ones.
+
+! When you read a paper, ask four things. Were drugs listed? Was the examiner blind to the EEG? Was the recipe fixed before? Was it tested on **new** patients?`}],
+ k: ['Relative power adds up to 100%: one band can only rise if another falls.', 'Zero delay between electrodes is often volume conduction.', 'Slow power, complexity and shared information are the most reliable EEG markers so far.', 'Group separation near 0.77 helps research and does not decide about one patient.'],
+ x: [{q: 'A new marker separates 12 from 12 patients perfectly. What do you want next?', o: ['A test on new patients elsewhere', 'Use on the ward at once', 'A larger font in the figure', 'More markers in the same 24'], a: 'A test on new patients elsewhere', w: 'Small groups give lucky results. Only new data show whether the marker holds.'},
+  {q: 'Why does the choice of reference matter?', o: ['Every line is a difference', 'It sets the time', 'It removes muscle', 'It changes the skull'], a: 'Every line is a difference', w: 'The EEG shows the voltage between two points. Change the second point and all values change.'},
+  {q: 'A patient group has more beta than healthy people. Simple explanation?', o: ['Benzodiazepines', 'Better attention', 'Deeper sleep', 'Younger age'], a: 'Benzodiazepines', w: 'Extra fast activity at the front is a classic drug effect.'}],
+ r: [['Sitt et al. Neural signatures of consciousness in patients. Brain 2014', 'https://doi.org/10.1093/brain/awu141'], ['Engemann et al. Robust EEG-based classification of states of consciousness. Brain 2018', 'https://doi.org/10.1093/brain/awy251'], ['Donoghue et al. Periodic and aperiodic components. Nat Neurosci 2020', 'https://doi.org/10.1038/s41593-020-00744-x']]},
+
+{t: 'Evoked potentials: the brain answers', m: 12, g: ['Explain averaging', 'Name MMN, P300 and N400 and what each needs', 'Explain why P3b is no longer a simple sign of consciousness'],
+ s: [
+  {h: 'A whisper in a stadium', v: {f: 'cs-n400', cap: 'Average of 100 related and 100 unrelated word pairs in one person. The lines part between 300 and 500 ms.'}, p: `The answer of the brain to one word is a few microvolts. The ongoing EEG is ten times larger. How can you see it?
+
+Show many words. Cut the EEG around each one and take the **mean**. What follows the word every time stays. Everything else is sometimes up, sometimes down, and cancels out. Noise falls with the **square root** of the number of trials: 100 trials, ten times less.
+
+What is left is an **evoked** or **event-related potential** (ERP). Names say direction and time: **N400** is negative, near 400 ms.`, tool: {n: 'Try it: find the signal', d: 'Start with one trial. Go up to 100 and see when you would believe it.', h: 'lab.html#consc/erp'}, q: {q: 'You go from 25 to 100 trials. The noise becomes', o: ['half as large', 'a quarter as large', 'the same', 'four times larger'], a: 'half as large', w: 'The square root of 4 is 2. Doubling the quality costs four times the trials.'}},
+  {h: 'Three waves to know', v: {lab: 'consc/maps/nets', s: 14, cap: 'The networks. MMN arises mostly in hearing areas; the late P300 spreads over frontal and parietal networks.'}, p: `| Wave | Brought out by | Needs attention? |
+| **MMN** (100 to 250 ms) | One odd tone among equal ones | No |
+| **P300**, late part P3b | An odd event that you look for | Yes |
+| **N400** | A word that does not fit | Partly |
+
+**MMN**, mismatch negativity, appears even when you read a book, and also in some patients in coma. There, its return predicts **waking up** quite well. Its absence predicts little.
+
+**N400** shows that a word was processed **for meaning**. If the N400 is there in a silent patient, language reached a high level. It does not prove that he understood it with awareness, because words that are masked and not seen can give a small N400 too.`},
+  {h: 'The local and global test', v: {eeg: 'open', t: 0, win: 8, cap: 'An awake, attentive person. The global rule is found only by someone who follows the sounds over many seconds.'}, p: `A clever design from Paris uses groups of five sounds.
+
+- **Local** rule: beep beep beep beep **boop**. The last sound is odd within one second. The brain answers with an MMN, **automatically**.
+- **Global** rule: if "beep beep beep beep boop" is played again and again, then five equal beeps are the **surprise**. To notice this you must keep the rule in mind for many seconds.
+
+The global answer was seen only in people who **noticed** the rule. Healthy people who were distracted lost it. Most unresponsive patients lacked it; some minimally conscious patients had it. These patient groups were small.
+
+So: present, it speaks strongly for consciousness. Absent, it says nothing, because aware people who do not attend lose it too.`, q: {q: 'A patient shows the local but not the global effect. What is right?', o: ['The hearing areas work; awareness is open', 'He is certainly unconscious', 'He is deaf', 'He follows commands'], a: 'The hearing areas work; awareness is open', w: 'The local effect needs no awareness. A missing global effect is also common in aware people who do not pay attention.'}},
+  {h: 'The fall of P3b', v: {lab: 'consc/maps/nets', s: 17, cap: 'Attention and control networks at a higher level. Is their late activity the experience, or the work after it?'}, p: `For years the P3b was the star. In experiments with pictures at the edge of seeing, "seen" trials had a large P3b and "missed" trials none. The global workspace theory took it as the **ignition** of consciousness.
+
+Then a simple question was asked: what if people see the picture but have **nothing to report**? In 2020 Cohen, Pitts and colleagues showed clearly visible pictures with no task. People saw them. The P3b was **gone**.
+
+So P3b seems to follow the use of an experience: deciding, remembering, pressing. What remained was an earlier negative wave over the sensory areas, near 200 ms, the **awareness negativity**. Is this the true correlate? That is being argued now.`, d: `The defenders answer: the participants may have paid less attention, or may have had a weaker form of access without a P3b. This is a good example of how the field moves. A marker is proposed, a smarter design takes away the report, and the marker fails or survives. These designs are called **no-report paradigms**.`, q: {q: 'What is the idea of a no-report paradigm?', o: ['To separate seeing from telling', 'To save time', 'To test people in coma only', 'To avoid statistics'], a: 'To separate seeing from telling', w: 'If brain activity disappears when nothing must be reported, it belonged to the report and not to the experience.'}},
+  {h: 'In the clinic', v: {f: 'ms-vep', cap: 'A visual evoked potential, the same method in daily use: how late does the answer of the visual cortex come?'}, p: `You know this method already. The **visual evoked potential** shows a slow optic nerve in multiple sclerosis. In coma after cardiac arrest, the **somatosensory** evoked potential of the median nerve is one of the best bad signs: if the cortical answer (N20) is missing on **both** sides after the first day, recovery of consciousness is very unlikely.
+
+Note the difference:
+- **Short latency** waves test the **wire**: nerve, brainstem, first cortex.
+- **Late** waves test the **use**: surprise, meaning, attention.
+
+! N20 missing on both sides is used for outlook after **cardiac arrest** and only together with other findings. After trauma, or with a neck injury or a swollen arm, it can mislead.`}],
+ k: ['Averaging keeps what follows the event and cancels the rest.', 'MMN is automatic, N400 shows processing of meaning, P3b needs a task.', 'The global effect speaks for consciousness when present; its absence proves nothing.', 'P3b disappears when a visible picture needs no report.'],
+ x: [{q: 'A comatose patient shows a clear MMN. This suggests', o: ['a better chance of waking', 'full awareness now', 'a hearing aid is needed', 'brain death'], a: 'a better chance of waking', w: 'The MMN shows that sensory memory in the cortex works. It does not prove awareness.'},
+  {q: 'N400 is present in a patient with no behaviour. The best statement is:', o: ['Words are processed for meaning', 'He agrees with what is said', 'He will speak soon', 'The EEG is wrong'], a: 'Words are processed for meaning', w: 'This is more than hearing and less than proof of understanding with awareness.'},
+  {q: 'Why did P3b lose its status?', o: ['It vanishes without a task though people see', 'It was never measured well in healthy people', 'It is found in animals but not in humans', 'It comes before the picture is shown'], a: 'It vanishes without a task though people see', w: 'A true correlate must be there whenever the experience is there.'}],
+ r: [['Bekinschtein et al. Conscious processing of auditory regularities. PNAS 2009', 'https://doi.org/10.1073/pnas.0809667106'], ['Cohen et al. Perceptual awareness and postperceptual processing. J Neurosci 2020', 'https://doi.org/10.1523/JNEUROSCI.0120-20.2020'], ['Dembski, Koch and Pitts. Perceptual awareness negativity. Trends Cogn Sci 2021', 'https://doi.org/10.1016/j.tics.2021.05.009'], ['N400 recording: M. van Vliet, neuroscience_tutorials', 'https://github.com/wmvanvliet/neuroscience_tutorials']]},
+
+{t: 'EEG microstates', m: 12, g: ['Explain how microstates are found', 'Read duration, occurrence, coverage and transitions', 'Judge a microstate paper in disorders of consciousness'],
+ s: [
+  {h: 'A film of maps', v: {f: 'cs-micro', cap: 'Above: four maps found in a real resting EEG (nose up, red positive, blue negative). Below: two seconds; the colour shows which map is active.'}, p: `So far we looked at electrodes one by one. Now look at all of them at **one instant**: you get a **map** of the voltage on the scalp.
+
+Play the film of maps and something surprising happens. The map does not change smoothly. It stays almost the same for about **60 to 120 ms**, then jumps to another one. These short stable periods are **microstates**. Dietrich Lehmann described them in the 1980s and called them possible "atoms of thought".
+
+Different maps must come from different active sources. So a change of map means a change of **network**. That is the strength of the method: millisecond steps, whole brain, cheap.`},
+  {h: 'The recipe', v: {eeg: 'closed', t: 0, win: 8, cap: 'The raw material: resting EEG with closed eyes. Alpha drives much of what microstates show.'}, p: `1. Filter (often 2 to 20 Hz or 1 to 40 Hz), clean, average reference.
+2. At every moment compute the **global field power** (GFP): how hilly is the map?
+3. Take the maps at the **peaks** of GFP. There the signal is strongest.
+4. **Cluster** them (k-means or a similar method). Plus and minus are treated as the same map, because the sign flips with every wave.
+5. Choose the **number** of maps. Four was the habit; five to seven often fit better.
+6. Give each moment the label of the map it fits best.
+
+In the picture above four maps explain **79%** of the variance at the peaks, and one microstate lasts **77 ms** on average.`, tool: {n: 'Look closer', d: 'The full microstate page of this site, with the same recording.', h: 'epi.html#micro'}, q: {q: 'Why is the sign of the map ignored?', o: ['The sign flips with each wave of the same source', 'The electrodes cannot measure plus', 'Negative maps are artefacts', 'The nose is always positive'], a: 'The sign flips with each wave of the same source', w: 'An alpha source swings between plus and minus ten times a second while the active network stays the same.'}},
+  {h: 'Four numbers', v: {lab: 'consc/maps/nets', s: 14, cap: 'Resting networks from MRI. Microstates have been linked to such networks, but the match is not one to one.'}, p: `| Number | Means |
+| **Duration** | How long one lasts, in ms |
+| **Occurrence** | How often per second |
+| **Coverage** | Share of the total time |
+| **Transitions** | Which follows which |
+
+They are not independent: coverage is roughly duration times occurrence.
+
+The classic maps have letters, **A to D**. Reviews link them, loosely, to sound and language (A), vision (B), self and memory (C), attention and control (D), and salience (E).
+
+Be careful with such labels. Studies disagree, the letters were not always given to the same maps, and one map can come from several sources.`, q: {q: 'Coverage of map D rises, duration stays the same. What must have risen?', o: ['Occurrence', 'GFP', 'The number of maps', 'The sampling rate'], a: 'Occurrence', w: 'Coverage is about duration times occurrence. If one stays, the other must change.'}},
+  {h: 'In disorders of consciousness', v: {f: 'tb-dai-swi', cap: 'Small bleeds from torn axons after trauma. When the long connections are damaged, network timing changes.'}, p: `The idea is attractive: no task, no effort, a bedside EEG of some minutes.
+
+What has been reported:
+- In one study time spent in **microstate D** in the alpha range helped to separate patient groups.
+- In 84 patients (27 minimally conscious, 57 unresponsive) the pattern of microstates differed with the level of consciousness.
+- During **hyperbaric oxygen** after trauma, microstate D increased in the minimally conscious group, and A in the unresponsive group.
+- In healthy people microstates become **longer** in deep sleep.
+
+So timing does change with consciousness. But studies are small, and they use different numbers of maps, filters and templates. Results for a single map often point in different directions.`, d: `Why would a microstate get longer? One reading: the brain moves less freely between networks. Another: there is simply more slow activity, so each map lasts longer because each wave is slower. Before you claim the first, you must exclude the second, for example by comparing with the spectrum of the same recording or with surrogate data that have the same spectrum.`},
+  {h: 'How to judge a microstate paper', v: {f: 'cs-n400', cap: 'A reminder from the last lecture: a real effect appears when many trials agree. The same is true for studies.'}, p: `1. **Maps**: how many, and why this number? Shown in a figure?
+2. **Template**: same maps for all groups, or separate? Separate maps can make a difference that is only a naming problem.
+3. **Recording**: eyes open or closed, minutes, electrodes, drugs, time of day.
+4. **Diagnosis**: CRS-R repeated, examiner blind?
+5. **Statistics**: four numbers times four maps are already 16 tests. Were they corrected?
+6. **Change over time**: same patients before and after? Was there a control group? Patients also recover by themselves.
+7. **Effect size** with an interval, not only p.
+
+For a **meta-analysis**, only combine values that mean the same: the same map, the same band, the same state of the eyes.
+
+! Until these points are solved, microstates are a research tool. They do not decide about a patient.`, q: {q: 'A study finds longer microstates after treatment, without a control group. What is missing?', o: ['Proof that time alone did not do it', 'A larger number of maps', 'A colour figure', 'A stronger filter'], a: 'Proof that time alone did not do it', w: 'Many patients improve by themselves in the first months. Without a comparison group the treatment gets the credit.'}}],
+ k: ['A microstate is a map that stays stable for about 60 to 120 ms.', 'Duration, occurrence, coverage and transitions describe the sequence.', 'Links between letters and networks are loose.', 'In disorders of consciousness the results are promising, small and hard to compare.'],
+ x: [{q: 'What does a jump from one map to another mean?', o: ['Other sources are now active', 'The electrode moved', 'The person blinked', 'The reference changed'], a: 'Other sources are now active', w: 'Different voltage maps must have different sources inside the head.'},
+  {q: 'Two studies report opposite results for "microstate C". First check?', o: ['Do the two maps C look the same?', 'Which journal is better?', 'Which group was older by name?', 'Was the font the same?'], a: 'Do the two maps C look the same?', w: 'Letters are given by hand or by template. The same letter can stand for different maps.'},
+  {q: 'Why can more delta alone lengthen microstates?', o: ['Slower waves change the map more slowly', 'Delta removes the GFP peaks', 'Delta comes from the eyes', 'It adds electrodes'], a: 'Slower waves change the map more slowly', w: 'So a longer duration may only repeat what the spectrum already showed.'}],
+ r: [['Michel and Koenig. EEG microstates as a tool for studying whole-brain networks. Neuroimage 2018', 'https://doi.org/10.1016/j.neuroimage.2017.11.062'], ['Tarailis et al. The functional aspects of resting EEG microstates: a systematic review. Brain Topogr 2024', 'https://doi.org/10.1007/s10548-023-00958-9'], ['Zhang et al. Microstates in disorders of consciousness, 84 patients. CNS Neurosci Ther 2022', 'https://doi.org/10.1111/cns.14003'], ['Microstates during hyperbaric oxygen therapy. CNS Neurosci Ther 2025', 'https://doi.org/10.1111/cns.70220'], ['MICROSTATELAB, toolbox with a tutorial. Brain Topogr 2024', 'https://doi.org/10.1007/s10548-023-01003-5']]},
+
+{t: 'fMRI and PET: pictures of blood and sugar', m: 11, g: ['Explain what BOLD and FDG measure', 'Compare the methods by time and place', 'Read the numbers of PET and fMRI in unresponsive patients'],
+ s: [
+  {h: 'What the scanner sees', v: {f: 'sl-fnd-fmri', cap: 'A published fMRI result. The coloured areas are a statistical comparison drawn on an anatomical scan, not a photograph of thoughts.'}, p: `Functional MRI does not see nerve cells. It sees **blood**.
+
+Active cells call for blood, and more oxygen arrives than they use. Blood with much oxygen disturbs the magnet less, so the signal rises by about 1 to 5%. This is the **BOLD** signal.
+
+It is **late**: it starts after 1 to 2 seconds and peaks after about 5. A thought that lasts 200 ms and another right after it melt into one hump.
+
+It is **relative**. There is no "activity = 7". You always compare: task against rest, seen against missed.`, q: {q: 'What does BOLD measure directly?', o: ['A change in blood oxygen', 'Spikes of single cells', 'Glucose use', 'Electrical current'], a: 'A change in blood oxygen', w: 'Nerve activity is inferred through the link between cells and blood vessels. That link can be damaged by stroke, drugs or age.'}},
+  {h: 'The trade-off', v: {eeg: 'rem', t: 3, win: 10, cap: 'EEG sees each tenth of a second. It cannot tell you which millimetre.'}, p: `| Method | Time | Place |
+| EEG, at the bedside | 1 ms | Centimetres |
+| MEG | 1 ms | About 1 cm |
+| fMRI | Seconds | 2 to 3 mm |
+| FDG PET | 30 minutes | About 5 mm |
+| Electrodes inside | 1 ms | 1 mm, few places |
+
+No method has everything. That is why strong studies use **several on the same question**. The large test of two theories in 2025 used fMRI, MEG and electrodes inside the skull, with 256 people in all.`},
+  {h: 'PET: sugar and receptors', v: {f: 'dm-ftdpet', cap: 'FDG PET in a patient with dementia. Areas that use less glucose show less colour: the front of the brain is affected.'}, p: `**FDG PET** shows how much **glucose** each area used during half an hour. The whole brain of a healthy person burns about 20% of the energy of the body. In unresponsive patients the brain runs at roughly **half** the normal rate.
+
+The place matters too. A network of frontal and parietal areas is low in unresponsive patients and partly kept in minimally conscious ones.
+
+**Receptor PET** uses other tracers. All maps in the [[brain maps tool::lab.html#consc/maps/gaba]] were made like this. They tell you where a drug **can** act.`, q: {q: 'Which question can receptor PET answer?', o: ['Where can this drug bind?', 'When did the thought begin?', 'Which fibres are torn?', 'Is there a seizure now?'], a: 'Where can this drug bind?', w: 'It shows the density of binding places. It has no useful time resolution.'}},
+  {h: 'In unresponsive patients', v: {lab: 'consc/maps/nets', s: 17, cap: 'The frontal and parietal areas (orange, green, red) whose glucose use falls most when awareness is lost.'}, p: `In Liège, 126 patients had repeated CRS-R examinations, FDG PET and an fMRI with mental tasks (Lancet 2014).
+
+| | FDG PET | fMRI task |
+| Finds minimally conscious patients | **93%** | 45% |
+| Agrees with the bedside | 85% | 63% |
+| Predicts the outcome at 1 year | 74% | 56% |
+
+And 13 of 41 patients (**32%**) who were unresponsive on the scale showed brain activity that fits with some consciousness. Nine of them later regained some consciousness.
+
+Why is the task so weak? It asks for hearing, language, memory, will and stillness, all at once. PET asks for nothing.`, q: {q: 'Why does FDG PET find more minimally conscious patients than an fMRI task?', o: ['It needs no cooperation', 'It is faster than EEG', 'It has no radiation', 'It measures speech'], a: 'It needs no cooperation', w: 'The patient lies still while the tracer is taken up. Every step that a task demands is a step at which an aware patient can fail.'}},
+  {h: 'Reading brain pictures with care', v: {f: 'cs-conn', cap: 'Connectivity depends on cleaning, on movement and on the chosen atlas. The picture hides these choices.'}, p: `- **Reverse inference.** "The insula lit up, so he felt disgust." The insula takes part in a hundred things. The step from area to feeling is weak.
+- **Threshold.** The colours start where the authors decided. An empty area is not a silent area.
+- **Many tests.** A brain has 100,000 points. Without correction some will always "light up". A famous joke study found "activity" in a dead salmon this way.
+- **Movement.** Half a millimetre is enough to fake connectivity.
+- **Small groups.** Linking brain to behaviour across people may need thousands.
+
+! With a patient, a picture convinces a family more than words. Say clearly what it shows, and what it cannot show.`, q: {q: 'A paper says: "the amygdala was active, so the patients were afraid". What is the error?', o: ['Reverse inference', 'Volume conduction', 'Averaging', 'Low sampling rate'], a: 'Reverse inference', w: 'The amygdala answers to many things: novelty, faces, value. Fear is one of several possibilities.'}}],
+ k: ['BOLD shows blood oxygen, seconds late; FDG PET shows glucose over half an hour.', 'EEG knows when, fMRI knows where.', 'In one large study PET found 93% of minimally conscious patients, the fMRI task 45%.', 'From an active area to a feeling is a weak step.'],
+ x: [{q: 'You want to know whether area A or area B answers first to a flash. Which method?', o: ['EEG or MEG', 'FDG PET', 'Resting fMRI', 'CT'], a: 'EEG or MEG', w: 'The order is a matter of tens of milliseconds. Blood is far too slow.'},
+  {q: 'PET shows kept metabolism in an unresponsive man. What do you do?', o: ['Repeat the CRS-R and look for a way to communicate', 'Tell the family that he is fully aware', 'Ignore it', 'Stop rehabilitation'], a: 'Repeat the CRS-R and look for a way to communicate', w: 'The scan changes the probability, and the work at the bedside follows from it.'},
+  {q: 'Why does fMRI need a comparison?', o: ['The signal has no absolute meaning', 'The magnet is too weak', 'The brain is silent at rest', 'It saves time'], a: 'The signal has no absolute meaning', w: 'Only differences between conditions or relations between areas can be read.'}],
+ r: [['Stender et al. PET and functional MRI in disorders of consciousness. Lancet 2014', 'https://doi.org/10.1016/S0140-6736(14)60042-8'], ['Logothetis. What we can do and what we cannot do with fMRI. Nature 2008', 'https://doi.org/10.1038/nature06976'], ['Hansen et al. Receptor maps of the human brain. Nat Neurosci 2022', 'https://doi.org/10.1038/s41593-022-01186-3']]},
+
+{t: 'Knock on the brain: TMS-EEG and complexity', m: 11, g: ['Explain the perturbational complexity index', 'Say what the numbers in patients mean', 'Separate complexity from noise'],
+ s: [
+  {h: 'Why not just listen?', v: {lab: 'consc/maps/nets', s: 14, cap: 'Cortical networks. Will a knock on one of them echo in the others?'}, p: `Listening to a resting brain has a weakness: two areas may look linked because a third drives both. If you want to know whether a bell is cracked, you **strike** it and listen to the sound.
+
+**Transcranial magnetic stimulation** (TMS) is the hammer. A short magnetic pulse starts activity in a small piece of cortex, through the intact skull. Sixty or more EEG electrodes record the echo for 300 ms.
+
+No hearing, no language, no will is needed. The patient does nothing. That makes it so interesting for people who cannot answer.`},
+  {h: 'Two kinds of echo', v: {eeg: 's3', t: 0, win: 12, cap: 'Natural deep sleep. In this state the echo of a pulse is one large wave that stays at home.'}, p: `| State | The echo |
+| Awake | Travels to distant areas, changes its shape many times |
+| Deep sleep, propofol, xenon | One big slow wave, dies near the coil |
+| REM dream, **ketamine** | Travels and changes again, as in waking |
+
+Look at the last row. In REM and under ketamine the person does not respond, but reports an experience afterwards. The echo is like waking. So it follows the **experience** and not the **response**. No other measure had shown this so clearly.
+
+In deep sleep the cells answer and then fall silent for a moment, the off-period. The chain is cut, as you saw in [[lecture 3::course.html#consc/3]].`, q: {q: 'Under ketamine the echo is complex although the person lies still. This fits with', o: ['experience without response', 'deep unconsciousness', 'a seizure', 'a broken coil'], a: 'experience without response', w: 'People wake from ketamine and tell vivid stories. The index stays in the conscious range.'}},
+  {h: 'One number: PCI', v: {f: 'cs-prop', cap: 'The passive way: the spectrum under propofol. PCI asks another question: how does the brain react?'}, p: `How do you turn an echo into a number? **Zip** it.
+
+A file full of repeats becomes very small when zipped. A rich file stays large. The **perturbational complexity index** (PCI) turns the echo into zeros and ones for each place and time and compresses it. Large means: it **spreads** (integration) and it is **different** in each place (differentiation).
+
+Only both together give a high number. One wave everywhere at once: easy to zip, low. A small local wave: also low.
+
+It was built to catch the idea behind **integrated information theory**. But you can use the number without believing the theory.`, tool: {n: 'Try it: a simpler cousin', d: 'The meter zips plain EEG, without a pulse. Compare deep sleep, REM and waking.', h: 'lab.html#consc/waves/rem'}, q: {q: 'An echo is the same large wave in all electrodes. Its PCI is', o: ['low', 'high', 'impossible to compute', 'negative'], a: 'low', w: 'It spreads but is the same everywhere, so it contains little information and compresses well.'}},
+  {h: 'The test in patients', v: {f: 'tb-dai-flair', cap: 'Brain injury with torn axons. If the connections are gone, the echo cannot travel.'}, p: `In 2016 the limit was set first in people who could **tell** whether they had been conscious: awake, asleep, dreaming, under anaesthesia, and patients who can speak. One border separated all of them.
+
+Then it was used in patients who cannot answer:
+- **38 minimally conscious** patients: **94.7%** were above the border.
+- **43 unresponsive** patients: **9** were above it.
+
+Who are these nine? Perhaps people whose consciousness is cut off from every exit. We cannot be sure, because nobody can ask them.
+
+What is missing: large studies from many centres, and an easy machine. Few hospitals have it. Patients with metal in the head or with seizures need extra care.`, q: {q: 'Why was the border first tested in people who could report?', o: ['Their answer shows if there was experience', 'They sleep longer and more deeply at night', 'Their skulls let the pulse pass better', 'The law demands healthy people first'], a: 'Their answer shows if there was experience', w: 'To test any meter of consciousness you need cases in which you know the truth. In unresponsive patients you do not.'}},
+  {h: 'Complexity is not magic', v: {eeg: 'open', t: 0, win: 8, cap: 'Awake, eyes open: varied activity. But pure noise would be even harder to compress.'}, p: `Three limits to remember:
+
+- **Noise is complex too.** White noise cannot be zipped at all. So a high number in a raw EEG may be muscle. PCI avoids part of this by counting only what the **pulse** changed.
+- **It measures capacity**, a brain that is able to have experience. It does not tell **what** is experienced, or whether there is pain.
+- **Complex is not conscious by definition.** A computer network or the cerebellum may score in some way. Whether that means experience depends on your theory.
+
+! For now: a high PCI in a silent patient is a strong reason to look again, talk to the patient and try every way of communication. A low PCI does not allow you to stop looking.`}],
+ k: ['TMS-EEG asks how the cortex reacts, not what it does by itself.', 'In waking, REM and ketamine the echo is rich; in deep sleep and propofol it is simple.', 'PCI found 94.7% of minimally conscious patients, and 9 of 43 unresponsive ones were above the border.', 'High complexity can also be noise: always ask how it was measured.'],
+ x: [{q: 'What is the main advantage of TMS-EEG over a command test?', o: ['The patient need not hear, understand or obey', 'It is cheaper and faster than using a mirror', 'It shows what the patient thinks about', 'It needs neither electrodes nor a computer'], a: 'The patient need not hear, understand or obey', w: 'Deaf, aphasic or paralysed patients can be tested.'},
+  {q: 'Which pair gives a similar echo?', o: ['REM and waking', 'N3 and waking', 'Propofol and REM', 'N3 and ketamine'], a: 'REM and waking', w: 'Both can carry experience. N3 without dreams and propofol form the other pair.'},
+  {q: 'An EEG full of muscle has very high complexity. What now?', o: ['Clean it before you interpret', 'Report high consciousness', 'Lower the border', 'Add more electrodes'], a: 'Clean it before you interpret', w: 'Muscle is irregular, so it raises the number without any change in the brain.'}],
+ r: [['Casali et al. A theoretically based index of consciousness. Sci Transl Med 2013', 'https://doi.org/10.1126/scitranslmed.3006294'], ['Casarotto et al. Stratification of unresponsive patients. Ann Neurol 2016', 'https://doi.org/10.1002/ana.24779'], ['Sarasso et al. Consciousness and complexity during propofol, xenon and ketamine. Curr Biol 2015', 'https://doi.org/10.1016/j.cub.2015.10.014']]}
+]});

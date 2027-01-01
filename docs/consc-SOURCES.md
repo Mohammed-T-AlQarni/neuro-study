@@ -9,6 +9,8 @@ The shell of the session reached only GitHub and the package registries, so no n
 | `img/co/cs-conn.webp` | `schaefer_400_mean_connectivity_matrix.csv`, github.com/MICA-MNI/BrainSpace, sorted by network | BSD 3-Clause |
 | `img/co/cs-night.webp` | `data_full_6hrs_100Hz` and its stages, github.com/raphaelvallat/yasa (tag v0.6.0), channel Cz, 30 s windows | BSD 3-Clause |
 | `img/co/cs-prop.webp` | `propofol_group_median_db_spectrogram.npy`, github.com/jamie-neuroscience/Multitaper-Sleep-and-Propofol-LoC, Zenodo 10.5281/zenodo.16919355 (10 volunteers, zero = last answer). The sleep-onset file in the same place was not used: its baseline is distorted by blinks | CC BY 4.0 |
+| `data/lab/cs_n400.json`, `img/co/cs-n400.webp` | `posthoc/subject04-epo.fif`, github.com/wmvanvliet/neuroscience_tutorials: 200 trials (100 related, 100 unrelated Dutch word pairs), electrode Pz, 50 samples per second | BSD 2-Clause |
+| `img/co/cs-micro.webp` | `data/eeg_microstates.json` of this site (PhysioNet Motor Movement/Imagery) | ODC-BY 1.0 |
 | Rhythm meter | The EEG files already in `data/eeg` | see `eeg.js` |
 
 Rhythm meter: one bipolar pair, 0.5 to 30 Hz, resampled to 128 per second, 8 s. Complexity = Lempel-Ziv phrases of the signal cut at its mean, divided by the mean of 6 random orders. Checked in Python: waking about 0.7, REM 0.65, N2 0.66, N3 0.46, spike and wave 0.5.
