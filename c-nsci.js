@@ -411,3 +411,163 @@ And remember the placebo: in many trials for depression and pain the placebo gro
   {q: 'A man sees insects and shakes on his third day in hospital. What did you forget to ask?', o: ['Alcohol', 'Travel', 'Family history', 'Vaccination'], a: 'Alcohol', w: 'Delirium tremens typically starts two to four days after the last drink.'}],
  r: [['OpenStax 14.1: Basic principles of pharmacology', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/14-1-basic-principles-of-pharmacology'], ['de la Fuente-Fernandez et al. Expectation and dopamine release: the placebo effect in Parkinson disease. Science 2001', 'https://doi.org/10.1126/science.1060937']]}
 ]});
+window.COURSES.nsci.units.push({n: 'Support and growth', d: 'The other half of the cells, how a brain is built, and what happens when it ages or is hurt.', l: [
+{t: 'Glia, energy and the barrier', m: 10, g: ['Give each glial cell its job', 'Explain how activity calls for blood', 'Say what opens the barrier and why it matters'],
+ s: [
+  {h: 'Not glue', v: {f: 'nb-glia', cap: 'Astrocytes, microglia, oligodendrocytes, and Schwann cells of the nerves.'}, p: `"Glia" means glue. For a century they were seen as filling. In the human brain they are about **as many** as the neurons, and nothing works without them.
+
+| Cell | Job | When it fails |
+| **Astrocyte** | Cleans, feeds, controls blood | Swelling, scar, glioma |
+| **Oligodendrocyte** | Myelin in brain and cord | Multiple sclerosis |
+| **Schwann cell** | Myelin in nerves | Guillain-Barré |
+| **Microglia** | Immune cell, prunes synapses | Inflammation |
+| **Ependyma** | Lines the ventricles | Ependymoma |
+
+Myelin is not finished in childhood. Practice, such as learning to juggle or play the piano, changes white matter in adults too.`, q: {q: 'Which cell is attacked first in multiple sclerosis?', o: ['The oligodendrocyte and its myelin', 'The Schwann cell and its myelin', 'The ependyma and its cilia', 'The red cell in the vessel'], a: 'The oligodendrocyte and its myelin', w: 'Nerves outside the brain and cord are spared, because Schwann cells make their myelin.'}},
+  {h: 'Astrocytes keep order', v: {f: 'nb-astro', cap: 'Left: an astrocyte around a synapse. Right: its feet on the wall of a vessel.'}, p: `One astrocyte touches up to two million synapses in man. Its daily work:
+
+- **Glutamate** out of the gap.
+- **Potassium** out of the space. Each spike leaves some outside. Too much makes all cells fire.
+- **Water** through channels called **aquaporin-4**, mostly at its feet on the vessels.
+- **Sugar** from the blood to hungry neurons.
+
+! Antibodies against aquaporin-4 cause **neuromyelitis optica**: severe optic neuritis, a long lesion in the cord, hiccups or vomiting for days. It looks like multiple sclerosis, but some MS drugs make it **worse**. Send the antibody.`, q: {q: 'Vomiting for two weeks, then a long cord lesion over four vertebrae. Which antibody do you send?', o: ['Aquaporin-4', 'Acetylcholine receptor', 'GAD', 'NMDA receptor'], a: 'Aquaporin-4', w: 'The vomiting centre in the medulla, the area postrema, is rich in this water channel. Ask for MOG antibodies too.'}},
+  {h: 'Hungry, with an empty cupboard', v: {f: 'nb-bbb', cap: 'Sugar needs a carrier to cross the wall. Oxygen passes freely.'}, p: `The brain has almost no store. When the heart stops, consciousness is gone in about **10 seconds**, and cells begin to die within minutes.
+
+- **Fuel**: glucose, through the carrier **GLUT1**. In long fasting, **ketones**.
+- **Supply on demand**: active areas send signals, arteries widen within a second or two, and more blood comes than is used. This extra is what **fMRI** sees.
+
+If the gene for GLUT1 is faulty, a child has seizures and a **low sugar in the CSF** with normal blood sugar. The **ketogenic diet** goes around the lock and is the treatment.
+
+! Every confused, seizing or paralysed patient gets a **finger-prick glucose** first. Low sugar can imitate a stroke.`, q: {q: 'A child has seizures, blood sugar 90, CSF sugar 30, no infection. Which treatment fits?', o: ['Ketogenic diet', 'More sweets', 'Insulin', 'Antibiotics'], a: 'Ketogenic diet', w: 'GLUT1 deficiency: glucose cannot get in, ketones can.'}},
+  {h: 'The barrier and the wash', v: {f: 'in-ring-gbm', cap: 'Contrast has leaked into the rim of a glioblastoma. Here the barrier is open.'}, p: `The barrier fails in tumours, inflammation, stroke and very high blood pressure. On MRI, **contrast** then leaks out and the lesion is bright. So "enhancement" means: **the wall is open here**.
+
+How is waste removed? In 2012 the **glymphatic** idea appeared: CSF runs along arteries into the tissue and takes waste out along veins, mostly in **sleep**. It became famous.
+
+It is not settled. A study in mice in 2024 found that clearance was **lower** in sleep and anaesthesia. Others defend the first result and criticise the method. What stands: there is exchange between CSF and tissue, and lymph vessels do exist in the **dura**.`, q: {q: 'A lesion enhances with contrast. What does this tell you directly?', o: ['The blood-brain barrier is open', 'The lesion is a cancer', 'The lesion is very old', 'The tissue has no blood'], a: 'The blood-brain barrier is open', w: 'Tumour, abscess, fresh MS plaque and subacute stroke can all do this.'}},
+  {h: 'Microglia: guard and gardener', v: {f: 'nb-micro', cap: 'Microglia watch, touch synapses, eat debris and send signals.'}, p: `Microglia come from the **yolk sac** before birth, not from the other brain cells. They move their arms all the time and check every corner within hours.
+
+- In development they **eat weak synapses**, marked with complement proteins.
+- After damage they clean, and call for help.
+- If they do not calm down, they harm.
+
+Genes for the risk of late **Alzheimer** disease, above all **TREM2**, are active mainly in microglia. So the disease is not only a matter of neurons.
+
+! They also react to infection of the body. An old person with a urine infection may become confused although no germ is in the brain. Signals cross the barrier, and the brain answers.`}],
+ k: ['About as many glia as neurons, each kind with its own disease.', 'Astrocytes remove glutamate, potassium and water. Aquaporin-4 antibodies cause NMO.', 'No store: 10 seconds without blood and consciousness is lost. Check glucose first.', 'Enhancement means an open barrier. The washing in sleep is debated.'],
+ x: [{q: 'What does fMRI measure in the end?', o: ['Extra blood that activity calls for', 'The electric field of each spike', 'The sugar inside the neurons', 'The number of glial cells'], a: 'Extra blood that activity calls for', w: 'Neurovascular coupling brings more oxygen than is used.'},
+  {q: 'Where do microglia come from?', o: ['The yolk sac', 'The neural tube', 'The neural crest', 'The bone marrow of adults'], a: 'The yolk sac', w: 'They enter the brain early and renew themselves there.'},
+  {q: 'A man with diabetes has sudden right weakness and cannot speak. First test at the bedside?', o: ['Blood glucose', 'Lumbar puncture', 'EEG', 'Nerve conduction'], a: 'Blood glucose', w: 'It takes ten seconds and can change everything. Then CT without delay.'}],
+ r: [['OpenStax 1.1: Building a nervous system', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/1-1-building-a-nervous-system'], ['von Bartheld et al. The search for true numbers of neurons and glial cells. J Comp Neurol 2016', 'https://doi.org/10.1002/cne.24040'], ['Miao et al. Brain clearance is reduced during sleep and anesthesia. Nat Neurosci 2024', 'https://doi.org/10.1038/s41593-024-01638-y']]},
+
+{t: 'How a brain is built', m: 11, g: ['Follow the steps from plate to cortex', 'Explain pruning and critical periods', 'Link each step to a disorder'],
+ s: [
+  {h: 'A plate becomes a tube', v: {f: 'nb-neur', cap: 'The neural plate folds, the edges meet, the tube closes.'}, p: `In the **third week** a strip of outer skin is told to become brain. It folds, and the edges meet. By day **28** the tube is closed. Many women do not yet know that they are pregnant.
+
+- Open at the **tail** end: **spina bifida**.
+- Open at the **head** end: **anencephaly**.
+
+! **Folic acid** before conception prevents most of these defects: 0.4 mg a day for every woman who may become pregnant, more (often 4 to 5 mg) after an affected child. **Valproate** raises the risk of malformations to about **one in ten** and harms later learning. Do not start it in a girl or woman who can become pregnant if there is any other way.
+
+Cells from the edges, the **neural crest**, wander off and become nerve ganglia, pigment cells and parts of the face.`, q: {q: 'Why is folic acid too late when the pregnancy test is positive?', o: ['The tube closes by day 28', 'The stomach cannot absorb it then', 'The tube closes in month six', 'It works only on the father'], a: 'The tube closes by day 28', w: 'It must be in the body before conception.'}},
+  {h: 'Born below, climb up', v: {f: 'nb-cort', cap: 'Cortex of a mouse before birth. Each new group of neurons climbs past the older ones.'}, p: `Neurons are born deep, at the **ventricle**, and climb along the long fibres of **radial glia** to the surface. The cortex is built **inside-out**: the first ones stay deep, later ones pass them. Inhibitory cells come from another place and travel **sideways**.
+
+Most neurons of your cortex were born before the middle of pregnancy. At the peak it is some 200,000 each minute.
+
+If the climb fails:
+- **Lissencephaly**: smooth brain, severe seizures.
+- **Heterotopia**: grey matter in the wrong place. Seizures often begin in the teens.
+- **Focal cortical dysplasia**: a frequent cause of epilepsy that medicines do not stop. Easy to overlook on MRI, and surgery can cure.`, q: {q: 'Which neurons of the cortex are the youngest?', o: ['Those near the surface', 'Those nearest the ventricle', 'Those in the deepest layer', 'All have the same age'], a: 'Those near the surface', w: 'Later neurons climb past the earlier ones. Only the outermost layer is an exception.'}},
+  {h: 'Finding the way', v: {f: 'nb-guide', cap: 'The tip of a growing axon reads signals that attract it or push it away.'}, p: `Each axon has a moving hand at its tip, the **growth cone**. It feels its way by signals:
+- **netrin**: come here,
+- **slit** and **semaphorin**: go away,
+- **contact** with other cells.
+
+So fibres cross the midline at the right place, once, and never return. In a rare defect of the slit receptor (ROBO3) the pyramidal tract does not cross, and the eyes cannot look sideways.
+
+Then selection starts. **Far more** neurons are made than needed. Each must win a little of a growth factor, such as **NGF**, from its target. Those that do not get it kill themselves in an orderly way, by **apoptosis**.`, q: {q: 'Why do many healthy neurons die before birth?', o: ['They did not win enough growth factor', 'They were infected by a virus', 'The mother had too little iron', 'They had too many vesicles'], a: 'They did not win enough growth factor', w: 'In this way the number of neurons fits the size of the target.'}},
+  {h: 'Too many, then fewer', v: {f: 'nb-prune', cap: 'Number of synapses in three areas. Vision peaks in the first year, the prefrontal cortex later, and it is pruned into adolescence.'}, p: `After birth **synapses** explode, and then they are cut back. Rule of the game: cells that fire **together** keep their contact, the others lose it.
+
+- **Visual** cortex: peak in the first year.
+- **Prefrontal** cortex: peak in childhood, pruning through the teens and into the twenties.
+- **Myelin** follows the same order, back to front.
+
+So a teenager has a full engine of reward and emotion and brakes that are still being built.
+
+Is pruning wrong in illness? In **schizophrenia**, which often starts at this age, a gene that marks synapses for removal (complement **C4**) raises the risk. In some forms of **autism** there may be too many contacts. Both are ideas with support, not proven causes.`, q: {q: 'Which area finishes last?', o: ['Prefrontal cortex', 'Visual cortex', 'Brainstem', 'Primary motor cortex'], a: 'Prefrontal cortex', w: 'It matures into the twenties.'}},
+  {h: 'Windows that close', v: {f: 'nb-corr', cap: 'Inputs that fire together win. Weak and lonely inputs are removed.'}, p: `In the 1960s Hubel and Wiesel closed **one eye** of kittens for some weeks. Afterwards the eye was healthy, but the cortex no longer listened to it. In an **adult** cat the same did nothing. This is a **critical period**.
+
+It opens when inhibitory cells mature. It closes when nets of sugar and protein form around them.
+
+For you this means:
+- **Cataract at birth**: operate within weeks.
+- **Squint or unequal glasses**: cover the good eye early, best before the age of 7. Otherwise **amblyopia** stays.
+- **Deafness**: a cochlear implant works best in the first years.
+- **Neglect** in the first two years: placement in a good family **early** repairs more than late.
+
+! White reflex in the eye of a baby: refer **today**. Cataract or retinoblastoma.`, q: {q: 'Why does covering the good eye help in amblyopia?', o: ['The weak eye gets cortex again', 'The good eye must take a rest', 'The lens becomes clear again', 'The squint muscle grows back'], a: 'The weak eye gets cortex again', w: 'The two eyes compete for space in the visual cortex while the window is open.'}}],
+ k: ['The tube closes by day 28: folic acid before conception, no valproate if avoidable.', 'The cortex is built inside-out. Errors of the climb cause epilepsy.', 'Too many cells and synapses are made, then use decides which stay.', 'Critical periods: cataract, squint and deafness cannot wait.'],
+ x: [{q: 'A girl of 15 has her first seizures. MRI shows grey matter lining the ventricles. What went wrong?', o: ['The migration of neurons', 'The closure of the tube', 'The pruning of synapses', 'The making of myelin'], a: 'The migration of neurons', w: 'Periventricular heterotopia: cells that never left their birthplace.'},
+  {q: 'Which medicine should be avoided most in a woman who may become pregnant?', o: ['Valproate', 'Lamotrigine', 'Levetiracetam', 'Paracetamol'], a: 'Valproate', w: 'Malformations in about one in ten, and lower school results.'},
+  {q: 'An adult loses sight in one eye for a month by a cataract. After surgery the cortex', o: ['still works for this eye', 'has forgotten this eye', 'must be trained for years', 'sees only black and white'], a: 'still works for this eye', w: 'The critical period is over, for better and for worse.'}],
+ r: [['OpenStax 5.3: Synapse formation and maturation', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/5-3-synapse-formation-and-maturation'], ['OpenStax 5.4: Experience dependent plasticity', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/5-4-experience-dependent-plasticity'], ['Sekar et al. Schizophrenia risk from complex variation of complement component 4. Nature 2016', 'https://doi.org/10.1038/nature16549'], ['Hubel and Wiesel. The period of susceptibility to unilateral eye closure in kittens. J Physiol 1970', 'https://doi.org/10.1113/jphysiol.1970.sp009022']]},
+
+{t: 'Ageing, death and recovery of neurons', m: 10, g: ['Separate normal ageing from disease', 'Name the protein behind each degeneration', 'Say what recovers and what does not'],
+ s: [
+  {h: 'Normal ageing', v: {f: 'dm-mta0', cap: 'Hippocampi without shrinkage (grade 0) in an older person of a population study.'}, p: `Healthy ageing does **not** kill masses of neurons, as people once believed. What changes:
+
+- **Synapses** and dendrites become fewer, above all in the prefrontal cortex.
+- **White matter** wears: small vessels, thin myelin. Thinking becomes slower.
+- The brain shrinks by a few tenths of a percent each year after 60.
+
+Slower speed and searching for names: normal. Word knowledge and judgement stay or grow.
+
+Not normal: getting lost on a known way, asking the same question again and again, needing help with money.
+
+! The question that separates best: "**Can he still do alone what he did two years ago?**" Ask the family, not only the patient.`, q: {q: 'Which change at 75 is not part of normal ageing?', o: ['Getting lost near home', 'Slower mental arithmetic', 'Searching for a name', 'Needing longer to learn'], a: 'Getting lost near home', w: 'Loss of function in daily life points to disease.'}},
+  {h: 'Misfolded proteins', v: {f: 'nb-alz', cap: 'Alzheimer disease: shrinkage, amyloid plaques outside the cells, tau tangles inside.'}, p: `Nearly all degenerations have a protein that folds wrongly and clumps:
+
+| Protein | Disease |
+| **Amyloid and tau** | Alzheimer |
+| **Tau alone** | PSP, CBD, some frontotemporal dementia |
+| **Alpha-synuclein** | Parkinson, Lewy body, MSA |
+| **TDP-43** | Motor neuron disease, frontotemporal dementia |
+| **Huntingtin** | Huntington |
+| **Prion protein** | Creutzfeldt-Jakob |
+
+Two ideas explain much:
+- **Spread**: a wrong protein makes its neighbour wrong, from cell to cell along fibres. So each disease follows a path.
+- **Selective weakness**: the same protein is in all cells, but only some die. Large, busy cells with long axons go first.`, q: {q: 'Parkinson disease, Lewy body dementia and MSA share which protein?', o: ['Alpha-synuclein', 'TDP-43', 'Huntingtin', 'Prion protein'], a: 'Alpha-synuclein', w: 'They are called synucleinopathies. REM sleep behaviour disorder can come years before.'}},
+  {h: 'Two ways to die', v: {f: 'dm-plaques', cap: 'Plaques and tangles under the microscope. The process starts many years before the first symptom.'}, p: `- **Necrosis**: sudden, no energy, the cell bursts and its contents inflame the neighbours. The **core** of a stroke, minutes.
+- **Apoptosis**: orderly, the cell packs itself and is eaten silently. Hours to days, in the rim around a stroke, and in development.
+
+Between them lies the **penumbra**: silent but alive. In a typical large stroke about **1.9 million neurons** die each minute without treatment. This is why an ambulance drives fast.
+
+Slow disease gives another picture. In Alzheimer disease amyloid rises some **15 to 20 years** before memory fails. Antibodies that remove it (lecanemab, donanemab) slow decline by about a quarter to a third over 18 months, with a risk of brain swelling and bleeding. A start, not a cure.`, q: {q: 'What is the penumbra?', o: ['Tissue that is silent but still alive', 'Tissue that has burst and is dead', 'The scar after one year', 'The normal side of the brain'], a: 'Tissue that is silent but still alive', w: 'It can be saved by opening the vessel.'}},
+  {h: 'Why nerves regrow and the cord does not', v: {f: 'nb-ms', cap: 'Damaged myelin slows and blocks the signal. In MS part of the myelin can be rebuilt.'}, p: `| | Nerve | Brain and cord |
+| **Cut axon** | Grows about **1 mm a day** | Hardly grows |
+| **Helpers** | Schwann cells build a road | Myelin debris says stop |
+| **Scar** | Small | Dense, by astrocytes |
+
+Nogo and other proteins of central myelin **block** growth. An antibody against Nogo-A was tested in new cervical cord injury: the main result was negative, with a hint of benefit in incomplete injuries.
+
+Are new neurons born in adults? In many animals yes, in the **hippocampus**. In man it is disputed since 2018. A study in Science in 2025 found dividing precursor cells in adults, with great differences between people. How much they matter is open.
+
+! A nerve is cut 20 cm away from its muscle: count about **200 days**. Tell the patient at the start.`, q: {q: 'How fast does a cut nerve regrow?', o: ['About 1 mm a day', 'About 1 cm a day', 'About 1 mm a year', 'It never regrows'], a: 'About 1 mm a day', w: 'This number tells you when to expect the first movement.'}},
+  {h: 'The brain takes another road', v: {f: 'os-homun', cap: 'Maps of the body are not fixed. Neighbours take over an area that has lost its input.'}, p: `After a stroke neurons do not come back. People do recover, and most of it comes in the **first three months**:
+
+1. Swelling goes and silent tissue wakes up.
+2. Neighbouring areas and old side paths take over.
+3. **Practice** tells the brain which new contacts to keep.
+
+What helps: **many repeats** of real tasks. Tying the good hand for some hours a day helps patients who can already move the weak one a little.
+
+What does not: in the large AVERT trial very early and very frequent getting up in the first 24 hours gave **worse** results than usual care. More is not always better.
+
+! Reorganisation can hurt too: **phantom pain** after amputation is linked to it, though the exact cause is debated.`}],
+ k: ['Ageing slows; disease takes away what a person could do alone.', 'Each degeneration has a protein, and it spreads along connections.', 'Core: minutes. Penumbra: hours. Alzheimer: decades.', 'Nerves regrow 1 mm a day, the cord does not. Recovery after stroke needs practice, most in three months.'],
+ x: [{q: 'Which protein links motor neuron disease and frontotemporal dementia?', o: ['TDP-43', 'Amyloid', 'Alpha-synuclein', 'Aquaporin-4'], a: 'TDP-43', w: 'Ask patients with one disease for signs of the other.'},
+  {q: 'Why does a cut in the spinal cord not heal like a cut in a nerve?', o: ['The surroundings block growth', 'The neurons are too young', 'There is no blood in the cord', 'The axons grow too fast'], a: 'The surroundings block growth', w: 'Myelin proteins, a dense scar, and a weaker growth program.'},
+  {q: 'What is the strongest tool for recovery after stroke that we have?', o: ['Repeated practice of real tasks', 'Complete rest for three months', 'High doses of vitamins', 'Getting up every hour on day one'], a: 'Repeated practice of real tasks', w: 'Use strengthens the new paths.'}],
+ r: [['Saver. Time is brain, quantified. Stroke 2006', 'https://doi.org/10.1161/01.STR.0000196957.55928.ab'], ['van Dyck et al. Lecanemab in early Alzheimer disease. N Engl J Med 2023', 'https://doi.org/10.1056/NEJMoa2212948'], ['AVERT: Efficacy and safety of very early mobilisation after stroke. Lancet 2015', 'https://doi.org/10.1016/S0140-6736(15)60690-0'], ['Dumitru et al. Identification of proliferating neural progenitors in the adult human hippocampus. Science 2025', 'https://doi.org/10.1126/science.adu9575']]}
+]});
