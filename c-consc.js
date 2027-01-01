@@ -886,3 +886,161 @@ Also: noting the time of an urge is hard, and moving a finger for no reason is n
   {q: 'What do ego dissolution and out-of-body experiences have in common?', o: ['Experience goes on with a changed self', 'Consciousness is absent in both', 'Both prove that the mind leaves the body', 'Both happen only during seizures'], a: 'Experience goes on with a changed self', w: 'This is why they are interesting: self and experience can come apart.'}],
  r: [['Blanke et al. Stimulating illusory own-body perceptions. Nature 2002', 'https://doi.org/10.1038/419269a'], ['Ehrsson et al. Touching a rubber hand. J Neurosci 2005', 'https://doi.org/10.1523/JNEUROSCI.0800-05.2005'], ['Lush et al. Trait phenomenological control predicts the rubber hand illusion. Nat Commun 2020', 'https://doi.org/10.1038/s41467-020-18591-6'], ['Schurger et al. An accumulator model for activity before self-initiated movement. PNAS 2012', 'https://doi.org/10.1073/pnas.1210467109'], ['Schurger et al. What is the readiness potential? Trends Cogn Sci 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8192467'], ['Berti et al. Shared cortical anatomy for motor awareness and motor control. Science 2005', 'https://doi.org/10.1126/science.1110625'], ['Vocat et al. Anosognosia for hemiplegia: a clinical-anatomical prospective study. Brain 2010', 'https://doi.org/10.1093/brain/awq297']]}
 ]});
+window.COURSES.consc.units.push({n: 'Experiments on awareness', d: 'Same input, different experience: how the field looks for what makes the difference.', l: [
+{t: 'Hide it or let two fight: masking and rivalry', m: 11, g: ['Explain the contrast method', 'Say what masking shows about the threshold of seeing', 'Say what rivalry shows, and why reports confuse it'],
+ s: [
+  {h: 'One trick behind a thousand studies', v: {lab: 'consc/maps/nets', s: 10, cap: 'The brain at the level of the visual cortex. Which of these areas change when only the experience changes?'}, p: `How do you study experience in a laboratory? Find two moments with the **same input** and a **different experience**. Then compare the brain. What differs is a candidate for a **neural correlate of consciousness**, NCC: the smallest set of brain events that is enough for one experience.
+
+| Method | The eye gets | You see |
+| **Masking** | A digit, then a pattern | Digit or nothing |
+| **Rivalry** | Two pictures, one per eye | One, then the other |
+| **Blink, blindness to change** | A clear picture | It, or not it |
+| **Brain damage** | Light in a blind field | Nothing, or "something" |
+
+Before you trust a difference, ask: is it the experience itself, something **before** it (luck, attention), or something **after** it (remembering, pressing a button)?`, q: {q: 'What is kept the same in the contrast method?', o: ['The input to the senses', 'The experience', 'The answer of the person', 'The activity of the brain'], a: 'The input to the senses', w: 'If the input changed as well, you could not tell which of the two made the brain differ.'}},
+  {h: 'Masking: a gap of 50 milliseconds', v: {eeg: 'open', t: 2, win: 6, cap: 'Six seconds of waking EEG. The whole story of masking happens in a third of one second.'}, p: `A digit is shown for a moment. A pattern follows at the same place. If the gap is short, people see only the pattern. Let it grow, and at about **50 ms** the digit appears, and it does so quite **suddenly**.
+
+Paris, 2007: the EEG was recorded at each gap.
+
+1. Up to about **250 ms** the visual areas answer, whether the digit is seen or not. They work with something unseen.
+2. After about **270 ms** comes a split. For seen digits a large, wide activity starts over frontal, parietal and temporal areas. For unseen digits it stays away.
+
+The authors call this **ignition**. It is the main evidence for the global workspace.
+
+Objection: seen digits are also **reported**. In tasks without report the late activity shrinks or is gone, see [[lecture 11::course.html#consc/11]].`, tool: {n: 'Try it: hide a number', d: '24 rounds on your own screen. Find your own gap.', h: 'lab.html#consc/self/mask'}, q: {q: 'What happens in the first 250 ms after an unseen digit?', o: ['The visual areas still process it', 'Nothing at all in the cortex', 'The frontal lobe ignites at once', 'The eyes close without notice'], a: 'The visual areas still process it', w: 'So activity in the visual cortex alone is not proof of seeing.'}},
+  {h: 'How unseen is unseen?', v: {f: 'cs-n400', cap: 'Averaging shows small effects. But were the trials really unseen?'}, p: `Many studies say: "People saw nothing, yet they guessed right." There are two ways to check "nothing":
+
+- **Ask**: "Did you see it?" Careful people say no even when they saw a little.
+- **Force a choice** and count. If they are at chance, the signal did not get through at all.
+
+These two often disagree. Is being right while saying "no" unconscious seeing, or just caution?
+
+In 2015 a study let people **bet** on which of two moments they had judged better. People bet well: when they were right more often than chance, they also had a feeling for it. The authors found **no evidence** for seeing without awareness in that task.
+
+So unconscious processing exists, but much of it is probably **smaller** than the older books say.`, q: {q: 'A person says "I saw nothing" but is right in 60 of 100 with two choices. What is a fair reading?', o: ['Some signal was used; awareness is not clear', 'This is proof of unconscious seeing', 'The person is lying about the task', 'This result is the same as pure chance'], a: 'Some signal was used; awareness is not clear', w: 'He may be careful with the word "see". A single yes-or-no question cannot decide it.'}},
+  {h: 'Rivalry: two pictures, one experience', v: {f: 'os-field', cap: 'Signals of both eyes meet in the visual cortex. If they do not fit, they compete.'}, p: `Show a house to the left eye and a face to the right. You do not see a mixture. You see the house, then after some seconds the face, then the house. The eyes get **the same** all the time.
+
+Monkeys were trained to report what they saw, while single cells were recorded:
+
+- In the **early** visual areas only a **small part** of the cells followed the experience. Most followed the eye.
+- In the **lower temporal lobe** almost **all** followed the experience.
+
+So the closer to the temporal lobe, the nearer to what is seen. This does not make the temporal lobe the seat of consciousness. It shows where the **content** of vision is represented as you see it.`, tool: {n: 'Try it: the cube that turns', d: 'One drawing, two views. Measure how long each lasts.', h: 'lab.html#consc/self/cube'}, q: {q: 'In rivalry, cells of the lower temporal lobe mostly follow', o: ['what is seen', 'what is in the left eye', 'the light on the retina', 'the movement of the hand'], a: 'what is seen', w: 'In V1 most cells go on answering to the picture in the eye, also while it is not seen.'}},
+  {h: 'The button problem', v: {lab: 'consc/maps/nets', s: 18, cap: 'Orange and pink: control and salience networks. Are they active for seeing, or for telling?'}, p: `When the picture in rivalry changes, the **frontal** lobe lights up in the scanner. Does it make the change?
+
+In 2014 a group in Germany removed the button. They read the change from the **eyes**: the pupil and small following movements tell which picture is seen. Result: much of the frontal activity **went away**. What was left sat in the back of the brain.
+
+Careful: critics answered that not all frontal areas went quiet, and that people who have nothing to do also pay less **attention**. So the study weakens the idea that the front makes the experience. It does not remove it.
+
+The lesson for every paper: **what did the person have to do?** The same question decides half of the fights in the next part.`}],
+ k: ['Keep the input the same, let the experience change, compare the brain.', 'In masking the digit appears at a gap of about 50 ms, and a wide late activity comes with it.', 'In rivalry early cells follow the eye, cells of the temporal lobe follow the experience.', 'Always ask whether a signal belongs to seeing or to telling.'],
+ x: [{q: 'What does NCC mean?', o: ['The smallest brain events enough for an experience', 'Every brain event that comes before an experience', 'The part of the brain that is largest in humans', 'A score for patients who cannot give any answer'], a: 'The smallest brain events enough for an experience', w: 'It is a correlate. Why it goes with experience is a further question.'},
+  {q: 'In a masking study the frontal activity is strong only for seen digits. Best next step?', o: ['Repeat it without any report', 'Conclude that it makes the seeing', 'Use a brighter digit for all', 'Record only from the frontal lobe'], a: 'Repeat it without any report', w: 'Seen digits were also named and remembered. That alone can explain the activity.'},
+  {q: 'Why is rivalry useful?', o: ['The experience changes while the input does not', 'The input changes while the experience does not', 'Both eyes are closed during the experiment', 'It works only in people with brain damage'], a: 'The experience changes while the input does not', w: 'It is the cleanest form of the contrast method.'}],
+ r: [['Del Cul et al. Brain dynamics underlying the nonlinear threshold for access to consciousness. PLoS Biol 2007', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1988856'], ['Sheinberg and Logothetis. The role of temporal cortical areas in perceptual organization. PNAS 1997', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC20383'], ['Frässle et al. Binocular rivalry: frontal activity relates to introspection and action. J Neurosci 2014', 'https://doi.org/10.1523/JNEUROSCI.4403-13.2014'], ['Peters and Lau. Human observers have optimal introspective access. eLife 2015', 'https://doi.org/10.7554/eLife.09651']]},
+
+{t: 'Blindsight and neglect: two ways to lose half the world', m: 11, g: ['Tell hemianopia, blindsight and neglect apart', 'Explain the debate about blindsight', 'Examine for neglect at the bedside'],
+ s: [
+  {h: 'Seeing without seeing', v: {path: 'opt', cap: 'The visual pathway from the eye to the back of the brain. Damage at the end makes half of the field blind.'}, p: `When **V1** is destroyed on one side, the opposite half of the field is blind. In 1974 Lawrence Weiskrantz asked such a patient to **guess** anyway: where was the light? Was the line flat or upright? "D.B." said that he saw nothing, and guessed far better than chance. Weiskrantz named it **blindsight**.
+
+What can be left in the blind field:
+- pointing to a light,
+- telling a **moving** from a still thing,
+- reacting to an angry face,
+- in rare cases walking around obstacles.
+
+Only some patients have it, and mostly for strong and fast stimuli.`, q: {q: 'What must be damaged in classical blindsight?', o: ['V1, the primary visual cortex', 'The optic nerve', 'The frontal eye field', 'The lens of the eye'], a: 'V1, the primary visual cortex', w: 'With a cut optic nerve no signal reaches the brain at all, so nothing can be guessed.'}},
+  {h: 'Which way in?', v: {g: 'deep', cap: 'The thalamus. Its visual part, the lateral geniculate, also sends a few fibres past V1.'}, p: `If V1 is gone, how does the signal reach the cortex? The **lateral geniculate nucleus** of the thalamus sends most fibres to V1, but a few go **straight to V5 / MT**, the area for movement.
+
+In 2015 an Oxford group looked at this path with diffusion MRI. It was **there in all patients with blindsight**, and damaged or not to be found in those without. Two other candidate paths did not fit as well. In monkeys, blocking the geniculate takes the ability away.
+
+This also has practical value. If some vision is left, training may help. Studies are small, and nobody can promise a patient that it will work.`, d: `A later Oxford study (2024) asked which damage goes with lost residual vision. V5 / MT seemed necessary, but some patients with an intact V5 / MT had none. Damage to the side of the optic radiation mattered most.`, q: {q: 'The path most closely linked with blindsight runs from', o: ['the lateral geniculate to V5 / MT', 'the optic chiasm to the frontal lobe', 'the cerebellum to the thalamus', 'the left V1 to the right V1'], a: 'the lateral geniculate to V5 / MT', w: 'This fits the fact that movement is what is best preserved.'}},
+  {h: 'Is it really unconscious?', v: {f: 'cs-conn', cap: 'Visual areas are linked with each other and with other networks. One broken part does not silence all.'}, p: `Blindsight is the star witness for "processing without consciousness". In 2021 the philosopher Ian Phillips attacked it:
+
+- Patients often say "I had a **feeling** that something moved".
+- "I do not see it" may mean "this is nothing like normal seeing".
+- So blindsight could be **very poor conscious vision**, with careful answers.
+
+The defence: some patients insist on nothing at all, and still do well. Their performance can equal that of healthy people with weak stimuli, and the healthy say that they **see** them.
+
+Both sides agree on this: V1 is **normally** needed for normal vision. Whether any visual experience is possible without it is open.
+
+! In the clinic: "no vision in the left field" on perimetry means no **reported** vision. Ask also for movement, and ask "do you sometimes feel that something is there?"`, q: {q: 'What is the claim of Phillips?', o: ['Blindsight is poor but conscious vision', 'Blindsight patients are making it up', 'Blindsight needs an intact V1 to work', 'Blindsight is the same as neglect'], a: 'Blindsight is poor but conscious vision', w: 'He explains the "no" by caution: patients set a high bar for the word "see".'}},
+  {h: 'Neglect: the eyes work, the side is gone', v: {lab: 'consc/maps/nets', s: 15, cap: 'The networks for attention. Neglect is most frequent and lasts longest after damage on the right.'}, p: `A man after a **right** parietal stroke eats only the right half of his plate. He shaves half his face. He does not **miss** the left side: for him nothing is lacking.
+
+| | Hemianopia | Neglect |
+| **Problem** | Vision | Attention and space |
+| **Knows it?** | Often, and turns his head | Usually not |
+| **Helps** | Look to the side | A loud cue on the left |
+
+It reaches even the imagination. Two patients from Milan were asked to describe the cathedral square from memory. They left out the left side. Asked to imagine it from the **other end**, they named exactly the buildings that they had left out before.
+
+Both can be present together. Then look for what changes with a cue.`, q: {q: 'A patient ignores the left. When you tap the left table edge and say "look here", he finds the objects. This points to', o: ['neglect', 'complete hemianopia', 'blindsight', 'a cut optic nerve'], a: 'neglect', w: 'A cue brings attention to the side. It cannot repair a missing field.'}},
+  {h: 'What the neglected side still does', v: {f: 'os-lobes', cap: 'The parietal lobe joins space, touch and sight.'}, p: `In 1988 a patient with neglect was shown two drawings of a house. They were equal, but in one **flames** came out of the **left** side. She said the houses were the same. Asked where she would like to live, she usually chose the one **without** fire.
+
+So something from the lost side had been used. Later tests were mixed, and some patients chose without a pattern.
+
+At the bedside, two minutes:
+1. **Two fingers at once**: he sees each alone, but only the right one when both move. This is **extinction**.
+2. **Cross out lines** on a page. Left ones remain.
+3. **Halve a line.** The mark is too far to the right.
+4. Watch him eat, dress and read.
+
+! Neglect is a strong reason for poor recovery and for falls. Put the bell and the water on the side he notices. Talk and train from the other side.`}],
+ k: ['Blindsight: correct guesses in a field that is reported blind, after damage to V1.', 'It goes with an intact path from the lateral geniculate to V5 / MT.', 'Whether it is unconscious or very poor conscious vision is debated.', 'Neglect is a loss of attention to a side, not of the eyes, and the patient rarely knows it.'],
+ x: [{q: 'Which patient knows best that something is missing?', o: ['The one with hemianopia', 'The one with neglect', 'The one with Anton syndrome', 'None of these patients'], a: 'The one with hemianopia', w: 'He learns to turn his head. In neglect and Anton syndrome the loss itself is not noticed.'},
+  {q: 'Extinction means that', o: ['one of two stimuli is missed when both come', 'all stimuli on both sides are always missed', 'the patient forgets what he saw a day ago', 'the pupil does not react to light any more'], a: 'one of two stimuli is missed when both come', w: 'The two sides compete for attention, and the damaged side loses.'},
+  {q: 'Why does blindsight matter for theories?', o: ['It may separate processing from experience', 'It shows that the eyes are not needed', 'It proves that V1 makes consciousness', 'It shows that guessing is always right'], a: 'It may separate processing from experience', w: 'If the critics are right, it is less of a separation than was thought.'}],
+ r: [['Ajina et al. Human blindsight is mediated by an intact geniculo-extrastriate pathway. eLife 2015', 'https://doi.org/10.7554/eLife.08935'], ['Ajina and Bridge. Blindsight and unconscious vision. Neuroscientist 2016', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5493986'], ['Phillips. Blindsight is qualitatively degraded conscious vision. Psychol Rev 2021', 'https://doi.org/10.1037/rev0000254'], ['Michel and Lau. Is blindsight possible under signal detection theory? Answer to Phillips. 2021', 'https://philarchive.org/archive/MICIBP'], ['Marshall and Halligan. Blindsight and insight in visuo-spatial neglect. Nature 1988', 'https://doi.org/10.1038/336766a0'], ['Bisiach and Luzzatti. Unilateral neglect of representational space. Cortex 1978', 'https://doi.org/10.1016/S0010-9452(78)80016-1']]},
+
+{t: 'Split brain, and the problem of reports', m: 11, g: ['Describe the classical split-brain result', 'Explain what was found in 2017 and why it is debated', 'Use the idea of confidence to test a report'],
+ s: [
+  {h: 'Cutting the bridge', v: {lab: 'consc/maps/nets', s: 12, v: 1, cap: 'Side view at the midline. The pale arch in the middle is the corpus callosum, the great bridge between the halves.'}, p: `About 200 million fibres join the two halves of the brain. In very severe epilepsy surgeons sometimes cut this bridge, the **corpus callosum**, so that a seizure cannot cross and cause a fall.
+
+Afterwards the patients seem **normal**. They walk, talk, and feel like one person. The effect comes out only in a special test, made by Roger Sperry and Michael Gazzaniga from the 1960s on:
+
+1. The patient looks at a point.
+2. A picture is flashed for a moment on **one side** only.
+3. So only the **opposite** half of the brain gets it.
+
+Speech sits in the **left** half in most people. So a picture on the left side goes to the half that cannot speak.`, q: {q: 'A picture is flashed on the left of the fixation point. Which half of the brain gets it first?', o: ['The right', 'The left', 'Both at once', 'Neither of them'], a: 'The right', w: 'Each half of the field goes to the opposite hemisphere.'}},
+  {h: 'The classical story', v: {f: 'os-field', cap: 'Left field to right hemisphere. Without the bridge, the result does not reach the speaking side.'}, p: `A spoon is flashed on the left. "What did you see?" "Nothing." But the **left hand**, led by the right half, feels behind a screen and picks the spoon.
+
+The left half even **explains** things it did not cause. The right half saw a snow scene, and the left hand chose a shovel. Asked why, the patient said that the shovel was for cleaning the chicken shed: the left half had seen a chicken claw. Gazzaniga calls this the **interpreter**.
+
+Two lessons:
+- There may be **two** streams of processing in one head.
+- A confident explanation can be **invented**, honestly and at once. Healthy people do it too.`, q: {q: 'What does the "interpreter" show?', o: ['Honest people can invent reasons', 'The right half can talk as well', 'Patients like to play with doctors', 'Snow is stored in the left half'], a: 'Honest people can invent reasons', w: 'The reason fits what the speaking half knows. It is not a lie.'}},
+  {h: 'Two minds, or one?', v: {f: 'cs-conn', cap: 'Links within and between networks, measured in healthy people. Cutting the callosum removes most links between the halves, not all.'}, p: `In **2017** Yair Pinto and others tested **two** patients with a fully cut callosum again. They found:
+
+- The patients could **not compare** pictures on the left with pictures on the right. Seeing was divided, as the books say.
+- But they could say **that** and **where** something had appeared, anywhere in the field, and answer with **either hand or in words**.
+
+Title of the paper: divided perception but **undivided consciousness**.
+
+Others disagree. Other paths remain below the cortex. One half can give the other a hint, with the eyes or a small movement. And two patients, decades after surgery, are few. In **2020** supporters and critics wrote a paper together: the answer may not be a simple "one" or "two", and the few living patients should be tested soon.`, q: {q: 'What could the two patients of 2017 not do?', o: ['Compare the left with the right picture', 'Say where a picture had appeared', 'Answer with the left hand', 'Say that a picture had appeared'], a: 'Compare the left with the right picture', w: 'For that the two pictures would have to come together.'}},
+  {h: 'What is a report worth?', v: {eeg: 'rem', t: 0, win: 10, cap: 'REM sleep. We know about dreams only because people wake up and tell.'}, p: `All experiments of this course lean on reports. A report can fail in both directions:
+
+- **Experience without report**: locked-in, aphasia, a silent right hemisphere, a forgotten dream, a baby.
+- **Report without that experience**: invented reasons, suggestion, the wish to please.
+
+Four answers of the field:
+1. **Better reports**: a scale with steps, such as "nothing, a glimpse, almost clear, clear".
+2. **Confidence**: ask "how sure are you?" If sureness goes up when people are right, they have access to their own seeing. This is **metacognition**.
+3. **No report**: read the experience from the eyes, or ask only later.
+4. **Report of the brain**: give an order and look for the answer in the EEG or MRI, as in hidden awareness.`, q: {q: 'A patient is right in 70% but equally "sure" when right and when wrong. What is poor?', o: ['Metacognition', 'Eyesight', 'Working memory', 'Arousal'], a: 'Metacognition', w: 'The seeing works, the knowledge about the seeing does not.'}},
+  {h: 'Three questions for any paper', v: {f: 'cs-n400', cap: 'A clean result. But what did the person have to do while it was recorded?'}, p: `Before you believe "area X makes consciousness", ask:
+
+1. **Same input?** Or was the seen picture also brighter or longer?
+2. **Same task?** Or did the person report, decide and remember only the seen ones?
+3. **Enough, or only needed?** Without the heart there is no consciousness, and still the heart does not see.
+
+! The same three questions help with patients. An unresponsive patient: does the **input** arrive (hearing, sight)? Can he do the **task** (language, strength, waking)? Only then does silence say something about **experience**.
+
+With these tools you can now read the theories.`}],
+ k: ['After cutting the callosum, a picture on the left may not reach speech, while the left hand still knows it.', 'The speaking half invents reasons honestly.', 'The tests of 2017 suggest divided seeing but one person. This is debated, with only two patients.', 'Ask of every study: same input, same task, needed or enough?'],
+ x: [{q: 'Why do split-brain patients seem normal in daily life?', o: ['They move the eyes, so both halves get the picture', 'The callosum grows together again after a few days', 'The right half learns to speak in the first week', 'The operation leaves the whole bridge in place'], a: 'They move the eyes, so both halves get the picture', w: 'Sounds, gestures and lower pathways help too. Only a short flash on one side keeps them apart.'},
+  {q: 'Which is an example of experience without report?', o: ['Locked-in syndrome', 'Anton syndrome', 'Invented reasons', 'Coma'], a: 'Locked-in syndrome', w: 'The person is fully conscious and may only move the eyes up and down.'},
+  {q: '"Activity in area X is needed for seeing red, so X makes the experience." What is wrong?', o: ['Needed does not mean enough', 'Red is not a real colour', 'Areas are never needed for anything', 'Experience cannot be reported'], a: 'Needed does not mean enough', w: 'The eye is needed too, and nobody says that the eye has the experience.'}],
+ r: [['Pinto et al. Split brain: divided perception but undivided consciousness. Brain 2017', 'https://doi.org/10.1093/brain/aww358'], ['de Haan et al. Split-brain: what we know now. Neuropsychol Rev 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7305066'], ['Gazzaniga. Forty-five years of split-brain research. Nat Rev Neurosci 2005', 'https://doi.org/10.1038/nrn1723'], ['Fleming and Lau. How to measure metacognition. Front Hum Neurosci 2014', 'https://doi.org/10.3389/fnhum.2014.00443']]}
+]});
