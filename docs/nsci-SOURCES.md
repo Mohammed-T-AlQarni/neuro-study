@@ -16,3 +16,9 @@
 - **Find the field**: four model cells after Kuffler 1953 and Hubel and Wiesel 1959, 1962; spikes by chance.
 
 Text: written new. Checked against the OpenStax book and the papers listed in each lecture.
+
+## Added with module 6
+
+- `data/lab/nb_place.json`, `img/co/nb-place.webp`: `linear-track` of github.com/nelpy/example-data (MIT). Place from the video at 10 points per second, 0 to 100% of the track; 6 of 31 cells; the guessed place comes from all 31 cells (Poisson decoder, windows of 0.5 s, learned on four fifths of the run and tested on the last fifth, five times). Median error while running 5.8% of the track, by chance 38%. Script idea: smoothed rate maps, log likelihood, highest value wins.
+- **Reward lab**: temporal difference learning, a model. Cocaine after Redish 2004.
+- **Learn a movement**: the movements of the user, stored nowhere.

@@ -944,3 +944,328 @@ And check **phenytoin**, lithium and carbamazepine levels.`, q: {q: 'A man with 
   {q: 'Confused, double vision, unsteady, drinks a lot. First action?', o: ['Thiamine into the vein', 'Glucose into the vein', 'CT with contrast', 'Haloperidol'], a: 'Thiamine into the vein', w: 'Glucose before thiamine can make Wernicke worse.'}],
  r: [['Herculano-Houzel. The human brain in numbers. Front Hum Neurosci 2009', 'https://doi.org/10.3389/neuro.09.031.2009'], ['Martin et al. Throwing while looking through prisms. Brain 1996', 'https://doi.org/10.1093/brain/119.4.1183'], ['Schmahmann and Sherman. The cerebellar cognitive affective syndrome. Brain 1998', 'https://doi.org/10.1093/brain/121.4.561']]}
 ]});
+window.COURSES.nsci.units.push({n: 'Learning, feeling, thinking', d: 'How a brain changes itself, what drives it, and how it says no.', l: [
+{t: 'How synapses learn: LTP and LTD', m: 10, g: ['Explain LTP in four steps', 'Separate early from late change', 'Say how good the proof is that this is memory'],
+ s: [
+  {h: 'The snail that remembered', v: {f: 'nb-sens', cap: 'Aplysia, a sea snail: a shock makes the connection for the gill reflex stronger.'}, p: `Eric Kandel looked for memory in an animal with 20,000 large neurons, the sea snail **Aplysia**. Touch it, and it pulls in its gill.
+
+- Touch it again and again: it answers less. **Habituation**. Less transmitter is released.
+- Give it a shock: it answers more. **Sensitisation**. Serotonin raises the release.
+- **One** shock: minutes. **Many**, with pauses: weeks, and now new proteins and **new synapses** appear.
+
+So memory is not a substance and not a place. It is a **change of connections**. And two rules hold up to man: pauses are better than cramming, and lasting memory needs **new protein**.
+
+! For your own exam: four times 20 minutes on four days beats 80 minutes at once, by far.`, q: {q: 'What makes the difference between a memory of minutes and one of weeks?', o: ['New proteins and new synapses', 'A larger amount of sodium', 'A louder and longer stimulus', 'A greater number of neurons'], a: 'New proteins and new synapses', w: 'Block protein synthesis and the short memory stays while the long one fails.'}},
+  {h: 'LTP in four steps', v: {f: 'nb-ltp', cap: 'Strong activity removes magnesium, calcium enters, more AMPA receptors come to the membrane.'}, p: `In 1973 Bliss and Lømo gave a short burst to the hippocampus of a rabbit. Afterwards the same weak stimulus gave a **larger** answer, for hours. **Long-term potentiation**.
+
+1. Glutamate is released **and** the cell is strongly lifted. The **NMDA** receptor opens.
+2. **Calcium** rushes into the spine.
+3. An enzyme, **CaMKII**, switches itself on and stays on.
+4. More **AMPA** receptors move into the synapse. It is louder now. The spine grows.
+
+Little calcium, slowly: the reverse. AMPA receptors are taken out. **LTD**.
+
+Three features make it a good candidate for memory: only the **active** synapses change, weak ones can join if they fire **together** with strong ones, and it **lasts**.`, q: {q: 'Which ion starts LTP inside the spine?', o: ['Calcium', 'Sodium', 'Chloride', 'Magnesium'], a: 'Calcium', w: 'Much and fast gives LTP, little and slow gives LTD.'}},
+  {h: 'Who was first?', v: {f: 'nb-ltpltd', cap: 'The same synapse can become stronger or weaker.'}, p: `"Cells that fire together wire together" is not exact. **Order** counts:
+
+- Sender fires **just before** the receiver (within some 20 ms): stronger. It may have been the cause.
+- Sender fires **just after**: weaker. It cannot have been the cause.
+
+This is **spike-timing-dependent plasticity**. A synapse learns cause and effect.
+
+But if strong synapses always become stronger, all would end at maximum, or in a seizure. So a slow **counterweight** exists: if a cell fires too much for a day, it turns **all** its synapses down together, and keeps their differences. One idea says that deep **sleep** does this each night.`, q: {q: 'The sender fires 10 ms after the receiver, many times. The synapse becomes', o: ['weaker', 'stronger', 'electrical', 'inhibitory'], a: 'weaker', w: 'It came too late to be the cause.'}},
+  {h: 'Is LTP memory?', v: {f: 'nb-fear', cap: 'A mouse learns that a tone or a place announces a shock. It freezes when it remembers.'}, p: `The chain of proof, mostly in mice:
+
+- **Block** NMDA receptors: no LTP, and the animal does not learn a new place.
+- **Look**: after learning, synapses of the cells involved are stronger.
+- **Erase and restore**: in 2014 a fear memory was weakened by LTD with light, and brought back by LTP.
+- **Implant**: in 2013 cells that were active in box A were marked. In box B they were switched on with light during a shock. Later the mouse feared **box A**, where nothing had ever happened. A false memory, made by hand.
+
+So changes of synapses are **needed**, and switching on the right group of cells is **enough** to recall. Such a group is called an **engram**.
+
+Open: how a pattern lasts for 50 years, when each protein lives for days.`, q: {q: 'What is an engram?', o: ['The group of cells that carries a memory', 'The curve of a brain wave on paper', 'The first word that a child can say', 'A drug that improves memory'], a: 'The group of cells that carries a memory', w: 'Switching these cells on can bring the memory back.'}},
+  {h: 'In the clinic', v: {f: 'in-limbic', cap: 'Inflammation of both hippocampi, limbic encephalitis. New memories fail within weeks.'}, p: `- **Anti-NMDA encephalitis**: the receptor of learning is taken away. Memory of the illness is often empty.
+- **Ketamine and alcohol** block NMDA. Hence the "blackout": he talked, and nothing was stored.
+- **Benzodiazepines**: poor storage. Good before an operation, bad before an exam.
+- **Seizures** fill the circuits with false LTP. One reason for bad memory in temporal lobe epilepsy.
+
+| Time course of memory loss | Think of |
+| Hours, then well | Transient global amnesia |
+| Hours, often on waking, repeated | Epilepsy |
+| Weeks | Encephalitis, Wernicke, CJD |
+| Years | Alzheimer |
+
+! New memory loss over **weeks** at any age is not "stress". MRI, EEG, lumbar puncture, antibodies, thiamine.`}],
+ k: ['Memory is a change of connections. Pauses and new protein make it last.', 'LTP: NMDA, calcium, CaMKII, more AMPA. LTD is the reverse.', 'Order matters: before strengthens, after weakens.', 'Memories were erased, restored and implanted in mice.'],
+ x: [{q: 'Why does a student forget what he did after eight drinks although he was talking?', o: ['Alcohol blocks storing at NMDA receptors', 'Alcohol destroys the hippocampus at once', 'Alcohol makes him unconscious for hours', 'Alcohol raises the release of glutamate'], a: 'Alcohol blocks storing at NMDA receptors', w: 'Working memory and speech went on, the long-term store did not.'},
+  {q: 'Which change is typical of LTP at the surface of the spine?', o: ['More AMPA receptors', 'Fewer sodium pumps', 'More GABA receptors', 'Thicker myelin'], a: 'More AMPA receptors', w: 'The same glutamate now gives a larger answer.'},
+  {q: 'A man of 40 forgets new things since three weeks and has short seizures of one arm and face many times a day. Which antibody?', o: ['LGI1', 'Aquaporin-4', 'Acetylcholine receptor', 'GM1'], a: 'LGI1', w: 'Faciobrachial dystonic seizures. Early immunotherapy protects memory. Sodium is often low.'}],
+ r: [['OpenStax 18.4: Synaptic mechanisms of long-term memory', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory'], ['Bliss and Lømo. Long-lasting potentiation of synaptic transmission. J Physiol 1973', 'https://doi.org/10.1113/jphysiol.1973.sp010273'], ['Nabavi et al. Engineering a memory with LTD and LTP. Nature 2014', 'https://doi.org/10.1038/nature13294'], ['Ramirez et al. Creating a false memory in the hippocampus. Science 2013', 'https://doi.org/10.1126/science.1239073']]},
+
+{t: 'Memory systems, place cells and maps', m: 10, g: ['Draw the loop of the hippocampus', 'Explain place cells and replay', 'Match a memory to its system'],
+ s: [
+  {h: 'Many systems, not one', v: {f: 'nb-memt', cap: 'Explicit memory can be told. Implicit memory shows itself in what you do.'}, p: `| Memory | Main place | Test at the bedside |
+| **Events** | Hippocampus | What did you eat yesterday? |
+| **Facts** | Temporal cortex | What is a compass for? |
+| **Skills, habits** | Striatum, cerebellum | Tie a shoe |
+| **Fear** | Amygdala | |
+| **In mind now** | Frontal, parietal | Numbers backwards |
+
+They fail **one by one**. Early Alzheimer: events. Semantic dementia: facts; he asks "what is a **fork**?" and remembers last weekend well. Parkinson: habits.
+
+The story of H.M., who lost only the first kind, is in [[Consciousness::course.html#consc/17]].
+
+! Ask for three words after five minutes. Then **help** with a hint ("it was a fruit"). If the hint works, storing is fine and searching is weak: think of depression, drugs, small vessels. If not, think of the hippocampus.`, q: {q: 'He forgets three words, and a hint does not help. Where is the trouble?', o: ['Storing, the hippocampus', 'Searching, the frontal lobe', 'Hearing, the temporal lobe', 'Speaking, the Broca area'], a: 'Storing, the hippocampus', w: 'What was never stored cannot be found by a hint.'}},
+  {h: 'The loop', v: {f: 'nb-tri', cap: 'A slice of the hippocampus: entorhinal cortex, dentate gyrus, CA3, CA1.'}, p: `News from the whole cortex meets in the **entorhinal cortex** and runs around one loop:
+
+1. **Dentate gyrus**: many cells, few active. It makes similar things **different**: today's parking place and yesterday's.
+2. **CA3**: its cells are linked with each other. From a **part** they complete the **whole**: one smell, and the kitchen of your grandmother is there.
+3. **CA1**: compares with what is really outside, and sends the result back to the cortex.
+
+The hippocampus does not keep the film. It keeps the **index**: which parts of the cortex belonged together. Over months to years the cortex learns to do without it, at least for facts.
+
+Tau tangles start right here, in the **entorhinal** cortex. So Alzheimer disease begins with events and with the way home.`, q: {q: 'Which part completes a memory from a small piece?', o: ['CA3', 'The dentate gyrus', 'The thalamus', 'The cerebellum'], a: 'CA3', w: 'Its cells excite each other, so a part of the group can wake the rest.'}},
+  {h: 'A cell for each place', v: {f: 'nb-place', cap: 'Three real cells of a rat on a straight track. Grey: its path to and fro. Dots: spikes, green on the way right, blue on the way left.'}, p: `In 1971 John O'Keefe found cells in the hippocampus of the rat that fire only when the animal is at **one place**. Look at cell A: always the same part of the track, for 16 minutes, and only in one direction. This is real data.
+
+In 2005 May-Britt and Edvard Moser found **grid cells** next door. They fire at many places, in a pattern of triangles, like lines on map paper. Nobel Prize 2014.
+
+Together they make a **map** that works in the dark. In man such cells were found with electrodes in epilepsy patients. And the map is not only for streets: the same system orders **time**, and perhaps ideas and people.
+
+London taxi drivers, who learn 25,000 streets, have a larger **back** of the hippocampus.`, tool: {n: 'Try it: place cells', d: 'Six real cells. Then let a computer guess the place from spikes.', h: 'lab.html#nsci/place/c1'}, q: {q: 'What is the difference between a place cell and a grid cell?', o: ['One place against many regular places', 'One in the eye against one in the ear', 'One for the day and one for the night', 'One fires and the other never fires'], a: 'One place against many regular places', w: 'Grid cells lie in the entorhinal cortex.'}},
+  {h: 'Replay', v: {eeg: 's3', t: 0, win: 10, cap: 'Human deep sleep. In the slow waves of the cortex the hippocampus sends its short ripples.'}, p: `After a run the rat rests. Now the same cells fire in the **same order**, but 10 to 20 times faster, within **sharp-wave ripples** of a tenth of a second. The day is played again. Sometimes backwards, sometimes even a way **not yet** taken: planning.
+
+- Disturb the ripples with a small shock: the rat learns worse.
+- In man ripples occur in sleep and also in rest, and more of them go with better recall.
+
+So a **break** is part of learning. Ten minutes of quiet rest after a lesson helped people remember stories better, also a week later. A telephone is not quiet rest.
+
+And **sleep** after learning is not lost time.`, tool: {n: 'Try it: read its mind', d: 'Where is the rat? Only the spikes tell.', h: 'lab.html#nsci/place/read'}, q: {q: 'When does replay happen most?', o: ['In rest and deep sleep', 'In fast running', 'During eating only', 'During a seizure'], a: 'In rest and deep sleep', w: 'While running, the cells follow the real place.'}},
+  {h: 'Learning without knowing', v: {f: 'nb-class', cap: 'Classical conditioning: a bell that meant nothing becomes a sign for food.'}, p: `- **Classical**: a signal announces something. The bell means food. In patients: nausea when **entering** the chemotherapy ward, before any drug.
+- **Operant**: an action has a result. What pays is repeated. Pain behaviour that brings attention grows too.
+
+**Forgetting a fear** is not deleting. It is new learning of "here it is safe", held by the prefrontal cortex over the amygdala. It holds best in the place where it was learned. So a fear can **return** in another place or under stress. Good therapy therefore practises in **many** places.
+
+! Use it in the ward: if opioids are given only "when it hurts badly", pain behaviour is rewarded. In strong lasting pain give them **by the clock**.`, q: {q: 'Why can a treated spider phobia come back on holiday?', o: ['The old fear was covered, not deleted', 'The treatment has damaged the amygdala', 'The spiders abroad are always larger', 'Memory works only in the own home'], a: 'The old fear was covered, not deleted', w: 'Safety was learned in one context. Practise in several.'}}],
+ k: ['Events, facts, skills, fear, in mind: separate systems that fail separately.', 'Dentate separates, CA3 completes, CA1 compares. The hippocampus keeps the index.', 'Place cells and grid cells make a map. Replay in rest and sleep makes it last.', 'A hint that helps points to searching, not storing.'],
+ x: [{q: 'A man asks "What is a fork?" and tells well about last weekend. Which dementia?', o: ['Semantic dementia', 'Alzheimer disease', 'Lewy body dementia', 'Vascular dementia'], a: 'Semantic dementia', w: 'Facts are lost, events remain. The front of the temporal lobe shrinks, mostly left.'},
+  {q: 'Where do tau tangles of Alzheimer disease begin?', o: ['Entorhinal cortex', 'Motor cortex', 'Cerebellum', 'Visual cortex'], a: 'Entorhinal cortex', w: 'The door to the hippocampus, home of the grid cells. Getting lost is an early sign.'},
+  {q: 'What should you do for ten minutes after learning a list?', o: ['Rest quietly', 'Play a loud game', 'Learn a similar list', 'Answer messages'], a: 'Rest quietly', w: 'Replay needs quiet, and a similar list disturbs the first one most.'}],
+ r: [['OpenStax 18.3: Explicit memories', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-3-explicit-memories-episodic-and-semantic-memories'], ['O\u2019Keefe and Dostrovsky. The hippocampus as a spatial map. Brain Res 1971', 'https://doi.org/10.1016/0006-8993(71)90358-1'], ['Hafting et al. Microstructure of a spatial map in the entorhinal cortex. Nature 2005', 'https://doi.org/10.1038/nature03721'], ['Dewar et al. Brief wakeful resting boosts new memories over the long term. Psychol Sci 2012', 'https://doi.org/10.1177/0956797612441220'], ['Recording: nelpy example data', 'https://github.com/nelpy/example-data']]},
+
+{t: 'Reward, motivation and addiction', m: 10, g: ['Explain the prediction error', 'Separate wanting from liking', 'Describe what addiction does to the circuit'],
+ s: [
+  {h: 'Better than expected', v: {f: 'nb-pe', cap: 'Dopamine cells of a monkey. Top: juice without warning. Middle: a signal announces it. Bottom: announced, but it does not come.'}, p: `Wolfram Schultz recorded from dopamine cells while a monkey got juice:
+
+1. **Unexpected** juice: a burst.
+2. A light announces it: after learning, the burst comes at the **light**. The juice itself gives nothing.
+3. Light, but **no** juice: the cells fall **silent** at the moment when it should have come.
+
+So the cells do not report the reward. They report the **difference**:
+
+**what came - what I expected = prediction error**
+
+This is the same rule that engineers use to teach computers to play games. And it explains daily life: a present that you expected gives no joy, and a small surprise makes the day.`, tool: {n: 'Try it: the reward lab', d: 'Train a model cell. Then disappoint it.', h: 'lab.html#nsci/reward'}, q: {q: 'A fully expected reward arrives. Dopamine cells', o: ['do not change their firing', 'fire their strongest burst', 'fall silent for a second', 'die after some weeks'], a: 'do not change their firing', w: 'Error zero: nothing new to learn.'}},
+  {h: 'Wanting is not liking', v: {f: 'nb-abuse', cap: 'The cells of the ventral tegmental area and the nucleus accumbens, and where drugs act.'}, p: `A rat without dopamine does not go to its food. It starves beside it. But put sugar on its tongue, and it licks its lips with pleasure as before.
+
+- **Wanting**: dopamine, from the ventral tegmental area to the **nucleus accumbens**. It gives energy for the way.
+- **Liking**: small hot spots with opioids and cannabinoids.
+
+In patients the two separate as well:
+- **Apathy** in Parkinson disease: nothing is worth the way.
+- **Addiction**: wanting grows, liking shrinks. "I do not even enjoy it."
+- **Depression**: often both are low.
+
+! Ask two questions, not one: "Do you still **start** things?" and "When you do them, do you **enjoy** them?"`, q: {q: 'A smoker says: "It does not taste any more, but I must." What has grown?', o: ['Wanting', 'Liking', 'Working memory', 'Fear'], a: 'Wanting', w: 'The circuit for drive is strengthened, pleasure is not.'}},
+  {h: 'How drugs take the circuit', v: {f: 'nb-nac', cap: 'Dopamine in the accumbens of a rat: food raises it a little, amphetamine many times more.'}, p: `All addictive drugs raise dopamine in the accumbens, each by its own door:
+
+| Drug | Door |
+| **Cocaine** | Blocks the way back |
+| **Amphetamine** | Pushes dopamine out |
+| **Opioids** | Silence the brake (GABA cells) |
+| **Nicotine** | Excites the cells directly |
+| **Alcohol** | GABA, NMDA, opioids together |
+| **Cannabis** | CB1 on the brake |
+
+Food is predicted, and the signal stops. A drug lifts dopamine **by chemistry**. The brain reads: better than expected, **every time**. So the value of all that announces the drug climbs and climbs: the place, the friend, the lighter.
+
+**Speed** decides: smoked and injected drugs reach the brain in seconds and bind most strongly.`, q: {q: 'Why is smoked nicotine more addictive than a plaster?', o: ['It reaches the brain within seconds', 'It is a different chemical molecule', 'It stays in the blood for many days', 'It acts on the kidney and the liver'], a: 'It reaches the brain within seconds', w: 'A fast rise makes a strong teaching signal. A plaster gives a flat level and holds off withdrawal.'}},
+  {h: 'Three stages', v: {f: 'nb-koob', cap: 'The cycle of addiction after Koob: intoxication, withdrawal, craving.'}, p: `1. **Intoxication**: accumbens and striatum. Use becomes a **habit**.
+2. **Withdrawal**: the brain has pushed back. Dopamine is low, stress systems of the **amygdala** are high. Now he takes it **not to feel bad**.
+3. **Craving**: cues wake the wish, and the **prefrontal** brake is weak.
+
+Most people who try a drug do **not** become addicted: about one in three with tobacco, one in four or five with heroin, one in six or seven with alcohol or cocaine, one in eleven with cannabis. **Genes** explain about half of the risk. Early start, trauma and poverty add to it.
+
+Is it a disease or a choice? The circuits change, **and** people recover, often without treatment. Both facts belong together.`, q: {q: 'About how much of the risk of addiction is explained by genes?', o: ['About half', 'Almost none', 'Nearly all', 'One in a hundred'], a: 'About half', w: 'The rest is age at start, stress, access and chance.'}},
+  {h: 'What helps', v: {f: 'nb-oper', cap: 'Behaviour that is rewarded grows. Therapy uses the same law.'}, p: `- **Opioids**: **methadone** or **buprenorphine** halve deaths, roughly. Stopping quickly without them is dangerous: tolerance is gone, and the old dose kills.
+- **Alcohol**: naltrexone, acamprosate.
+- **Tobacco**: varenicline or two kinds of nicotine together.
+- **Cocaine**: no drug works well. **Rewards** for clean tests (contingency management) work best.
+- Drugs of the **GLP-1** family, made for diabetes and weight, seem to lower the wish for alcohol in first small trials. Not proven yet.
+
+! After prison or a ward without opioids the first two weeks are the most deadly. Give **naloxone** to take home, and say clearly: your old dose can kill you now.
+
+And speak without blame. "A person who uses", not "a junkie". Shame keeps people away from help.`, q: {q: 'Why do many die shortly after detoxification?', o: ['Their tolerance has gone', 'Their liver has stopped', 'The drug has become stronger', 'They have forgotten the pain'], a: 'Their tolerance has gone', w: 'The dose of last month now stops the breathing.'}}],
+ k: ['Dopamine cells report the error of prediction: better, as expected, worse.', 'Wanting and liking are two systems.', 'Drugs raise dopamine by chemistry, so the value of cues never stops growing.', 'Methadone and buprenorphine save lives. After a pause the old dose kills.'],
+ x: [{q: 'A light predicts juice. Today the juice does not come. At that moment the cells', o: ['fire less', 'fire more', 'fire as at rest', 'fire in sleep rhythm'], a: 'fire less', w: 'Worse than expected. This teaches as well.'},
+  {q: 'Which treatment works best for cocaine use?', o: ['Rewards for clean tests', 'High-dose vitamins', 'Methadone', 'Strict punishment'], a: 'Rewards for clean tests', w: 'Contingency management has the best evidence among the methods tested.'},
+  {q: 'Opioids raise dopamine because they', o: ['silence the cells that brake it', 'block its way back into the cell', 'replace it at its own receptor', 'stop the enzyme that breaks it down'], a: 'silence the cells that brake it', w: 'Double inhibition again.'}],
+ r: [['Schultz, Dayan and Montague. A neural substrate of prediction and reward. Science 1997', 'https://doi.org/10.1126/science.275.5306.1593'], ['OpenStax 14.4: Neurobiology of addiction', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/14-4-neurobiology-of-addiction'], ['Redish. Addiction as a computational process gone awry. Science 2004', 'https://doi.org/10.1126/science.1102384'], ['Sordo et al. Mortality risk during and after opioid substitution treatment. BMJ 2017', 'https://doi.org/10.1136/bmj.j1550']]},
+
+{t: 'Emotion, fear and stress', m: 10, g: ['Say what the amygdala does and does not do', 'Explain good and bad stress', 'Recognise emotion that comes from the brain'],
+ s: [
+  {h: 'The body comes first?', v: {f: 'nb-theo', cap: 'Three classical ideas: body first, both at once, or body plus an explanation.'}, p: `You see a dog and your heart races. Are you afraid **because** the heart races? William James said yes, in 1884. Cannon said: both at once. Schachter: the body gives the strength, the **mind** gives the name.
+
+Modern view: the brain always reads the state of the body, **interoception**, mainly in the **insula**. Feeling is built from this reading **plus** the situation.
+
+Proof that the body matters: in 2023 mice were given a faster heart by light. They became **anxious**, but only in a risky place, and not if the insula was silenced.
+
+! Chest tight, heart racing, fear of dying: panic, or the **heart**, the lung, the thyroid, a seizure? Same feeling, many causes. ECG first. Attacks of sudden fear of **one minute**, always the same, with a strange rising feeling in the stomach: think of **focal seizures**.`, q: {q: 'Sudden fear for one minute, each time the same, with a rising feeling from the stomach and staring. First thought?', o: ['Focal seizure of the temporal lobe', 'Panic disorder with hyperventilation', 'Overactive thyroid with fast pulse', 'Fear of hospitals since childhood'], a: 'Focal seizure of the temporal lobe', w: 'Panic lasts longer, 10 to 30 minutes, and varies more.'}},
+  {h: 'The amygdala', v: {f: 'nb-papez', cap: 'Structures for emotion and memory around the thalamus.'}, p: `An almond in front of the hippocampus. Often called the "fear centre". Better: **"this matters to you"**.
+
+Two ways in:
+- **Quick and rough**: by the thalamus. You jump back from the hose.
+- **Slow and exact**: by the cortex. It is a hose.
+
+Out: hypothalamus (heart, cortisol), brainstem (freezing), cortex (attention, memory). This is why you remember where you were when something terrible happened.
+
+Patient **S.M.** lost both amygdalae. She does not fear snakes, robbers or horror films, and she stands too close to strangers. Is she without fear? No. When she breathed air with much **CO2**, she had a **panic** attack. Danger from **inside** takes another way.
+
+So it is **not** the only seat of fear. It learns which things outside are a danger.`, q: {q: 'What did the CO2 test in S.M. show?', o: ['Fear is possible without an amygdala', 'The amygdala had grown back again', 'She had pretended for many years', 'CO2 cannot cause fear in people'], a: 'Fear is possible without an amygdala', w: 'An inner alarm reaches the brainstem and insula directly.'}},
+  {h: 'The brake on feeling', v: {f: 'nb-vmpfc', cap: 'The prefrontal cortex is connected with the amygdala and the hypothalamus in both directions.'}, p: `The **prefrontal** cortex can calm the amygdala: by learning safety, by seeing the thing in another way, by **putting it into words**.
+
+If the lower front is damaged, people know the rules and do not **feel** them. They joke at funerals, lose their money, hurt their family. Intelligence tests are **normal**.
+
+Emotion without feeling: after stroke, in ALS or MS some patients cry or laugh **without being sad or glad**. This is **pseudobulbar affect**. The brake on the face is lost, not the mood.
+
+! Ask: "When you cry, do you **feel** sad?" If not, it is not depression. An SSRI in low dose often helps within days. Tell patient and family; the relief is great.`, q: {q: 'After a stroke a man bursts into tears at a greeting and says he is not sad. What is it?', o: ['Pseudobulbar affect', 'Major depression', 'Bipolar disorder', 'Delirium'], a: 'Pseudobulbar affect', w: 'The expression has come loose from the feeling.'}},
+  {h: 'Good stress, bad stress', v: {f: 'nb-invu', cap: 'Too little and too much are both bad. The best lies in the middle.'}, p: `Stress is not the enemy. **Short**, with an end and some control, it sharpens attention and memory. It becomes harmful when it is **long**, and you **cannot** change anything.
+
+| | Hours | Months |
+| **Hippocampus** | Stores better | Dendrites shrink, memory fails |
+| **Amygdala** | Alert | Branches grow, fear grows |
+| **Prefrontal** | | Loses branches, habits rule |
+| **Body** | Sugar, pressure up | Weight, pressure, poor defence |
+
+In animals much of this is **reversible** when the stress ends. Protection comes from sleep, movement, and other **people**. Early care leaves marks for life, good and bad.
+
+Control is the key word. Rats that could stop a shock stayed healthy. Others got exactly the same shocks without control and became ill.`, q: {q: 'Which feature makes stress most harmful?', o: ['Long and without control', 'Short and strong', 'In the morning', 'Together with friends'], a: 'Long and without control', w: 'For patients: give them choices, even small ones, and tell them what comes next.'}},
+  {h: 'When it stays: PTSD', v: {f: 'nb-ptsd', cap: 'Re-living, avoiding, being on guard: the three groups of symptoms in PTSD.'}, p: `After a terrible event most people recover within weeks. In some it stays: pictures come back, places are avoided, the body is always on alarm. More than **one month** with loss of function: **PTSD**.
+
+Model: fear was learned too well, and safety is not learned. In groups of patients the amygdala is more active, the lower frontal cortex less, the hippocampus smaller. A **smaller hippocampus** was also found in the healthy **twins** of veterans with PTSD. So it may be a risk, and not only a result.
+
+Treatment that works: **therapy that goes to the memory** (exposure, EMDR). SSRIs help somewhat. **Benzodiazepines do not help** and may harm.
+
+! Do not force anyone to tell everything on the first day. Safety, sleep, people, food. Ask again after a month. And ask about thoughts of suicide, calmly and directly.`, q: {q: 'Which treatment should not be given for PTSD?', o: ['Long-term benzodiazepine', 'Exposure therapy', 'EMDR', 'An SSRI'], a: 'Long-term benzodiazepine', w: 'It can block the new learning of safety and leads to dependence.'}}],
+ k: ['Feeling is the reading of the body plus the situation. The insula reads.', 'The amygdala learns what matters. Panic is possible without it.', 'Crying without sadness is pseudobulbar affect, and it can be treated.', 'Long stress without control harms. Control, sleep and people protect.'],
+ x: [{q: 'A personality change at 55: rude, sweets all day, no insight, normal memory test. Where is the disease?', o: ['Lower frontal lobe', 'Hippocampus', 'Occipital lobe', 'Cerebellum'], a: 'Lower frontal lobe', w: 'Behavioural frontotemporal dementia. It is often treated as a psychiatric disease for years.'},
+  {q: 'What does the twin study say about the small hippocampus in PTSD?', o: ['It can be there before the trauma', 'It proves that stress kills neurons', 'It is an error of the MRI scanner', 'It is found only in women'], a: 'It can be there before the trauma', w: 'Association is not direction.'},
+  {q: 'Which area reads the inner state of the body?', o: ['The insula', 'The occipital lobe', 'The cerebellum', 'The corpus callosum'], a: 'The insula', w: 'It lies hidden under the lateral sulcus.'}],
+ r: [['OpenStax 13.3: Contribution of brain structures in emotional states', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/13-3-what-is-the-contribution-of-brain-structures-in-emotional-states'], ['Hsueh et al. Cardiogenic control of affective behavioural state. Nature 2023', 'https://doi.org/10.1038/s41586-023-05748-8'], ['Feinstein et al. Fear and panic in humans with bilateral amygdala damage. Nat Neurosci 2013', 'https://doi.org/10.1038/nn.3323'], ['Gilbertson et al. Smaller hippocampal volume predicts vulnerability to trauma. Nat Neurosci 2002', 'https://doi.org/10.1038/nn958']]},
+
+{t: 'Language, decisions and self-control', m: 10, g: ['Describe the two streams of language', 'Explain how evidence becomes a decision', 'Test the frontal lobe'],
+ s: [
+  {h: 'Two streams', v: {f: 'os-lang', cap: 'The classical areas of language. The newer view adds two streams between them.'}, p: `Broca and Wernicke are in [[Anatomy::course.html#anat/6]]. The newer picture has two roads from the hearing areas:
+
+- **Lower** road, along the temporal lobe: from sound to **meaning**. Both sides help.
+- **Upper** road, by the arcuate bundle to the frontal lobe: from sound to **speaking**. Mostly left. You need it to repeat a new word.
+
+Two corrections to the old story:
+- A lesion of **Broca's area alone** gives only a short trouble. Lasting Broca aphasia needs a larger lesion, with the insula and the white matter.
+- Language is left in about **95%** of right-handers and **70%** of left-handers.
+
+Prediction helps: before a sentence ends, the brain expects the last word. A wrong one gives the **N400** of [[lecture 11::course.html#consc/11]].`, q: {q: 'A patient understands all and speaks, but cannot repeat a sentence. Which road is cut?', o: ['The upper one', 'The lower one', 'The optic one', 'The pyramidal one'], a: 'The upper one', w: 'Conduction aphasia. He hears his errors and tries again and again.'}},
+  {h: 'Language is not thought', v: {lab: 'consc/maps/nets', s: 10, cap: 'Language areas lie in the frontal and temporal lobe, near areas for other tasks but separate from them.'}, p: `Do you need words to think? People with **global aphasia**, who have almost no language left, can still add numbers, play chess, plan, and understand what another person believes.
+
+And MRI in healthy people shows: the areas for language are active for **sentences**, written, heard or signed, and not for sums, music or logic.
+
+So language is a wonderful tool to **share** thought. It is not thought itself.
+
+! This matters at the bed. "He does not understand" may be a failure of **words** only. Use pictures, gestures, a drawing, yes and no cards. Do not speak about him in front of him. And a patient with aphasia can often still **decide** about his own life, if you take the time to ask in his way.`, q: {q: 'What can many people with global aphasia still do?', o: ['Play chess', 'Read a newspaper', 'Write a letter', 'Tell a story'], a: 'Play chess', w: 'Logic and planning can survive without language.'}},
+  {h: 'How a decision is made', v: {f: 'nb-nets', cap: 'Principles of circuits. Feedback and competition let many weak hints grow into one choice.'}, p: `A monkey sees a cloud of moving dots. Most move at random, some to the left. Which way? He answers with his eyes.
+
+Cells in the parietal cortex **climb** slowly as the evidence comes in, faster when it is clear. When they reach a **border**, he decides.
+
+This one picture explains a lot:
+- **Clear** evidence: fast and right. **Weak**: slow and often wrong.
+- **Low border**: fast but careless. **High border**: careful but slow. You can shift it by will. It is the trade between speed and accuracy.
+- **Bias**: start nearer to one border and you choose it more often.
+
+A doctor does the same. The first idea raises the starting point. Later facts have to fight against it. This is **anchoring**, the commonest thinking error at the bed.
+
+! Before you close: "**What else could it be? What does not fit?**"`, q: {q: 'You must be quick in an emergency. In the model you', o: ['lower the border', 'raise the border', 'collect no evidence', 'move to the other side'], a: 'lower the border', w: 'You accept more errors for more speed. That is right only when waiting is worse.'}},
+  {h: 'The brake and the plan', v: {f: 'nb-exec', cap: 'Regions of the prefrontal cortex, each with its own part in control.'}, p: `**Executive functions**: hold in mind, **inhibit**, **switch**. Where they fail:
+
+| Region | Patient |
+| **Upper side** | Cannot plan, loses the thread, repeats |
+| **Lower front** | Rude, impulsive, bad choices |
+| **Middle** | No drive, hardly speaks |
+
+Three tests, three minutes:
+1. **Words with S** in one minute: normal more than about 11.
+2. **Fist, edge, palm**, in a row, by his own.
+3. **Go / no-go**: "Tap once when I tap once. Do **not** tap when I tap twice."
+
+**ADHD**: the brake matures later by some years, and dopamine and noradrenaline signals are weaker. Stimulants raise them, and so the **prefrontal** cortex works better. They do not calm by a miracle. They strengthen the brake.`, q: {q: 'Which test shows a weak brake best?', o: ['Go / no-go', 'Reading a text', 'Naming a watch', 'Knee reflex'], a: 'Go / no-go', w: 'The wish to tap along must be held back.'}},
+  {h: 'Myths to throw away', v: {lab: 'consc/maps/nets', s: 15, cap: 'Most tasks use networks on both sides.'}, p: `- **"We use 10% of the brain."** No. Every part is active within a day, and almost every lesion costs something.
+- **"Left-brain and right-brain people."** No. Language leans left and attention in space leans right, but people do not have one dominant half.
+- **"Learning styles."** Tests do not show that visual types learn better with pictures. **Testing yourself** and **spacing** help all.
+- **"Mirror neurons explain empathy and autism."** They exist in monkeys and probably in man. The large claims are not supported.
+- **"Willpower is a tank that runs empty."** Large repeats found a very small effect or none.
+- **"Multitasking."** For two things that need thought, you **switch**, and each switch costs time and errors.
+
+Ask for each: **what would have proved it wrong, and did somebody try?**`, q: {q: 'Which way of learning is best supported?', o: ['Testing yourself, with pauses', 'Matching your learning style', 'Reading the text three times', 'Music made for the right half'], a: 'Testing yourself, with pauses', w: 'Recall strengthens the memory more than seeing it again.'}}],
+ k: ['Lower road to meaning, upper road to speaking. Broca aphasia needs more than the Broca area.', 'Language and thought can separate: ask the aphasic patient in another way.', 'A decision is evidence that climbs to a border. The first idea biases the start.', 'Inhibit, switch, hold: three short tests for the frontal lobe.'],
+ x: [{q: 'Your first idea is migraine. Later you find fever and a stiff neck but stay with migraine. Which error?', o: ['Anchoring', 'Neglect', 'Apraxia', 'Summation'], a: 'Anchoring', w: 'The start was too close to one border. This error can cost a life in meningitis.'},
+  {q: 'A man names 4 words with S in a minute and repeats the same one. Which lobe?', o: ['Frontal', 'Parietal', 'Occipital', 'Cerebellum'], a: 'Frontal', w: 'Fluency and perseveration test the prefrontal cortex. Check that his language is intact.'},
+  {q: 'Which statement is true?', o: ['Language is left in most left-handers too', 'We use one tenth of our brain at a time', 'Each person has one dominant half for all', 'Broca area damage alone causes mutism'], a: 'Language is left in most left-handers too', w: 'About 70%.'}],
+ r: [['Hickok and Poeppel. The cortical organization of speech processing. Nat Rev Neurosci 2007', 'https://doi.org/10.1038/nrn2113'], ['Fedorenko et al. Language is primarily a tool for communication rather than thought. Nature 2024', 'https://doi.org/10.1038/s41586-024-07522-w'], ['Gold and Shadlen. The neural basis of decision making. Annu Rev Neurosci 2007', 'https://doi.org/10.1146/annurev.neuro.29.051605.113038'], ['OpenStax 19.6: Executive functions', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/19-6-how-do-we-use-executive-functions-to-make-decisions-and-achieve-goals'], ['Pashler et al. Learning styles: concepts and evidence. Psychol Sci Public Interest 2008', 'https://doi.org/10.1111/j.1539-6053.2009.01038.x']]},
+
+{t: 'Clock, hunger and heat: keeping the body steady', m: 10, g: ['Explain the body clock and how light sets it', 'Say what makes us hungry and full', 'Separate fever from heat stroke'],
+ s: [
+  {h: 'A clock made of genes', v: {f: 'nb-clock', cap: 'CLOCK and BMAL1 switch on PER and CRY. These build up and switch their own makers off. One round takes about a day.'}, p: `Put a person in a cave without light and clocks. He goes on sleeping and waking, in rounds of about **24.2 hours**. The clock is **inside**.
+
+Nearly every cell has it: two proteins switch on two others, which slowly build up and **switch off** their own makers. They decay, and it starts again. One round, one day. Nobel Prize 2017.
+
+The conductor is the **suprachiasmatic nucleus** in the hypothalamus, 20,000 cells above the crossing of the optic nerves. Destroy it, and a hamster sleeps at random. Give it the nucleus of another hamster, and it gets the **rhythm of the donor**.
+
+Stroke and heart attack come most often in the **morning** hours. Cluster headache comes by the clock.`, q: {q: 'A hamster without its clock gets the nucleus of a donor with a 20-hour day. It now lives', o: ['in days of 20 hours', 'in days of 24 hours', 'without any rhythm', 'only during the night'], a: 'in days of 20 hours', w: 'The rhythm belongs to the nucleus.'}},
+  {h: 'Light sets it', v: {f: 'nb-light', cap: 'Special ganglion cells report brightness to the clock, and the pineal gland releases melatonin in the dark.'}, p: `In 2002 a third kind of light cell was found in the eye: **ganglion cells** with their own pigment, **melanopsin**, most sensitive to **blue**. They do not make pictures. They tell the clock how bright it is. Some blind people still have them, and their clock runs well. Those without any light signal drift around the day: **non-24 disorder**.
+
+- **Morning** light sets the clock **earlier**.
+- **Evening** light sets it **later**.
+- **Melatonin** says "night". It is a signal and not a strong sleeping drug.
+
+! Teenager who cannot sleep before 2 and not wake at 7: not lazy, a **late clock**. Bright light after waking, little light in the evening, 0.5 mg melatonin some hours **before** the usual sleep time, the same wake time every day.`, q: {q: 'You want to sleep earlier. When do you take bright light?', o: ['Right after waking', 'Late in the evening', 'In the middle of the night', 'The time does not matter'], a: 'Right after waking', w: 'Light in the evening does the opposite.'}},
+  {h: 'Two forces of sleep', v: {f: 'nb-flip', cap: 'Sleep and waking centres hold each other down. So the brain is clearly awake or clearly asleep.'}, p: `- **Pressure**: the longer you are awake, the more **adenosine** collects. Sleep removes it. **Caffeine** hides it: it blocks the receptor. The pressure is still there, and comes back in the evening.
+- **Clock**: says when.
+
+The switch between them is a seesaw. The **VLPO** sleeps the brain, the arousal nuclei wake it, and each holds the other down. **Orexin** keeps the seesaw from tipping by chance. Without it: **narcolepsy**.
+
+The half-life of caffeine is about **5 hours**. A coffee at 5 in the afternoon is half there at 10.
+
+Seventeen hours awake impair you like about 0.5 per mille of alcohol. Sleep stages and disorders are in [[the sleep course::course.html#sleep/1]].`, q: {q: 'How does caffeine keep you awake?', o: ['It blocks the receptor for adenosine', 'It removes the adenosine for ever', 'It replaces orexin in the brain', 'It switches off the body clock'], a: 'It blocks the receptor for adenosine', w: 'The sleep pressure goes on building behind it.'}},
+  {h: 'Hungry or full', v: {f: 'nb-hunger', cap: 'In the arcuate nucleus two groups of cells work against each other: AgRP says eat, POMC says enough.'}, p: `| Signal | From | Says |
+| **Ghrelin** | Empty stomach | Eat |
+| **CCK, PYY, GLP-1** | Gut, after food | Enough |
+| **Leptin** | Fat tissue | Stores are full |
+| **Insulin** | Pancreas | Energy is here |
+
+They meet in the **arcuate nucleus**, where the barrier is thin. **AgRP** cells: eat. **POMC** cells: stop. Switch on AgRP cells with light, and a full mouse eats at once.
+
+Children born **without leptin** are never full. With leptin they become normal. But in common obesity leptin is **high**, and the brain no longer listens. So leptin does not help there.
+
+Drugs like GLP-1 (**semaglutide**) act in the brainstem and the hypothalamus: about **15%** less weight in a year and a half. When stopped, most of it returns. So body weight is defended by the brain and is not simply a matter of will.`, q: {q: 'Why does leptin not help in common obesity?', o: ['The level is high, the brain does not answer', 'The stomach destroys it within a few minutes', 'The fat tissue has stopped to produce it', 'It works only in animals that are asleep'], a: 'The level is high, the brain does not answer', w: 'Leptin resistance, like insulin resistance.'}},
+  {h: 'Heat', v: {f: 'nb-vmpo', cap: 'Experiments in mice: a small group of cells in the front of the hypothalamus can drive fever.'}, p: `The front of the **hypothalamus** is the thermostat.
+
+- **Fever**: the **set point** is raised by prostaglandin E2. The patient **shivers** and feels cold while he gets hotter. Paracetamol and ibuprofen lower the set point.
+- **Heat stroke**: the set point is **normal**, the body cannot lose the heat. Paracetamol is **useless**. Above 40 °C with confusion: **cool first**, ice water or wet skin and fan, then transport.
+
+Other causes of heat without fever: serotonin syndrome, neuroleptic malignant syndrome, malignant hyperthermia, cocaine, thyroid storm.
+
+! Hot, **dry or wet**, confused, in summer or during the Hajj: start cooling **now**. Each minute above 40 °C costs cells, first the Purkinje cells of the cerebellum. Some survivors keep an ataxia.`, q: {q: 'A pilgrim is confused at 41.5 °C. Which first step?', o: ['Cool him at once', 'Paracetamol by mouth', 'Blood cultures and wait', 'A blanket against shivering'], a: 'Cool him at once', w: 'Heat stroke. The goal is below 39 °C within about half an hour. Look for infection afterwards.'}}],
+ k: ['A clock of genes in each cell, led by the suprachiasmatic nucleus.', 'Morning light shifts earlier, evening light later. Melatonin is a signal.', 'Adenosine is the pressure, caffeine hides it, orexin holds the switch.', 'Fever raises the set point, heat stroke does not: cool, do not give paracetamol.'],
+ x: [{q: 'Which cells of the eye set the clock?', o: ['Ganglion cells with melanopsin', 'Cones for red light', 'Cells of the lens', 'Cells of the optic disc'], a: 'Ganglion cells with melanopsin', w: 'Many blind people still have them. Think of this before an eye is removed.'},
+  {q: 'A patient shivers under three blankets and his temperature climbs. What has happened?', o: ['The set point has gone up', 'The sweat glands have failed', 'The room is too cold for him', 'The muscles are diseased'], a: 'The set point has gone up', w: 'He makes heat until the new target is reached.'},
+  {q: 'Which peptide says "eat"?', o: ['Ghrelin', 'Leptin', 'PYY', 'GLP-1'], a: 'Ghrelin', w: 'It rises before meals.'}],
+ r: [['OpenStax 15.2: Where are rhythms in the brain?', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/15-2-where-are-rhythms-in-the-brain'], ['OpenStax 16.4: Neural control of feeding behavior', 'https://openstax.org/books/introduction-behavioral-neuroscience/pages/16-4-neural-control-of-feeding-behavior'], ['Ralph et al. Transplanted suprachiasmatic nucleus determines circadian period. Science 1990', 'https://doi.org/10.1126/science.2305266'], ['Wilding et al. Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med 2021', 'https://doi.org/10.1056/NEJMoa2032183'], ['Epstein and Yanovich. Heatstroke. N Engl J Med 2019', 'https://doi.org/10.1056/NEJMra1810762']]}
+]});

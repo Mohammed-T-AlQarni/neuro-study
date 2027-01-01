@@ -16,7 +16,7 @@ const NEWC = {
   tumour: ['Brain tumours', 'Tumours', 'Course, outlined tumour MRI, picture test', [['mri', 'Tumour MRI'], ['pics', 'Pictures'], ['cases', 'Cases']], 6],
   neurop: ['Neuropathies in depth', 'Neuropathy', 'Course, real EMG, pattern finder, cases', [['emg', 'EMG'], ['find', 'Pattern finder'], ['pics', 'Pictures'], ['cases', 'Cases']], 5],
   sleep: ['Sleep, children, functional', 'Sleep and child', 'Course, real sleep studies, functional signs', [['stage', 'Sleep stages'], ['night', 'Whole nights'], ['pics', 'Pictures'], ['cases', 'Cases']], 6],
-  nsci: ['Neuroscience', 'Neuroscience', 'Course, voltage and spike labs, real neurons', [['volt', 'Voltage lab'], ['spike', 'Spike lab'], ['cells', 'Real neurons'], ['syn', 'Synapse lab'], ['dose', 'Dose lab'], ['rf', 'Find the field'], ['adapt', 'Learn a movement']], 18],
+  nsci: ['Neuroscience', 'Neuroscience', 'Course, voltage and spike labs, real neurons', [['volt', 'Voltage lab'], ['spike', 'Spike lab'], ['cells', 'Real neurons'], ['syn', 'Synapse lab'], ['dose', 'Dose lab'], ['rf', 'Find the field'], ['adapt', 'Learn a movement'], ['place', 'Place cells'], ['reward', 'Reward lab']], 24],
   consc: ['Consciousness', 'Consciousness', 'Course, receptor and network maps, live EEG meter, cases', [['maps', 'Brain maps'], ['waves', 'Rhythm meter'], ['erp', 'Find the signal'], ['self', 'On yourself'], ['theory', 'Theories'], ['state', 'Which state?'], ['cases', 'Cases']], 26],
 };
 const READY = ['trauma', 'infect', 'headache', 'cordem', 'move', 'dementia', 'vertigo', 'tumour', 'neurop', 'sleep', 'nsci', 'consc'];
