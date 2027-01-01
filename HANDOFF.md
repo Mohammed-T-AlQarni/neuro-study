@@ -90,6 +90,11 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | F6 | Module 6: Learning, feeling, thinking (19 to 24) | DONE 1 Jan 2027, b7f8a3a. Lectures 19 to 24; Place cells (real rat, decoder) and Reward lab |
 | F7 | Module 7: How we know (25 to 26), then all tests | DONE 1 Jan 2027, 797f174. Lectures 25 and 26, cases k1 to k7. All tests of section 3 good |
 | F8 | Fact check by a session or agent that wrote none of it (ask the owner first) | TODO |
+| Y0 | 4th year tab: question player, Teach mode, questions copied in (section 6d) | IN PROGRESS (1 Jan 2027) |
+| Y1 | 4th year, Neurology (lectures 1 to 9) | TODO |
+| Y2 | 4th year, Neurosurgery (10 to 14) | TODO |
+| Y3 | 4th year, CNS pathology (15 to 17) and CNS imaging (18 to 19) | TODO |
+| Y4 | 4th year: independent fact check (the owner allowed agents), then all tests | TODO |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
@@ -193,6 +198,16 @@ Course key `nsci`, files `c-nsci.js` and `l-nsci.js`, picture prefix `nb-`. It s
 7. **How we know:** 25 tools of the laboratory; 26 networks, models, reading a paper.
 
 Main source for text and diagrams: OpenStax, *Introduction to Behavioral Neuroscience* (CC BY-NC-SA 4.0, `github.com/openstax/osbooks-neuroscience`). Take only pictures without another credit in the caption. Write the text new, never copy it. Real recordings: `swharden/pyABF` (patch clamp, MIT) and `nelpy/example-data` (place cells of a rat, MIT). Models must be called models. Tools: `volt`, `spike`, `cells` (3 real neurons), `syn`, `dose`, `rf`, `adapt` (own movements), `place` (real rat, decoder), `reward`, `cases` (k1 to k7). The figures of this course are in their own block in `figs.js` (`/* neuroscience course */`), as for consciousness. Do not repeat the Anatomy course (cells, spike, synapse, tracts) or awareness: one line and a link. Data list: `docs/nsci-SOURCES.md`.
+
+## 6d. The "4th year" tab (approved by the owner on 1 Jan 2027)
+
+The college lectures of Block 3, written new and better, then the exam questions. The owner studies here, then **teaches students from it on video** (Neurology Club), so the way from a sentence to the real scan must be obvious and quick.
+
+- Course key `y4`, files `c-y4.js` and `l-y4.js`. Lectures: **Neurology** 1 headache, 2 peripheral neuropathy, 3 stroke, 4 epilepsy, 5 MS, 6 CNS infection, 7 Parkinson disease, 8 Alzheimer disease and dementia, 9 lumbar puncture. **Neurosurgery** 10 paediatric, 11 spine, 12 head trauma, 13 brain tumours, 14 subarachnoid haemorrhage and vessels. **CNS pathology** 15 trauma, 16 non-neoplastic disease, 17 tumours. **CNS imaging** 18 part 1, 19 part 2. Lectures 7, 8, 9, 13 and 14 have no college slides: they follow the neurosurgery exam blueprint and the questions.
+- After each lecture: the questions, always in this order: **AI-made, then Shaikah, then past years**. Made by `tools/y4_questions.js` from a clone of the owner's public repo `Tajmee3at-4th-year` (read only). Output `data/y4/<n>.json` and `img/y4/`. Repeats are removed.
+- **Pictures:** the owner confirmed (1 Jan 2027) that the doctors' slide pictures and the exam pictures may be used here. They appear only inside the questions. Lecture pictures stay openly licensed. Never put the slide files, or names of doctors or students, in this repo.
+- **Teach mode** (`teach.js`): any lecture as a full-screen talk. Short points on the left, the live scan, tracing or model on the right, one button per thing that can be shown. Lecture parts have `b: ['short point', ...]` for it; without `b` the text itself is shown.
+- When the exam key and current guidelines differ, say both.
 
 ## 7. Known limits
 
