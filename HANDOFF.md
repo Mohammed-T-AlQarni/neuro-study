@@ -77,8 +77,8 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | N12 | Independent fact check | DONE by a separate agent (AI, not a neurologist): 28 corrections. The list, what was checked at a source and what was not: `docs/neurosce/FACT_CHECK.md` |
 | C1 | Consciousness course, module 1: Brain networks (lectures 1 to 4) | DONE 1 Jan 2027, 654eb54. Lectures 1 to 4; tools Brain maps (9 real maps, test) and Rhythm meter (7 real EEGs, live spectrum and complexity) |
 | C2 | Module 2: States of consciousness (5 to 9) | DONE 1 Jan 2027, c9728d7. Lectures 5 to 9; tools Which state? (CRS-R groups) and Cases (7 invented patients); real propofol spectrogram |
-| C3 | Module 3: Measuring the brain (10 to 14) | IN PROGRESS (1 Jan 2027) |
-| C4 | Module 4: The mind (15 to 18) | TODO |
+| C3 | Module 3: Measuring the brain (10 to 14) | DONE 1 Jan 2027, 43581ed. Lectures 10 to 14; tool Find the signal (real N400, 200 trials) |
+| C4 | Module 4: The mind (15 to 18) | IN PROGRESS (1 Jan 2027) |
 | C5 | Module 5: Awareness experiments (19 to 21) | TODO |
 | C6 | Module 6: Theories (22 to 25), then all tests | TODO |
 | C7 | Fact check of the course by a session or agent that wrote none of it (ask the owner before starting an agent) | TODO |
