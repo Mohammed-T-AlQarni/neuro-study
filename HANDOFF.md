@@ -97,6 +97,12 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | Y2 | 4th year, Neurosurgery (10 to 14) | DONE 1 Jan 2027. Lectures 10 to 14 |
 | Y3 | 4th year, CNS pathology (15 to 17) and CNS imaging (18 to 19) | DONE 1 Jan 2027. Lectures 15 to 19 |
 | Y4 | 4th year: independent fact check (the owner allowed agents), then all tests | DONE 1 Jan 2027 by three separate agents (AI, not doctors): docs/y4-SOURCES.md. All tests of section 3 good |
+| T0 | Slide-over paper for drawn notes (section 6e) | IN PROGRESS (1 Jan 2027) |
+| T1 | Tutorial player and the three basics: MRI, CT, EEG | TODO |
+| T2 | Course parts: MS, stroke, epilepsy, head injury | TODO |
+| T3 | Course parts: tumours, infections, cord, headache, dementia, movement | TODO |
+| T4 | Course parts: nerves, sleep, vertigo, anatomy, neuroscience, consciousness; 4th year and search links | TODO |
+| T5 | Recorded voice for every step, all tests, check by eye | TODO |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
@@ -214,6 +220,15 @@ The college lectures of Block 3, written new and better, then the exam questions
 - "See it" buttons after an answer come from rules in `tools/y4_see.js`. Tool addresses can carry a place: `lab.html#trauma/ct/ct434/16/0/1` = slice 16 (from 0), view 0, finding drawn.
 - Saved on the device: `ns:y4` = `{question id: option}`. Never change a question id.
 - No open picture was found for: craniosynostosis shapes, AVM, cavernoma, moyamoya, ganglioglioma, Negri bodies, red neurons, newborn scalp bleeds. The questions show some of them.
+
+## 6e. Tutorials and the paper (approved by the owner on 1 Jan 2027)
+
+**What he asked for:** a walkthrough beside him, "just like a doctor is walking me through": the real scan or tracing fills the screen, one thing lights up, one short line names it, he presses OK. Every course has one, reached by a **Tutorial** button inside the lecture.
+
+- **Answers he gave:** the tutorials replace the written MRI lectures; after some steps the reader must find the thing himself ("your turn"); a voice button, off at first, with a **good recorded voice, never the browser's voice**; notes are kept by lecture.
+- **Basics first:** `mri`, `ct`, `eeg` are shared. Each course joins the basics it needs with its own part, and the reader can skip to the course part. Same basics everywhere, never a second copy.
+- **Paper:** slides over from the side, half or full, drawing and not typing. Saved on the device only (IndexedDB), one note per lecture.
+- Real pictures and recordings only, as in section 2. Marks on a scan come from a published label map where there is one; otherwise they are placed by hand and checked by eye.
 
 ## 7. Known limits
 
