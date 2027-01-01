@@ -27,4 +27,4 @@ Rings, arrows and boxes that do not come from a dataset were placed by hand and 
 
 ## Voice
 
-Kokoro 82M (hexgrad, Apache 2.0), voice `af_heart`, run here with `kokoro-onnx`. It is a computer voice. The pronunciation of medical words is set in `tools/voice.py` (`SAY`, `FIX`). Nobody has listened to every sentence.
+Kokoro 82M (hexgrad, Apache 2.0), voice `af_heart`, run here with `kokoro-onnx`. It is a computer voice. The pronunciation of medical words is set in `tools/voice.py` (`SAY`, `FIX`). All 549 recordings were turned back into text with a speech recogniser (Parakeet 0.6B, run here) and compared with the written sentences: 98 percent of the words match, and the rest was read by eye (mostly spelling, such as grey and gray). No person has listened to every sentence.

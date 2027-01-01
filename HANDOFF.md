@@ -104,7 +104,7 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | T2 | Course parts: MS, stroke, epilepsy, head injury | DONE 1 Jan 2027. Every step looked at on a picture; `tools/test_tut.py` OK; no neurologist has reviewed it |
 | T3 | Course parts: tumours, infections, cord, headache, dementia, movement | DONE 1 Jan 2027. Every step looked at on a picture; `tools/test_tut.py` OK; no neurologist has reviewed it |
 | T4 | Course parts: nerves, sleep, vertigo, anatomy, neuroscience, consciousness; 4th year and search links | DONE 1 Jan 2027. Every step looked at on a picture; `tools/test_tut.py` OK; no neurologist has reviewed it |
-| T5 | Recorded voice for every step, all tests, check by eye | IN PROGRESS: recorded voice, about two thirds of 549 sentences done; run `tools/voice.py` for the rest |
+| T5 | Recorded voice for every step, all tests, check by eye | DONE 1 Jan 2027. 549 sentences recorded (Kokoro, 19 MB) and compared with the text by a speech recogniser; all tests in section 3 OK; every step looked at. Not tested on a real iPad; no neurologist has reviewed it |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
