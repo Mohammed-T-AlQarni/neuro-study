@@ -82,6 +82,14 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | C5 | Module 5: Awareness experiments (19 to 21) | DONE 1 Jan 2027, 987ffe3. Lectures 19 to 21, patients k8 and k9 |
 | C6 | Module 6: Theories (22 to 25), then all tests | DONE 1 Jan 2027, da7a251. Lectures 22 to 26; tool Theories (five theories, ten questions, quiz of 15). All tests of section 3 good |
 | C7 | Fact check of the course by a session or agent that wrote none of it (ask the owner before starting an agent) | TODO |
+| F1 | Neuroscience course, module 1: The neuron in depth (lectures 1 to 4) | IN PROGRESS (1 Jan 2027) |
+| F2 | Module 2: Brain chemistry (5 to 8) | TODO |
+| F3 | Module 3: Support and growth (9 to 11) | TODO |
+| F4 | Module 4: Sensing (12 to 15) | TODO |
+| F5 | Module 5: Moving (16 to 18) | TODO |
+| F6 | Module 6: Learning, feeling, thinking (19 to 24) | TODO |
+| F7 | Module 7: How we know (25 to 26), then all tests | TODO |
+| F8 | Fact check by a session or agent that wrote none of it (ask the owner first) | TODO |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
 
@@ -170,6 +178,21 @@ Tools: `maps`, `waves`, `erp` (real N400), `self` (eight live demonstrations), `
 
 Rules for this course: theories are **contested**: say who claims what, the best evidence and the best objection, never a winner. Do not repeat `anat/21`, `epi/5` to `epi/12`, `sleep/1` and `trauma/8`: give one line and link. Numbers come from a paper that was read (at least the abstract); list it in `r`.
 Real data used, all from GitHub, because the shell reaches only GitHub and the package registries: see `docs/consc-SOURCES.md`.
+
+## 6c. Neuroscience course (general neuroscience, comes before Consciousness)
+
+The owner approved this outline on 1 Jan 2027 ("Yes start adding them"). Build all modules in order without asking, each live before the next.
+Course key `nsci`, files `c-nsci.js` and `l-nsci.js`, picture prefix `nb-`. It stands between the clinical courses and Consciousness. Raise the lecture number in `NEWC` (`ui.js`) and `HC` (`index.html`) with each module.
+
+1. **The neuron in depth:** 1 where the voltage comes from; 2 channels and firing patterns; 3 dendrites; 4 release and receptors.
+2. **Brain chemistry:** 5 glutamate and GABA; 6 the modulators; 7 peptides and hormones; 8 how drugs change the brain.
+3. **Support and growth:** 9 glia, energy, barrier; 10 how a brain is built; 11 ageing, death and recovery.
+4. **Sensing:** 12 coding, receptive fields, maps; 13 vision; 14 hearing and speech sounds; 15 touch, pain, smell, taste.
+5. **Moving:** 16 from plan to movement; 17 basal ganglia; 18 cerebellum.
+6. **Learning, feeling, thinking:** 19 LTP and LTD; 20 memory systems, place cells; 21 reward and addiction; 22 emotion and stress; 23 language, decisions; 24 clock, hunger, temperature.
+7. **How we know:** 25 tools of the laboratory; 26 networks, models, reading a paper.
+
+Main source for text and diagrams: OpenStax, *Introduction to Behavioral Neuroscience* (CC BY-NC-SA 4.0, `github.com/openstax/osbooks-neuroscience`). Take only pictures without another credit in the caption. Write the text new, never copy it. Real recordings: `swharden/pyABF` (patch clamp, MIT) and `nelpy/example-data` (place cells of a rat, MIT). Models must be called models. Do not repeat the Anatomy course (cells, spike, synapse, tracts) or awareness: one line and a link. Data list: `docs/nsci-SOURCES.md`.
 
 ## 7. Known limits
 
