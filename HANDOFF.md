@@ -80,7 +80,7 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | C3 | Module 3: Measuring the brain (10 to 14) | DONE 1 Jan 2027, 43581ed. Lectures 10 to 14; tool Find the signal (real N400, 200 trials) |
 | C4 | Module 4: The mind (15 to 18) | DONE 1 Jan 2027, 1fef281. Lectures 15 to 18; tool On yourself (eight live demonstrations, no stored answers) |
 | C5 | Module 5: Awareness experiments (19 to 21) | DONE 1 Jan 2027, 987ffe3. Lectures 19 to 21, patients k8 and k9 |
-| C6 | Module 6: Theories (22 to 25), then all tests | IN PROGRESS (1 Jan 2027) |
+| C6 | Module 6: Theories (22 to 25), then all tests | DONE 1 Jan 2027, da7a251. Lectures 22 to 26; tool Theories (five theories, ten questions, quiz of 15). All tests of section 3 good |
 | C7 | Fact check of the course by a session or agent that wrote none of it (ask the owner before starting an agent) | TODO |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
