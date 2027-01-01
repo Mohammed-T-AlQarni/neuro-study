@@ -91,9 +91,9 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | F7 | Module 7: How we know (25 to 26), then all tests | DONE 1 Jan 2027, 797f174. Lectures 25 and 26, cases k1 to k7. All tests of section 3 good |
 | F8 | Fact check by a session or agent that wrote none of it (ask the owner first) | TODO |
 | Y0 | 4th year tab: question player, Teach mode, questions copied in (section 6d) | DONE 1 Jan 2027. Tab live with 710 questions in 19 lectures, Teach mode, Scans and tools page, lecture 1 |
-| Y1 | 4th year, Neurology (lectures 1 to 9) | IN PROGRESS (1 Jan 2027) |
-| Y2 | 4th year, Neurosurgery (10 to 14) | TODO |
-| Y3 | 4th year, CNS pathology (15 to 17) and CNS imaging (18 to 19) | TODO |
+| Y1 | 4th year, Neurology (lectures 1 to 9) | DONE 1 Jan 2027. Lectures 1 to 9, each with Teach mode points and the exam table at the end |
+| Y2 | 4th year, Neurosurgery (10 to 14) | IN PROGRESS (1 Jan 2027): written, last look and tests |
+| Y3 | 4th year, CNS pathology (15 to 17) and CNS imaging (18 to 19) | IN PROGRESS (1 Jan 2027): written, last look and tests |
 | Y4 | 4th year: independent fact check (the owner allowed agents), then all tests | TODO |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
