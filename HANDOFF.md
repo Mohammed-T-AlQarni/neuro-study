@@ -88,7 +88,7 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | F4 | Module 4: Sensing (12 to 15) | DONE 1 Jan 2027, c07d65d. Lectures 12 to 15; tool Find the field |
 | F5 | Module 5: Moving (16 to 18) | DONE 1 Jan 2027, ad5f4de. Lectures 16 to 18; tool Learn a movement (own error, nothing stored) |
 | F6 | Module 6: Learning, feeling, thinking (19 to 24) | DONE 1 Jan 2027, b7f8a3a. Lectures 19 to 24; Place cells (real rat, decoder) and Reward lab |
-| F7 | Module 7: How we know (25 to 26), then all tests | IN PROGRESS (1 Jan 2027) |
+| F7 | Module 7: How we know (25 to 26), then all tests | DONE 1 Jan 2027, 797f174. Lectures 25 and 26, cases k1 to k7. All tests of section 3 good |
 | F8 | Fact check by a session or agent that wrote none of it (ask the owner first) | TODO |
 
 Ideas after that (ask the owner first): mixed cases from all courses with the course hidden; fix quiz questions where the right answer is the longest; start from a symptom; timed scan reading; a course on eyes and neurology; a course on coma.
