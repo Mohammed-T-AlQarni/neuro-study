@@ -21,3 +21,7 @@ Pictures are added with a small own block in `figs.js` ("consciousness course"),
 ## Try it on yourself (`lab.html#consc/self`)
 
 Eight demonstrations drawn live by `l-consc.js`: blind spot, simultaneous contrast, Troxler fading, motion-induced blindness, Necker cube, backward masking, attentional blink, change blindness. No recordings, no stored answers, nothing copied: simple shapes made by the code. They show an effect in one person; they are not tests. Tested in Chrome only: on a slow screen the 20 ms digit may last one frame longer.
+
+## Theories side by side (`lab.html#consc/theory`)
+
+Short versions written for this site from Seth and Bayne 2022, the Cogitate study 2025 and the papers in lectures 22 to 26. The fifteen quiz sentences are made up for practice and are not quotations.

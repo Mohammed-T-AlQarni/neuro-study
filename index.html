@@ -82,7 +82,7 @@ const HC = {
   tumour: [6, 'img/card_tumour.webp', '', 'How tumours show themselves, reading the MRI of a mass, gliomas, meningioma, pituitary, metastases, care.', ['mri', 'Tumour MRI', 'Four real gliomas with the parts outlined by experts']],
   sleep: [6, 'img/card_sleep.webp', '', 'The sleep study, narcolepsy, REM behaviour disorder, restless legs, the child, and functional disorders.', ['stage', 'Sleep study reader', 'Real strips and whole nights, with a test']],
   neurop: [5, 'img/card_neurop.webp', '', 'A method for any neuropathy, diabetes and B12, CIDP and MMN, inherited nerves and amyloid, treatment.', ['emg', 'EMG reader', 'Real needle recordings: healthy, nerve, muscle']],
-  consc: [21, 'img/card_consc.webp', '', 'What keeps the brain awake, how its parts talk, and what we know about consciousness. New parts are being added.', ['waves', 'Rhythm meter', 'Real EEG: awake, asleep, dreaming, with live complexity']],
+  consc: [26, 'img/card_consc.webp', '', 'What keeps the brain awake, how its parts talk, and what we know about consciousness. Brain networks, states, measuring, the mind, experiments and five theories.', ['waves', 'Rhythm meter', 'Real EEG: awake, asleep, dreaming, with live complexity']],
 };
 { const N = Object.keys(NEWC).filter(k => HC[k]), box = document.getElementById('crs'), tl = document.querySelector('.go');
   N.forEach(k => { const h = HC[k]; box.insertAdjacentHTML('beforeend', `<a href="course.html#${k}" data-k="${k}" data-n="${h[0]}"><img src="${h[1]}" class="${h[2]}" alt="" loading="lazy"><div><h3>${NEWC[k][0]}</h3><p>${h[3]}</p><span class="st">${h[0]} lectures</span></div></a>`);

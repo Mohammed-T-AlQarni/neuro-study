@@ -1044,3 +1044,241 @@ With these tools you can now read the theories.`}],
   {q: '"Activity in area X is needed for seeing red, so X makes the experience." What is wrong?', o: ['Needed does not mean enough', 'Red is not a real colour', 'Areas are never needed for anything', 'Experience cannot be reported'], a: 'Needed does not mean enough', w: 'The eye is needed too, and nobody says that the eye has the experience.'}],
  r: [['Pinto et al. Split brain: divided perception but undivided consciousness. Brain 2017', 'https://doi.org/10.1093/brain/aww358'], ['de Haan et al. Split-brain: what we know now. Neuropsychol Rev 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7305066'], ['Gazzaniga. Forty-five years of split-brain research. Nat Rev Neurosci 2005', 'https://doi.org/10.1038/nrn1723'], ['Fleming and Lau. How to measure metacognition. Front Hum Neurosci 2014', 'https://doi.org/10.3389/fnhum.2014.00443']]}
 ]});
+window.COURSES.consc.units.push({n: 'The theories', d: 'Five serious answers, their best evidence, their worst problem. None has won.', l: [
+{t: 'The global workspace: consciousness as broadcast', m: 10, g: ['Explain the workspace idea and ignition', 'Name its best evidence', 'Say what the large test of 2025 did to it'],
+ s: [
+  {h: 'The idea', v: {lab: 'consc/maps/nets', s: 18, cap: 'Orange: control network in the frontal and parietal lobes. The workspace theory puts much weight on such widely linked areas.'}, p: `Your brain has many specialists: one for faces, one for words, one for the next step. They work in parallel and mostly **without** you.
+
+In 1988 Bernard Baars compared the mind to a **theatre**. Much happens behind the stage. Only what stands in the light is shown to the whole house.
+
+The brain version is by Stanislas Dehaene and Jean-Pierre Changeux, the **global neuronal workspace**:
+- Long fibres link distant parts of the cortex.
+- One content wins and is **broadcast** to all specialists.
+- Now you can name it, remember it, and act on it. **This being available is consciousness.**
+
+So consciousness is not a place. It is a kind of sharing.`, q: {q: 'In this theory a content becomes conscious when it is', o: ['made available to many systems at once', 'processed by the visual cortex alone', 'stored in the hippocampus for years', 'strong enough to move the eyes'], a: 'made available to many systems at once', w: 'Broadcast is the key word.'}},
+  {h: 'Ignition', v: {eeg: 'open', t: 2, win: 6, cap: 'Waking EEG. The theory expects a sudden, wide change about 300 ms after a stimulus that is seen.'}, p: `A weak signal dies in the visual areas. A strong one crosses a border and then **keeps itself alive**, in frontal, parietal and temporal areas together. The step is sudden, like a fire that catches. This is **ignition**.
+
+Evidence:
+1. **Masking**: at about 50 ms the digit is suddenly seen, and wide late activity begins.
+2. **Attentional blink**: only one content at a time holds the stage.
+3. **Single cells in people** with electrodes: cells in the temporal lobe fire strongly and long only when the picture is seen.
+4. **Anaesthesia and coma**: long-distance sharing breaks down, while the first sensory areas still answer.
+
+It explains why consciousness is **limited** to few things and why it is **useful**.`, q: {q: 'Which finding fits best with ignition?', o: ['A sudden jump from unseen to seen', 'A slow growth with each millisecond', 'The same activity for seen and unseen', 'Activity in the primary visual area only'], a: 'A sudden jump from unseen to seen', w: 'All or nothing is what the theory expects at the border.'}},
+  {h: 'The best objection', v: {f: 'cs-n400', cap: 'Late waves are the home ground of this theory. But is late activity the seeing, or the work after seeing?'}, p: `**Report.** In nearly all these studies people had to tell what they saw. When they only look, the late P3b wave can vanish although they see clearly.
+
+**Access is not experience.** Ned Block says that the theory explains how contents are **used**, and not why they **feel** like something. Its supporters answer that there is nothing more to explain.
+
+**Frontal damage.** Large frontal lesions change a person deeply, yet most of these patients are plainly conscious. Supporters answer that the workspace is wide and that no patient has lost all of it.`, q: {q: 'What does Block criticise?', o: ['That use is explained but not the feeling', 'That the brain has no long fibres at all', 'That EEG cannot be measured in people', 'That masking works only in monkeys'], a: 'That use is explained but not the feeling', w: 'This is the difference between access and phenomenal consciousness.'}},
+  {h: 'The large test of 2025', v: {lab: 'consc/maps/nets', s: 11, cap: 'Purple: visual areas at the back. Orange: control areas in front. The two theories bet on different ends.'}, p: `Supporters of two rival theories wrote down **before** the experiment what each expects. Neutral teams then measured **256 people** with fMRI, MEG and electrodes inside the skull. People looked at clear pictures for 0.5, 1 or 1.5 seconds.
+
+| Prediction of the workspace | Result |
+| The content can be read in the **frontal** cortex | Partly: the type of object yes, other features hardly |
+| Ignition at the **start and the end** of a picture | At the start yes, at the end generally **not** |
+| Frontal and visual areas **synchronise** | Yes, for some measures |
+
+The theory said that the frontal lobe must update when the picture goes away. This was mostly missing. The group calls it a real challenge. Supporters answer that the end of a picture was perhaps not noticed as an event of its own.
+
+The rival did not win either: see the next lecture.`, d: `Such a project is called an **adversarial collaboration**. Its value: nobody can change the prediction after seeing the result. The paper is in Nature, June 2025, and free to read. Look at Figure 1 first: it shows the predictions of both sides.`, q: {q: 'What was the main problem for the workspace theory?', o: ['No general ignition at the end of the picture', 'No activity in the visual areas', 'People did not see the pictures', 'The frontal cortex held no content at all'], a: 'No general ignition at the end of the picture', w: 'Some content, such as the type of object, could be read in the frontal cortex.'}},
+  {h: 'What it says about patients', v: {f: 'cs-prop', cap: 'Loss of answers under propofol. The theory expects that wide sharing breaks down here.'}, p: `- **Unresponsive patient**: look for long-distance sharing. The global effect of the sound test and information shared between areas were built on this idea.
+- **Absence of a marker** proves little. Attention, hearing and language are needed as well.
+- **Newborn**: late slow waves exist from a few months of age on. Supporters read them as a slow ignition.
+
+! Use the tests and not the theory. A test that separates patients is useful, also if the theory behind it turns out to be wrong.`, tool: {n: 'Compare it with another theory', d: 'Idea, place, time, evidence, objection, side by side.', h: 'lab.html#consc/theory/gnw'}}],
+ k: ['Conscious is what is broadcast to many systems and can be used.', 'Ignition: a sudden, self-sustaining, wide activity from about 300 ms.', 'Best evidence: masking and blink. Best objection: reports cause much of the late activity.', 'In the test of 2025 the frontal update at the end of the picture was mostly missing.'],
+ x: [{q: 'Which result would hurt the workspace theory most?', o: ['Clear seeing without any wide late activity', 'A seen digit with wide late activity', 'An unseen digit that stays in visual areas', 'Loss of sharing in deep anaesthesia'], a: 'Clear seeing without any wide late activity', w: 'This is why no-report studies matter so much here.'},
+  {q: 'What is the gain of an adversarial collaboration?', o: ['Predictions are fixed before the data', 'Only one theory has to be tested', 'Fewer people have to be measured', 'The results can stay secret'], a: 'Predictions are fixed before the data', w: 'Both camps sign what would count against them.'},
+  {q: 'A patient with large frontal lesions talks and sees. A supporter of the workspace would say', o: ['enough of the network is left', 'she is not conscious at all', 'the frontal lobe is never needed', 'the lesion is in the wrong half'], a: 'enough of the network is left', w: 'Critics reply that this makes the theory hard to test with lesions.'}],
+ r: [['Cogitate Consortium. Adversarial testing of global neuronal workspace and integrated information theories. Nature 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12137136'], ['Mashour et al. Conscious processing and the global neuronal workspace hypothesis. Neuron 2020', 'https://doi.org/10.1016/j.neuron.2020.01.026'], ['Del Cul et al. Nonlinear threshold for access to consciousness. PLoS Biol 2007', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1988856'], ['Seth and Bayne. Theories of consciousness. Nat Rev Neurosci 2022', 'https://doi.org/10.1038/s41583-022-00587-4']]},
+
+{t: 'Integrated information: consciousness as structure', m: 11, g: ['Explain the idea of integrated information without formulas', 'Say why the cerebellum matters here', 'Describe the quarrel about this theory fairly'],
+ s: [
+  {h: 'Start from the other end', v: {lab: 'consc/maps/nets', s: 12, v: 1, cap: 'Side view. The theory expects the core of consciousness mainly at the back: the posterior hot zone.'}, p: `Most theories start with the brain and look for consciousness. **Integrated information theory** (IIT), by Giulio Tononi since 2004, starts with **experience** and asks what any system must be like to have it.
+
+It lists what is true of every experience, for example:
+- It is **one**: you cannot see the left half of the page apart from the right half.
+- It is **specific**: this one, and not one of countless others.
+- It is **structured**: parts, places, relations.
+
+Then it turns this round. A system is conscious if its parts act on each other so that the **whole** does more than the parts taken alone. The amount is called **phi**. More phi, more consciousness. No parts acting back on each other, no consciousness.`, q: {q: 'Where does the theory start?', o: ['From the features of experience', 'From the anatomy of the cortex', 'From the answers of patients', 'From the speed of nerve fibres'], a: 'From the features of experience', w: 'This is unusual, and both the charm and the weak point of the theory.'}},
+  {h: 'Two halves of the word', v: {f: 'cs-conn', cap: 'Blocks are specialised groups. Bridges between them join the whole. The theory needs both.'}, p: `- **Information**: the system has many possible states, and being in this one rules out the others. A lamp that is only on or off has very little.
+- **Integration**: the parts depend on each other. A camera has millions of points, but each point ignores the next one. Cut it in two and nothing is lost.
+
+The brain in deep sleep has many cells, but they all do the same at the same time: integration without information. A million separate lamps: information without integration.
+
+This pair gave medicine the **PCI**, the echo test of [[lecture 14::course.html#consc/14]]. Note that PCI is **inspired** by the theory. It does not measure phi. For a real brain phi cannot be calculated: the number of ways to cut the system is far too large.`, q: {q: 'Why is a camera chip with millions of points not conscious in this theory?', o: ['Its points do not act on each other', 'It has too few points to see well', 'It is made of silicon and not of cells', 'It has no lens that can be moved'], a: 'Its points do not act on each other', w: 'Material does not matter in this theory. Causal structure does.'}},
+  {h: 'The best evidence', v: {f: 'os-cblreg', cap: 'The cerebellum. Most of the nerve cells of the brain are here, and yet it does not seem to be needed for experience.'}, p: `**The cerebellum puzzle.** It holds about **four fifths** of all nerve cells of the brain. Yet people with large cerebellar damage, and a few born nearly without one, are conscious. Why? Its circuits are many parallel lines that hardly talk to each other. High number, low integration. The theory explains this in one step, and others find it harder.
+
+**Sleep and anaesthesia.** The echo becomes simple when consciousness goes, and stays rich in dreams.
+
+**The back of the brain.** Many dream studies and lesions point to the parietal, temporal and occipital cortex, more than to the front.
+
+Careful: all three also fit with other theories.`, q: {q: 'Why does the theory say that the cerebellum adds little?', o: ['Its many circuits hardly act on each other', 'It has very few cells for its size', 'It lies too far away from the eyes', 'It works only during sleep'], a: 'Its many circuits hardly act on each other', w: 'The number of cells alone does not count.'}},
+  {h: 'The best objections', v: {lab: 'consc/maps/nets', s: 13, cap: 'The large test looked for steady synchrony inside the back of the brain and did not find it.'}, p: `1. **The large test of 2025.** The theory expected that areas at the back stay **synchronised** as long as the picture is there. This was **not found**. Content did stay readable at the back for the whole time, which fits.
+2. **Strange results.** A simple, large grid of parts that act on each other would be conscious, even if it does nothing clever. Supporters accept this. Critics see it as proof that something is wrong.
+3. **The unfolding argument.** For each network with loops one can build one without loops that does **exactly the same**. The theory calls the first conscious and the second not. But no behaviour could ever show the difference. So can it be tested?`, q: {q: 'What was not found in 2025 that this theory had expected?', o: ['Lasting synchrony within the back of the brain', 'Any readable content in the visual areas', 'Any activity after the start of a picture', 'Signals from electrodes inside the skull'], a: 'Lasting synchrony within the back of the brain', w: 'The content itself could be read there for as long as the picture was shown.'}},
+  {h: 'The quarrel', v: {eeg: 's3', t: 0, win: 10, cap: 'Deep sleep: many cells, one rhythm. A case in which the idea works well.'}, p: `In September 2023 **124** researchers signed an open letter that called the theory **pseudoscience**. They objected to news reports which named it a leading and tested theory, and to its consequences for questions such as organoids, coma and the unborn child.
+
+Many others, also some who do not believe the theory, called the letter unfair: a theory can be wrong or hard to test without being fake. In 2025 both sides published their reasons in **Nature Neuroscience**.
+
+How to hold it: separate **three** things.
+- The **measure** PCI: useful in patients, whatever happens to the theory.
+- The **brain claims**: testable, partly challenged.
+- The **core claim** that experience **is** integrated information: may not be testable at all.`, tool: {n: 'Compare it with another theory', d: 'Put it next to the workspace.', h: 'lab.html#consc/theory/iit'}}],
+ k: ['IIT starts from experience: it is one, specific and structured.', 'Conscious means: the whole acts on itself more than its parts do. The amount is phi.', 'Best evidence: the cerebellum and the echo of TMS. Phi itself cannot be calculated for a brain.', 'The expected lasting synchrony at the back was not found in 2025.'],
+ x: [{q: 'A new study shows that PCI finds hidden awareness well. Does this prove IIT?', o: ['No, other theories expect it too', 'Yes, because PCI is the same as phi', 'Yes, because PCI uses magnetic pulses', 'No, since PCI works only in animals'], a: 'No, other theories expect it too', w: 'The workspace and re-entry also expect rich echoes in a conscious brain.'},
+  {q: 'Which system has information but hardly any integration?', o: ['A million lamps without links', 'The cortex during a seizure', 'The cortex in deep sleep', 'A single lamp'], a: 'A million lamps without links', w: 'Each lamp adds states, but none of them affects another.'},
+  {q: 'What is a fair sentence about the letter of 2023?', o: ['It was a dispute about whether the theory can be tested', 'It showed by experiment that the theory is wrong', 'It was signed by all researchers of the field', 'It was about a medicine against coma'], a: 'It was a dispute about whether the theory can be tested', w: 'No new data were in the letter.'}],
+ r: [['Albantakis et al. Integrated information theory 4.0. PLoS Comput Biol 2023', 'https://doi.org/10.1371/journal.pcbi.1011465'], ['Cogitate Consortium. Nature 2025', 'https://doi.org/10.1038/s41586-025-08888-1'], ['IIT-Concerned et al. What makes a theory of consciousness unscientific? Nat Neurosci 2025', 'https://doi.org/10.1038/s41593-025-01881-x'], ['Doerig et al. The unfolding argument. Conscious Cogn 2019', 'https://doi.org/10.1016/j.concog.2019.04.002'], ['Consciousness theory slammed as pseudoscience. Nature News 2023', 'https://www.nature.com/articles/d41586-023-02971-1']]},
+
+{t: 'Higher-order theories: knowing that you see', m: 10, g: ['Explain first-order and higher-order states', 'Connect the theory with confidence and blindsight', 'Judge the frontal lesion evidence'],
+ s: [
+  {h: 'A state about a state', v: {lab: 'consc/maps/nets', s: 15, v: 1, cap: 'Side view. These theories look to the front: areas that could hold a state about what the back is doing.'}, p: `Your visual cortex can represent a red apple while you do not see it, as in masking. What is added when you do see it? David Rosenthal answers: another state, **about** the first one. Something in you represents: **"I am seeing red"**.
+
+- **First-order** state: about the world. Apple, red.
+- **Higher-order** state: about the first state. "I see it."
+
+You do not notice the higher state. It is not inner speech and not thinking hard. Without it, the first state works in the dark.
+
+Hakwan Lau gives a brain version: a system, probably in the **prefrontal** cortex, decides whether a signal at the back is **real seeing**, imagination, or noise. If it says "real", you experience it.`, q: {q: 'Which is a higher-order state?', o: ['"I am seeing something red"', '"The apple is red"', '"The apple lies on the table"', '"Red light has a long wavelength"'], a: '"I am seeing something red"', w: 'It is about your own state and not about the apple.'}},
+  {h: 'Evidence: same performance, different experience', v: {path: 'opt', cap: 'In blindsight a signal still gets in by another way. What is missing, says this theory, is the knowledge of it.'}, p: `The strongest design keeps **performance** equal and lets only the **feeling of seeing** differ.
+
+- **Blindsight**: right answers, no feeling of seeing. First order works, the higher order does not.
+- **2006, Lau and Passingham**: two kinds of masking gave the **same** number of correct answers. But people said "I saw it" more often in one of them. The difference in the brain lay in the left **prefrontal** cortex.
+- **2014, Fleming**: patients with damage to the **front end** of the frontal lobe judged pictures as well as others. But their **confidence** fitted their answers much less, by about half. For memory it was normal.
+
+So knowing that you see and seeing can come apart.`, q: {q: 'Why is equal performance so important here?', o: ['The difference is then not just a stronger signal', 'People like experiments in which they do well', 'The scanner works only with equal performance', 'It makes the experiment shorter'], a: 'The difference is then not just a stronger signal', w: 'If people also did better in the "seen" condition, more signal would explain everything.'}},
+  {h: 'The best objections', v: {f: 'dm-ftdmri', cap: 'Shrinkage of the frontal and temporal lobes in dementia. Behaviour and insight change, but the patient still sees.'}, p: `- **Lesions.** If the front were needed for experience, large frontal lesions should make people **blind**. They do not. Supporters: the lesions were seldom complete on both sides, and nobody had asked carefully **how** these patients see.
+- **Babies and animals.** Does a newborn represent its own states? If not, the theory would say that it feels nothing. Supporters answer that the higher state can be simple.
+- **Dreams.** In REM sleep much of the frontal cortex is less active, and dreams are vivid.
+- **Confidence is not experience.** The 2014 patients doubted their seeing. Nobody showed that they **saw** less.`, q: {q: 'Large frontal lesions without blindness are', o: ['a problem for the theory, but not a final one', 'proof that the theory has been correct', 'of no interest for any theory of seeing', 'a sign that the patients do not tell the truth'], a: 'a problem for the theory, but not a final one', w: 'Small effects need careful measurement, and most old reports did not do this.'}},
+  {h: 'What it explains well', v: {f: 'cs-prop', cap: 'The theory says less about states such as anaesthesia, and more about single contents.'}, p: `- **Hallucination**: an inner picture is wrongly stamped "real".
+- **Imagination**: the same visual areas work, the stamp says "made by me". So you do not confuse the two. Usually.
+- **Anton syndrome**: no first-order signal, but the stamp says "I see".
+- **Feeling of a rich scene**: the higher system says "all is there", also when the details are missing.
+
+This last point is special. In some versions you can have an experience of something that is represented **nowhere** at the lower level. Critics find this absurd. Supporters say: a hallucination is exactly this.`, q: {q: 'How does the theory explain Anton syndrome?', o: ['A wrong higher-order state without input', 'A healthy visual cortex with closed eyes', 'A missing connection to the spinal cord', 'A very strong signal from both eyes'], a: 'A wrong higher-order state without input', w: 'The patient has the knowledge "I see" and nothing behind it.'}},
+  {h: 'At the bedside', v: {f: 'sl-fnd-fmri', cap: 'The brain also judges which movements are its own. In functional disorders this judgement can fail.'}, p: `The idea of a **judge** inside is useful in the clinic, also if the full theory is wrong:
+
+- **Loss of insight** in dementia or after stroke: the function fails **and** the judge fails.
+- **Functional seizures or movements**: the movement is made, the stamp "mine" is missing.
+- **Testing**: after each answer ask "how sure are you?" Two patients with the same score can differ greatly in knowing their own errors. The one who does not know is in more danger, for example when driving.
+
+! Ask about confidence and compare it with the truth. It takes ten seconds and tells you whether the patient can look after himself.`, tool: {n: 'Compare it with another theory', d: 'Put it next to re-entry, its opposite in place.', h: 'lab.html#consc/theory/hot'}}],
+ k: ['A state is conscious when you represent yourself as being in it.', 'Best evidence: the same performance with a different feeling of seeing, and damage that hurts confidence alone.', 'Best objection: large frontal lesions do not make people blind.', 'Practical use: compare confidence with the truth.'],
+ x: [{q: 'Which experiment tests this theory best?', o: ['Equal performance, different feeling of seeing', 'Bright against dark pictures of the same face', 'Open against closed eyes in a quiet room', 'Waking against coma after an injury'], a: 'Equal performance, different feeling of seeing', w: 'Only then the knowledge of the state differs and not the strength of the signal.'},
+  {q: 'A person sees a face in an empty room and is sure that it is real. In this theory', o: ['the judge has stamped it "real" wrongly', 'the eye has sent the picture of a face', 'the frontal lobe has stopped working', 'the person has no consciousness'], a: 'the judge has stamped it "real" wrongly', w: 'This part of the theory is called reality monitoring.'},
+  {q: 'What did the damage at the front end of the frontal lobe change in 2014?', o: ['How well confidence fitted the answers', 'How well the pictures were told apart', 'The memory for lists of words', 'The size of the blind field'], a: 'How well confidence fitted the answers', w: 'Seeing was as good as in others, and confidence about memory was normal.'}],
+ r: [['Lau and Rosenthal. Empirical support for higher-order theories. Trends Cogn Sci 2011', 'https://doi.org/10.1016/j.tics.2011.05.009'], ['Lau and Passingham. Relative blindsight in normal observers. PNAS 2006', 'https://doi.org/10.1073/pnas.0607716103'], ['Fleming et al. Domain-specific impairment in metacognitive accuracy. Brain 2014', 'https://doi.org/10.1093/brain/awu221'], ['Odegaard, Knight and Lau. Should a few null findings falsify prefrontal theories? J Neurosci 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5628405'], ['Kozuch. A legion of lesions. Erkenntnis 2023', 'https://philarchive.org/archive/KOZALO']]},
+
+{t: 'Re-entry and prediction: two more answers', m: 10, g: ['Explain the re-entry theory and its stages', 'Explain the "controlled hallucination"', 'Say how each could be shown wrong'],
+ s: [
+  {h: 'Re-entry: it is enough when the signal comes back', v: {lab: 'consc/maps/nets', s: 11, cap: 'Purple: the visual areas. For re-entry theory, the exchange within them is already experience.'}, p: `Victor Lamme's **recurrent processing theory** is the simplest of all. It has four stages:
+
+| | Only upwards | Up and back |
+| **Visual areas only** | 1. Unconscious | 3. **Experience**, without report |
+| **With frontal areas** | 2. Unconscious, but can guide action | 4. Experience **and** report |
+
+The step that matters is **3**: local loops in the back of the brain. Attention, working memory and words come afterwards and are not needed.
+
+So this theory is the opposite of the workspace: you can have an experience that you **cannot** report, because it never reached the front.`, q: {q: 'Where do the workspace and re-entry disagree most?', o: ['About stage 3, loops in the visual areas only', 'About stage 1, the first fast sweep upwards', 'About stage 4, loops with the frontal areas', 'About the blind spot of the eye'], a: 'About stage 3, loops in the visual areas only', w: 'Re-entry calls it experience. The workspace calls it preconscious: ready, but not yet conscious.'}},
+  {h: 'Evidence and objection', v: {f: 'cs-n400', cap: 'Early negative waves against late positive ones: which belongs to seeing?'}, p: `**For it**
+- A pulse on V1 that arrives **late**, when the way back should use it, removes the seen movement.
+- Masking and light anaesthesia disturb the **way back** first. The first sweep survives.
+- The **awareness negativity**, near 200 ms at the back of the head, remains when nobody has to report.
+
+**Against it**
+- How can we **know** that stage 3 is experienced if nobody can report it?
+- Loops exist everywhere, also in animals with very small brains, and in areas that seem silent. Which loops count?
+- It is a theory of **seeing**. It says little about the self, thought, or whole states such as coma.`, q: {q: 'What is the basic problem in proving stage 3?', o: ['The person cannot tell us about it', 'The visual areas cannot be recorded', 'There are no fibres for the way back', 'It happens only under anaesthesia'], a: 'The person cannot tell us about it', w: 'The theory accepts experience without report. But science usually starts with reports.'}},
+  {h: 'Prediction: a controlled hallucination', v: {f: 'ha-draw-aura', cap: 'Zigzag lines without any light in the eye. The brain can make vivid vision from the inside.'}, p: `You met predictive processing in [[lecture 15::course.html#consc/15]]: the brain guesses and corrects the guess. Karl Friston, Andy Clark and Anil Seth apply it to consciousness.
+
+Seth's phrase: perception is a **controlled hallucination**. The content comes from inside. The world **controls** it through the errors.
+
+His second step is the **body**. The brain also guesses the state of heart, lungs and gut, in order to keep you alive. **Emotion** is how these guesses feel. The deepest layer of the **self** is the prediction of one's own living body.
+
+So for Seth consciousness belongs to **living** things that must regulate themselves, more than to clever ones.`, q: {q: 'What makes the hallucination "controlled"?', o: ['Errors from the senses correct the guess', 'The person can stop it at any time', 'A medicine keeps it at a low level', 'The frontal lobe switches it on'], a: 'Errors from the senses correct the guess', w: 'Without this correction we call it a hallucination in the usual sense.'}},
+  {h: 'Evidence and objection', v: {lab: 'consc/maps/nets', s: 12, cap: 'The insula, deep at the side, in pink. It receives the signals of the inner body.'}, p: `**For it**
+- Illusions and the rubber hand follow the rules of good guessing.
+- Expected things are often seen **sooner** than unexpected ones.
+- Strong expectations can produce voices, more so in people who hear voices anyway.
+
+**Against it**
+- It is first of all a theory of how the brain **works**. Much unconscious processing uses prediction too, and even a thermostat corrects an error. Which predictions are **conscious**? Supporters give different answers.
+- It bends easily to fit any result.
+
+A project named **INTREPID** is now testing it against integrated information. In 2026 both camps published together what each one predicts. At the end of 2026 no final result could be found.`, q: {q: 'What is the main gap of predictive processing as a theory of consciousness?', o: ['It does not say clearly which predictions are conscious', 'It denies that the senses send any signals to the brain', 'It says that only the front of the brain can predict', 'It cannot explain any illusion of the healthy eye'], a: 'It does not say clearly which predictions are conscious', w: 'Most prediction in the brain and the body runs without experience.'}},
+  {h: 'Side by side', v: {lab: 'consc/maps/nets', s: 17, cap: 'Front or back? The place is one of the few points on which the theories can be tested against each other.'}, p: `| Theory | Conscious is what is | Where, mainly |
+| **Workspace** | broadcast | Front, side and long fibres |
+| **Integrated information** | a whole that acts on itself | Back |
+| **Higher-order** | known to the system itself | Front |
+| **Re-entry** | looped back | Sensory areas, back |
+| **Prediction** | the best guess, tied to the body | Whole hierarchy |
+
+They do not even answer the **same question**. Re-entry and the workspace ask which **content** is conscious. Integrated information asks which **system** is conscious. Prediction asks why an experience has the **form** it has. So some of them could be true together.`, tool: {n: 'Who would say this?', d: 'Fifteen sentences. Find the theory behind each one.', h: 'lab.html#consc/theory/who'}}],
+ k: ['Re-entry: local loops in sensory areas are enough for experience. Report comes later.', 'Prediction: experience is the best guess, corrected by the senses and rooted in the body.', 'Re-entry is hard to prove without report. Prediction bends too easily.', 'The theories partly answer different questions.'],
+ x: [{q: 'A clear picture is seen, nothing has to be reported, and only the back of the brain is active. Which theory is happiest?', o: ['Re-entry', 'Higher-order', 'Workspace', 'None of them'], a: 'Re-entry', w: 'Integrated information would be content too. The two front theories would have to explain it.'},
+  {q: 'For which theory is being alive most important?', o: ['Prediction, in the version of Seth', 'The global neuronal workspace', 'Recurrent processing theory', 'Higher-order thought theory'], a: 'Prediction, in the version of Seth', w: 'The guess about the own body keeps the organism alive and gives the base of the self.'},
+  {q: 'What does "preconscious" mean in the workspace theory?', o: ['Strong enough, but not attended and not broadcast', 'Too weak to be processed by any brain area', 'Remembered from early childhood only', 'Present in deep anaesthesia only'], a: 'Strong enough, but not attended and not broadcast', w: 'Re-entry theory says that just this may already be experience.'}],
+ r: [['Lamme. Towards a true neural stance on consciousness. Trends Cogn Sci 2006', 'https://doi.org/10.1016/j.tics.2006.09.001'], ['Dembski et al. Perceptual awareness negativity. Trends Cogn Sci 2021', 'https://doi.org/10.1016/j.tics.2021.05.009'], ['Corcoran et al. Integrated information and predictive processing: an adversarial review. Neurosci Biobehav Rev 2026', 'https://arxiv.org/abs/2509.00555'], ['Seth and Bayne. Theories of consciousness. Nat Rev Neurosci 2022', 'https://doi.org/10.1038/s41583-022-00587-4']]},
+
+{t: 'What nobody knows yet: the hard problem, animals, machines', m: 11, g: ['State the hard problem and four answers to it', 'Judge claims about animals and machines', 'Plan how to go on reading'],
+ s: [
+  {h: 'The hard problem', v: {g: 'deep', cap: 'You can describe each part and each signal. Does this tell you what it is like to see red?'}, p: `In 1995 the philosopher David Chalmers divided the field:
+
+- **Easy problems**, which may take a century: how the brain tells colours apart, pays attention, reports, sleeps.
+- **The hard problem**: why is there **something it is like** to do this? Why is it not all dark inside?
+
+Four kinds of answer:
+
+| Answer | In one sentence |
+| **Physicalism** | Experience is brain activity; the gap will close |
+| **Illusionism** | The special inner glow is itself a wrong belief |
+| **Dualism** | Experience is something more than matter |
+| **Panpsychism** | A simple form of it is in all matter |
+
+Science cannot decide between them today. Working researchers mostly study the easy problems and hope that the hard one shrinks.`, q: {q: 'Which is the hard problem?', o: ['Why brain activity is felt at all', 'How the brain tells red from green', 'Why we sleep for a third of life', 'How attention chooses its target'], a: 'Why brain activity is felt at all', w: 'The other three ask for a mechanism. We know how such answers look.'}},
+  {h: 'A bet about wine', v: {lab: 'consc/maps/nets', s: 14, cap: 'After decades of search there are good candidates for the trace of consciousness, and no agreement.'}, p: `In 1998 the neuroscientist Christof Koch bet David Chalmers a **case of wine**: within 25 years the trace of consciousness in the brain would be found and clear. In 2023 Koch paid.
+
+What **is** solid after all these years?
+1. **Arousal** systems in the brainstem, hypothalamus and basal forebrain must be at work.
+2. The **thalamus and cortex** together carry content. The cerebellum is hardly needed.
+3. Loss of consciousness goes with **simple, local** activity. Rich, linked activity goes with experience.
+4. Much processing is **unconscious**, but less deep than was once claimed.
+5. Some silent patients are **aware**.
+
+What is open: front or back, early or late, and above all **why**.`, q: {q: 'Which statement is best supported?', o: ['Rich, linked activity goes with experience', 'The frontal lobe is the seat of consciousness', 'Consciousness starts exactly at 300 ms', 'Every silent patient is without awareness'], a: 'Rich, linked activity goes with experience', w: 'It holds in sleep, anaesthesia and brain injury, whichever theory you prefer.'}},
+  {h: 'Animals', v: {eeg: 'rem', t: 0, win: 10, cap: 'Human REM sleep. Mammals and birds have REM-like sleep too. Nobody can ask them about dreams.'}, p: `They cannot tell us, so we look for signs: a similar brain, pain that is **weighed** against a reward, play, self-recognition, learning that in people needs awareness.
+
+In April 2024 a group of researchers signed the **New York Declaration**:
+- **Strong** support for experience in other **mammals** and in **birds**.
+- At least a **realistic possibility** in all vertebrates, and in many others: octopus, crabs, insects.
+
+Birds have no layered cortex like ours, so a layered cortex is perhaps not necessary.
+
+It is a **statement of opinion** by experts and not an experiment. Its practical part: if there is a realistic possibility, one should take it into account.`, q: {q: 'What does the declaration say about insects?', o: ['Experience is a realistic possibility', 'Experience has been proved in them', 'Experience has been ruled out', 'They were not mentioned at all'], a: 'Experience is a realistic possibility', w: 'Strong support was claimed only for mammals and birds.'}},
+  {h: 'Machines', v: {f: 'cs-conn', cap: 'A brain network. The theories disagree about whether the same pattern in a computer would matter.'}, p: `| If you believe | A computer could be conscious |
+| **Workspace, higher-order** | In principle, with the right program |
+| **Integrated information** | Hardly on usual chips, whatever the program does |
+| **Seth's prediction theory** | Unlikely without a living body |
+
+In 2023 nineteen researchers made a list of **signs** from several theories. Their result: **no** system of that time was a strong candidate, and no clear technical barrier stands in the way of building one that shows many signs. A statistical model of January 2026 came to a similar view of chat programs from 2024: evidence against, but **not decisive**.
+
+A chat program learned from human text. So its **words** about feelings prove nothing, in either direction. This is the problem of reports again, in its sharpest form. It holds for the program that helped to write this course as well.`, q: {q: 'A chat program writes "I am sad". What does it show?', o: ['Nothing certain: it learned from human text', 'It has feelings, since a report is enough', 'It has none, since machines never can', 'It has passed the test of 2023'], a: 'Nothing certain: it learned from human text', w: 'One has to look at how the system is built, and even then theories disagree.'}},
+  {h: 'How to go on', v: {lab: 'consc/maps/vacht', s: 12, cap: 'You began with the arousal systems. Now you can read the papers about them.'}, p: `You now know enough to read original papers. A good order:
+
+1. **Seth and Bayne 2022**, one review of all theories.
+2. **Cogitate 2025**, the large test. First the predictions, then the results.
+3. **Casarotto 2016** and **Bodien 2024**, patients.
+4. One paper **against** your favourite theory. Each month.
+
+For each paper write five lines: What was compared? Was the input the same? What did people have to do? How many? What would have proved the authors **wrong**?
+
+! For your patients the order is the other way round. First treat pain, talk to him, explain what you do, and examine again tomorrow. All theories agree on that.`, tool: {n: 'Who would say this?', d: 'A last test over all five theories.', h: 'lab.html#consc/theory/who'}}],
+ k: ['The hard problem: why is brain activity felt at all? No experiment answers it today.', 'Solid: arousal systems, thalamus with cortex, rich linked activity, hidden awareness.', 'Animals: strong support for mammals and birds, a realistic possibility for many more.', 'Machines: words are no proof. The answer depends on the theory.'],
+ x: [{q: 'Which view says that the special inner glow is a wrong belief?', o: ['Illusionism', 'Dualism', 'Panpsychism', 'Integrated information'], a: 'Illusionism', w: 'It does not say that you are asleep or a robot. It says that experience is not what it seems.'},
+  {q: 'An unresponsive patient needs a painful dressing. Which action fits our knowledge?', o: ['Give pain relief and explain what you do', 'Skip it, since he shows no awareness', 'Wait until a PCI has been measured', 'Ask the family to hold his hands tight'], a: 'Give pain relief and explain what you do', w: 'Some silent patients are aware, and no test can rule it out.'},
+  {q: 'Which question to a paper protects you best from a too beautiful story?', o: ['What result would have proved them wrong?', 'How famous is the journal it is in?', 'How colourful are the brain pictures?', 'How long is the list of its authors?'], a: 'What result would have proved them wrong?', w: 'If nothing could have, the study was no test.'}],
+ r: [['Chalmers. Facing up to the problem of consciousness. J Conscious Stud 1995', 'https://consc.net/papers/facing.html'], ['New York Declaration on Animal Consciousness, 2024', 'https://sites.google.com/nyu.edu/nydeclaration/declaration'], ['Butlin et al. Consciousness in artificial intelligence. 2023', 'https://arxiv.org/abs/2308.08708'], ['Initial results of the Digital Consciousness Model. 2026', 'https://arxiv.org/abs/2601.17060'], ['Seth and Bayne. Theories of consciousness. Nat Rev Neurosci 2022', 'https://doi.org/10.1038/s41583-022-00587-4']]}
+]});

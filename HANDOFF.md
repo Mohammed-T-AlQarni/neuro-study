@@ -13,7 +13,7 @@ If the usage limit is close: commit what builds, set `PARTIAL: what is left`, pu
 
 ## 1. What this is
 
-A static neurology learning site for a 4th-year medical student: 16 courses, over 120 lectures, hands-on tools, search, works offline as an app.
+A static neurology learning site for a 4th-year medical student: 16 courses, over 140 lectures, hands-on tools, search, works offline as an app.
 Live: https://mohammed-t-alqarni.github.io/neuro-study/ (GitHub Pages, branch `main`, root). No build step except `node build-offline.js`.
 
 | File | What it does |
@@ -164,7 +164,9 @@ Course key `consc`, files `c-consc.js` and `l-consc.js`, picture prefix `cs-`. I
 3. **Measuring:** 10 EEG power and connectivity; 11 evoked potentials; 12 microstates; 13 fMRI and PET; 14 TMS-EEG and complexity.
 4. **The mind:** 15 perception; 16 attention against awareness; 17 memory; 18 the self.
 5. **Awareness experiments:** 19 masking and rivalry; 20 blindsight and neglect; 21 split brain and reports.
-6. **Theories:** 22 global workspace; 23 integrated information; 24 higher-order; 25 re-entry, predictive processing and the comparison (hard problem, animals, AI).
+6. **Theories:** 22 global workspace; 23 integrated information; 24 higher-order; 25 re-entry and predictive processing; 26 what nobody knows yet (hard problem, animals, machines, how to go on reading).
+
+Tools: `maps`, `waves`, `erp` (real N400), `self` (eight live demonstrations), `theory` (five theories, ten questions, and a quiz), `state`, `cases` (k1 to k9).
 
 Rules for this course: theories are **contested**: say who claims what, the best evidence and the best objection, never a winner. Do not repeat `anat/21`, `epi/5` to `epi/12`, `sleep/1` and `trauma/8`: give one line and link. Numbers come from a paper that was read (at least the abstract); list it in `r`.
 Real data used, all from GitHub, because the shell reaches only GitHub and the package registries: see `docs/consc-SOURCES.md`.
