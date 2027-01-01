@@ -15,6 +15,9 @@ const PAD = 3, LV = {1: 'pv', 2: 'jc', 3: 'it', 4: 'dw'}, buf = {};
 const load = (n, on) => buf[n] || (buf[n] = (async () => { const r = await fetch(`data/${n}.b64.txt`); if (!r.ok) throw new Error(n); const rd = r.body.getReader(), ch = []; let k = 0; for (;;) { const {done, value} = await rd.read(); if (done) break; ch.push(value); k += value.length; on && on(k); } const t = atob(new TextDecoder().decode(await new Blob(ch).arrayBuffer()).trim()), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u.buffer; })().catch(e => { delete buf[n]; throw e; }));
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));
 
+/* Teach mode puts the panel into its own stage instead of sliding it over the page */
+let docked = null;
+function dock(el) { build(); docked = el; if (isOpen) { isOpen = false; root.classList.remove('open'); document.documentElement.classList.remove('haspk'); } job++; stopFlick(); if (eeg) { eeg.dispose(); eeg = null; } root.classList.toggle('dock', !!el); root.inert = true; (el || document.body).appendChild(root); if (frame) { frame.remove(); frame = null; } }
 let root, P, V, I, T, mriBox, nv = null, isOpen = false, base = 0, cur = null, eeg = null, frame = null, from = null, slid = Promise.resolve(), onclose = null;
 function build() {
   if (root) return; root = document.createElement('div'); root.className = 'pk'; root.inert = true;
@@ -34,13 +37,14 @@ addEventListener('message', e => { if (e.origin === location.origin && e.data ==
 
 /* ---------- open and close ---------- */
 function open(spec, o = {}) {
-  build(); const first = !isOpen;
+  build(); if (docked) { isOpen = true; root.inert = false; root.classList.add('open'); slid = Promise.resolve(); return run(spec, o); }
+  const first = !isOpen;
   if (first) { isOpen = true; from = document.activeElement; base = NB.depth(); NB.push(() => { hide(); }); root.inert = false; root.classList.add('open'); document.documentElement.classList.add('haspk'); slid = still ? Promise.resolve() : wait(300); $('.pkx', root).focus({preventScroll: true}); }
   else { const was = cur; NB.push(() => run(was[0], was[1])); }
   run(spec, o);
 }
 function hide() { if (!isOpen) return; isOpen = false; root.classList.remove('open'); root.inert = true; document.documentElement.classList.remove('haspk'); stopFlick(); const f = from; setTimeout(() => { if (isOpen) return; if (eeg) { eeg.dispose(); eeg = null; } if (frame && frame.dataset.heavy) { } V.querySelectorAll('.pkh').forEach(x => x.remove()); }, 320); if (f && f.isConnected && f.focus) f.focus({preventScroll: true}); if (onclose) onclose(); }
-function close() { if (!isOpen) return; NB.trim(base); hide(); }
+function close() { if (!isOpen) return; if (docked) { isOpen = false; root.classList.remove('open'); root.inert = true; job++; stopFlick(); if (eeg) { eeg.dispose(); eeg = null; } V.querySelectorAll('.pkh').forEach(x => x.remove()); return; } NB.trim(base); hide(); }
 /* the Back button first undoes steps inside a tool, then closes */
 function back() { if (!isOpen || !frame || frame.hidden) return false; try { const n = frame.contentWindow.NSBack; if (n && n.depth() > 0) { n.go(); return true; } } catch (e) {} return false; }
 
@@ -127,7 +131,7 @@ async function doFig(a, o, me, kind) { const [k, cap, cr] = a.split('~'); let sr
 async function doMsFig(a, o, me) { await js('ms-content.js'); if (me !== job) return; const f = MS.cordfigs[+a]; P.classList.add('phot'); T.textContent = f.t; slot('pic').innerHTML = `<img src="${f.img}" alt="${esc(f.t)}">`; I.innerHTML = task(o) + `<p>${esc(f.txt)}</p><div class="pkc">${full('ms.html#cord', 'Cord and eye page')}</div><p class="src">${esc(f.src)}</p>`; }
 const TN = {'anat.html': 'Anatomy', 'brain.html': 'Brain MRI', 'stroke.html': 'Stroke', 'ms.html': 'Multiple sclerosis', 'epi.html': 'Epilepsy', 'periph.html': 'Peripheral nerve'};
 const mk = () => { if (frame) return; frame = document.createElement('iframe'); frame.className = 'pkf'; frame.title = 'Tool'; frame.hidden = true; };
-async function doPage(h, o, me) { const [f, hash = ''] = h.split('#'), url = `${f}?peek#${hash}`; P.classList.add('full'); T.textContent = o.title || TN[f] || 'Tool'; I.innerHTML = task(o) + `<div class="pkc">${full(h, 'Open as a page')}</div>`; const w = slot('wait'); w.innerHTML = '<p>Opening</p>'; mk();
+async function doPage(h, o, me) { const [f, hash = ''] = h.split('#'), url = `${f}?peek${docked ? '&stage' : ''}#${hash}`; P.classList.add('full'); T.textContent = o.title || TN[f] || 'Tool'; I.innerHTML = task(o) + `<div class="pkc">${full(h, 'Open as a page')}</div>`; const w = slot('wait'); w.innerHTML = '<p>Opening</p>'; mk();
   if (!frame.isConnected || frame.dataset.f !== f) { frame.remove(); frame.dataset.f = f; frame.dataset.ok = ''; await slid; if (me !== job) return; frame.onload = () => { frame.dataset.ok = 1; }; frame.src = url; V.appendChild(frame); } else { try { frame.contentWindow.location.replace(new URL(url, location.href).href); } catch (e) { frame.src = url; } }
   frame.hidden = false; for (let i = 0; i < 80 && me === job; i++) { let ok = false; try { ok = frame.contentDocument && frame.contentDocument.querySelector('#app')?.children.length > 0; } catch (e) {} if (ok) { w.remove(); return; } await wait(100); }
   if (me === job) w.innerHTML = '<p>This tool is slow to open here. Use "Open as a page" below.</p>'; }
@@ -136,7 +140,7 @@ async function doPage(h, o, me) { const [f, hash = ''] = h.split('#'), url = `${
 const idle = f => (window.requestIdleCallback || (x => setTimeout(x, 600)))(f, {timeout: 4000});
 function warm(specs) { const s = new Set(specs); if (!s.size) return; idle(async () => { try { build();
   for (const x of s) { const m = /^(mri|cmp|scan|eeg):([^/]+)/.exec(x); if (!m) continue; if (m[1] === 'eeg') { await js('eeg.js'); await EEGV.load(m[2]); continue; } await js('lib/niivue.umd.js'); const c = m[2]; if (m[1] === 'mri') { await js('ms-content.js'); await js('ms-scans.js'); await load(`ms_${c}_flair`); await load(`ms_${c}_les`); } if (m[1] === 'scan') { await js('stroke-scans.js'); await load(`st_${c}_dwi`); await load(`st_${c}_les`); } }
-  const p = [...s].find(x => /^[a-z]+\.html/.test(x)); if (p && !isOpen && !frame) { const [f, h = ''] = p.split('#'); mk(); frame.dataset.f = f; frame.src = `${f}?peek#${h}`; V.appendChild(frame); frame.hidden = false; }
+  const p = [...s].find(x => /^[a-z]+\.html/.test(x)); if (p && !isOpen && !frame && !docked) { const [f, h = ''] = p.split('#'); mk(); frame.dataset.f = f; frame.src = `${f}?peek#${h}`; V.appendChild(frame); frame.hidden = false; }
 } catch (e) { console.warn('warm', e); } }); }
-window.PEEK = {open, close, back, warm, get isOpen() { return isOpen; }, set onclose(f) { onclose = f; }, leave: null};
+window.PEEK = {open, close, dock, back, warm, get isOpen() { return isOpen; }, set onclose(f) { onclose = f; }, leave: null};
 })();

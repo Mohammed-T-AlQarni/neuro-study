@@ -64,3 +64,4 @@ html.peek .stage.wide,html.peek .pathstage{display:flex;flex-direction:column;ga
 html.peek .stage>.panel{order:3;max-height:none;position:static;width:100%}html.peek .slicebox,html.peek .stage .gl{order:1;width:100%}html.peek .scrub,html.peek .pathstage .ctl{order:2;margin:0}html.peek .lvl,html.peek .grps{order:4;margin:0}html.peek .stage .ctl{order:5}html.peek .stage .src{order:6}
 html.peek .stage>div>.slicebox .halves{height:min(52vh,430px);align-items:center}html.peek .stage>div>.slicebox .halves figure{flex:0 1 auto!important;height:100%;max-height:none;min-height:0}html.peek .stage .gl,html.peek .stage .gl.tall{height:min(54vh,470px);min-height:300px}
 html.peek .cordsl{max-height:46vh}
+html.onstage .stage .gl,html.onstage .stage .gl.tall{height:calc(100vh - 92px);min-height:200px}html.onstage .stage>div>.slicebox .halves{height:calc(100vh - 130px)}html.onstage .cordsl{max-height:calc(100vh - 120px)}html.onstage main{padding:8px 8px 20px}

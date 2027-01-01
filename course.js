@@ -61,12 +61,14 @@ const go = t => { if (t.i !== undefined) setStep(t.i); try { sessionStorage.setI
 
 /* ---------- pages ---------- */
 const all = c => c.units.flatMap(u => u.l);
+/* the 4th year tab: how many questions each lecture has (data/y4/index.json) and how many are answered */
+let QN = null; const qOf = async () => QN || (QN = await fetch('data/y4/index.json').then(r => r.json()).catch(() => ({}))), qDone = () => { try { return JSON.parse(localStorage.getItem('ns:y4')) || {}; } catch (e) { return {}; } };
 const doneN = (k, c) => all(c).filter((_, i) => S.done[`${k}/${i + 1}`]).length;
 function syllabus(k, c) {
   const L = all(c), n = doneN(k, c), nx = L.findIndex((_, i) => !S.done[`${k}/${i + 1}`]), mins = L.reduce((a, l) => a + l.m, 0); let i = 0;
   app.innerHTML = `<section class="view syl"><h1>${esc(c.n)}</h1><p class="lead">${esc(c.lead)}</p>
   <div class="lbar" style="align-items:center"><a class="btn" href="#${k}/${(nx < 0 ? 0 : nx) + 1}">${n ? nx < 0 ? 'Start again' : `Continue with lecture ${nx + 1}` : 'Start lecture 1'}</a><span class="mute">${L.length} lectures, about ${Math.round(mins / 60 * 2) / 2} hours${n ? `. ${n} done` : ''}</span></div>${n ? `<div class="pbar" style="margin-bottom:24px"><i style="width:${100 * n / L.length}%"></i></div>` : ''}
-  ${c.units.map(u => `<div class="unit"><div><h2>${esc(u.n)}</h2><p>${esc(u.d)}</p></div><ol class="lecs">${u.l.map(l => { i++; const d = S.done[`${k}/${i}`]; return `<li><a class="${d ? 'dn' : ''}" href="#${k}/${i}"><i>${i}</i><b>${esc(l.t)}</b><em>${d ? `Done${d.n ? `, ${d.ok} of ${d.n}` : ''}` : l.m + ' min'}</em><small>${esc(l.g[0])}</small></a></li>`; }).join('')}</ol></div>`).join('')}
+  ${c.units.map(u => `<div class="unit"><div><h2>${esc(u.n)}</h2><p>${esc(u.d)}</p></div><ol class="lecs">${u.l.map(l => { i++; const d = S.done[`${k}/${i}`]; return `<li><a class="${d ? 'dn' : ''}" href="#${k}/${i}"><i>${i}</i><b>${esc(l.t)}</b><em>${d ? `Done${d.n ? `, ${d.ok} of ${d.n}` : ''}` : l.m + ' min'}</em><small>${esc(l.g[0])}</small></a>${c.qs && QN && QN[i] ? `<a class="lq" href="#${k}/${i}/q">${QN[i].reduce((a, b) => a + b, 0)} questions</a>` : ''}</li>`; }).join('')}</ol></div>`).join('')}
   ${c.note ? `<p class="src" style="border-top:1px solid var(--line2);padding-top:20px;max-width:75ch">${inl(c.note)}</p>` : ''}</section>`;
   scrollTo({top: 0});
 }
@@ -74,11 +76,11 @@ const card = (q, id) => { const r = q.o.map((o, j) => [o, (j * 7 + id * 5 + q.q.
 let obs = null, talk = null;
 function lesson(k, c, n, at) {
   const L = all(c), l = L[n - 1], u = c.units.find(x => x.l.includes(l)), qs = [], test = []; S.at = `${k}/${n}`; save();
-  const steps = l.s.map((s, i) => { let q = ''; if (s.q) { qs.push(s.q); q = card(s.q, qs.length - 1); } return `<section class="stp" data-i="${i}" id="s${i}"><h2>${esc(s.h)}</h2><div class="slot"></div><div class="rd">${md(s.p)}</div>${s.d ? `<details class="deep"><summary>Go deeper</summary><div class="rd">${md(s.d)}</div></details>` : ''}${s.tool ? `<div class="try"><div><b>${esc(s.tool.n)}</b><p>${esc(s.tool.d)}</p></div><a class="btn" href="${s.tool.h}" data-t="${i}">Open</a></div>` : ''}${q}</section>`; }).join('');
+  const steps = l.s.map((s, i) => { let q = ''; if (s.q) { qs.push(s.q); q = card(s.q, qs.length - 1); } return `<section class="stp" data-i="${i}" id="s${i}"><h2>${esc(s.h)}</h2><div class="slot"></div><div class="rd">${md(s.p)}</div>${s.d ? `<details class="deep"><summary>Go deeper</summary><div class="rd">${md(s.d)}</div></details>` : ''}${s.see ? `<div class="see"><b>See it</b>${s.see.map(([t, p]) => `<button type="button" class="chip" data-p="${esc(p)}" data-n="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}${s.tool ? `<div class="try"><div><b>${esc(s.tool.n)}</b><p>${esc(s.tool.d)}</p></div><a class="btn" href="${s.tool.h}" data-t="${i}">Open</a></div>` : ''}${q}</section>`; }).join('');
   const base = qs.length; l.x.forEach(q => { qs.push(q); test.push(qs.length - 1); });
-  app.innerHTML = `<section class="view les"><article><header><p class="crumb"><a href="#${k}">${esc(c.n)}</a>, lecture ${n} of ${L.length}</p><h1>${esc(l.t)}</h1><div class="lbar">${window.speechSynthesis ? '<button class="chip" id="say">Listen to this lecture</button>' : ''}<span class="chip" style="cursor:default">${l.m} min</span></div>${l.s.some(s => links(s.p).length) ? '<p class="plh"><span class="pl">Marked words</span> open the real scan, tracing or model beside the text.</p>' : ''}<div class="goals"><p>After this lecture you can</p><ul>${l.g.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></header>${steps}
+  app.innerHTML = `<section class="view les"><article><header><p class="crumb"><a href="#${k}">${esc(c.n)}</a>, lecture ${n} of ${L.length}</p><h1>${esc(l.t)}</h1><div class="lbar"><button class="btn tch" id="teach" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M4 4v11h16V4M12 15v3M8.500 21l3.500-3 3.500 3"/></svg>Teach</button>${window.speechSynthesis ? '<button class="chip" id="say">Listen to this lecture</button>' : ''}<span class="chip" style="cursor:default">${l.m} min</span></div>${l.s.some(s => links(s.p).length) ? '<p class="plh"><span class="pl">Marked words</span> open the real scan, tracing or model beside the text.</p>' : ''}<div class="goals"><p>After this lecture you can</p><ul>${l.g.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></header>${steps}
   <div class="endb"><h2>Take home</h2><ul class="keys">${l.k.map(x => `<li>${inl(x)}</li>`).join('')}</ul><h2>Test yourself</h2>${l.x.map((q, j) => card(q, base + j)).join('')}<p id="sc" class="mute" style="margin:16px 0 0" aria-live="polite"></p>
-  ${bed(`${k}/${n}`)}<div class="pn">${n > 1 ? `<a class="btn ghost" href="#${k}/${n - 1}">Previous</a>` : `<a class="btn ghost" href="#${k}">All lectures</a>`}${n < L.length ? `<a class="btn" id="nx" href="#${k}/${n + 1}">Next: ${esc(L[n].t)}</a>` : `<a class="btn" id="nx" href="#${k}">Finish the course</a>`}</div>
+  ${c.qs && QN && QN[n] ? `<div class="qgo"><div><h2>Now the exam questions</h2><p>${[['AI-made', 0], ['Shaikah', 1], ['Past years', 2]].filter(x => QN[n][x[1]]).map(([t, j]) => `<span><b>${QN[n][j]}</b> ${t}</span>`).join('')}</p></div><a class="btn" href="#${k}/${n}/q">${Object.keys(qDone()).length ? 'Open the questions' : 'Start the questions'}</a></div>` : ''}${l.full ? `<h2>More depth on this site</h2><div class="bed" style="margin-bottom:22px">${l.full.map(([t, h]) => `<a class="chip" href="${h}">${esc(t)}</a>`).join('')}</div>` : ''}${bed(`${k}/${n}`)}<div class="pn">${n > 1 ? `<a class="btn ghost" href="#${k}/${n - 1}">Previous</a>` : `<a class="btn ghost" href="#${k}">All lectures</a>`}${n < L.length ? `<a class="btn" id="nx" href="#${k}/${n + 1}">Next: ${esc(L[n].t)}</a>` : `<a class="btn" id="nx" href="#${k}">Finish the course</a>`}</div>
   ${l.r && l.r.length ? `<div class="refs"><p style="margin:0 0 4px">Read more</p><ul class="tight">${l.r.map(r => `<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join('')}</ul></div>` : ''}</div></article><aside class="vis" aria-label="Picture for this part"></aside></section>`;
   const vis = $('.vis'), els = $$('.stp'); let cur = -1;
   const vOf = i => { for (let j = i; j >= 0; j--) if (l.s[j].v) return l.s[j].v; return null; }, tk = v => v && v.tool ? Object.assign({}, v, {tool: Object.assign({l: l.t}, v.tool)}) : v;
@@ -88,16 +90,17 @@ function lesson(k, c, n, at) {
   if (obs) obs.disconnect(); const seen = new Map();
   obs = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting ? e.boundingClientRect.top : null)); const vis2 = els.filter(e => seen.get(e) !== null && seen.get(e) !== undefined); if (vis2.length) activate(+vis2[vis2.length - 1].dataset.i); }, {rootMargin: '-30% 0px -55% 0px'});
   fill(); els.forEach(e => obs.observe(e)); activate(0); narrow.onchange = () => { cur = -1; fill(); activate(0); };
-  const lk = l.s.map(s => [...links(s.p), ...links(s.d), ...(s.v && s.v.eeg ? ['eeg:' + s.v.eeg] : []), ...(s.tool ? [s.tool.p || s.tool.h] : [])]).flat(); PEEK.warm(lk); PEEK.leave = (h, t) => go({h, l: l.t, i: Math.max(0, cur)});
+  const lk = l.s.map(s => [...(s.see || []).map(x => x[1]), ...links(s.p), ...links(s.d), ...(s.v && s.v.eeg ? ['eeg:' + s.v.eeg] : []), ...(s.tool ? [s.tool.p || s.tool.h] : [])]).flat(); PEEK.warm(lk); PEEK.leave = (h, t) => go({h, l: l.t, i: Math.max(0, cur)});
   let ok = 0, ans = 0;
   app.onclick = e => {
-    const pk = e.target.closest('[data-p]'); if (pk) { e.preventDefault(); if (talk) hush(); return PEEK.open(pk.dataset.p, {title: pk.classList.contains('pl') ? pk.textContent.replace(/^["'(]+|["')]+$/g, '').replace(/^./, x => x.toUpperCase()) : undefined}); }
+    const pk = e.target.closest('[data-p]'); if (pk) { e.preventDefault(); if (talk) hush(); return PEEK.open(pk.dataset.p, {title: pk.dataset.n || pk.classList.contains('pl') ? pk.textContent.replace(/^["'(]+|["')]+$/g, '').replace(/^./, x => x.toUpperCase()) : undefined}); }
     const t = e.target.closest('[data-t]'); if (t) { e.preventDefault(); const o = l.s[t.dataset.t].tool; return PEEK.open(o.p || o.h, {title: o.n.replace(/^Try it: /, '').replace(/^./, x => x.toUpperCase()), text: o.d}); }
     const b = e.target.closest('.opt'); if (!b) return; const box = b.closest('[data-q]'); if (box.dataset.done) return; box.dataset.done = 1; const id = +box.dataset.q, q = qs[id], good = b.dataset.o === q.a;
     $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.o === q.a) x.classList.add('right'); }); if (!good) { b.classList.add('wrong'); window.NSR && NSR.add({m: c.short, q: q.q.replace(/\*\*/g, ''), a: q.a, why: q.w}); }
     const f = $('.fb', box); f.hidden = false; f.innerHTML = `<b>${good ? 'Right.' : 'Not quite.'}</b> ${inl(q.w)}`;
     if (test.includes(id)) { ans++; ok += good; if (ans === test.length) { S.done[`${k}/${n}`] = {ok, n: test.length}; save(); $('#sc').textContent = `${ok} of ${test.length} right. ${ok === test.length ? 'Lecture done.' : 'Lecture done. The ones you missed are waiting in My study.'}`; } }
   };
+  $('#teach').onclick = async () => { if (talk) hush(); await js('teach.js'); TEACH.open({c, k, n, l, i: Math.max(0, cur), show, card, md, inl, esc, credit, back: j => { cur = -1; setStep(j); els[j].scrollIntoView({block: 'start'}); activate(j); }}); };
   $('#nx').onclick = () => { if (!S.done[`${k}/${n}`]) { S.done[`${k}/${n}`] = {ok: 0, n: 0}; save(); } };
   if ($('#say')) $('#say').onclick = () => { if (talk) return hush(); const bt = $('#say'); bt.textContent = 'Stop listening'; bt.classList.add('on'); let i = Math.max(0, cur); talk = {}; const me = talk;
     const say = () => { if (me !== talk) return; els.forEach((e, j) => e.classList.toggle('say', j === i)); if (i >= els.length) return hush(); els[i].scrollIntoView({behavior: 'smooth', block: 'start'}); const parts = (l.s[i].h + '. ' + plain(l.s[i].p)).match(/[^.!?]+[.!?]*/g) || []; let p = 0;
@@ -106,9 +109,11 @@ function lesson(k, c, n, at) {
 }
 function hush() { talk = null; try { speechSynthesis.cancel(); } catch (e) {} const b = $('#say'); if (b) { b.textContent = 'Listen to this lecture'; b.classList.remove('on'); } $$('.say').forEach(e => e.classList.remove('say')); }
 async function route() {
-  if (talk) hush(); const [p, at] = (location.hash.slice(1) || 'anat').split('@'), [k0, n] = p.split('/'), k = FILES[k0] ? k0 : 'anat';
+  if (talk) hush(); const [p, at] = (location.hash.slice(1) || 'anat').split('@'), [k0, n, sub] = p.split('/'), k = FILES[k0] ? k0 : 'anat';
   try { await js(FILES[k]); await js('links.js'); applyLinks(k, window.COURSES[k]); } catch (e) { app.innerHTML = '<div class="card"><h3>This course did not load</h3><p class="mute">Check your connection and reload the page.</p></div>'; return; }
-  const c = window.COURSES[k], L = all(c); document.title = c.n; +n >= 1 && +n <= L.length ? lesson(k, c, +n, at === undefined ? undefined : +at) : syllabus(k, c);
+  const c = window.COURSES[k], L = all(c); document.title = c.n; if (obs) { obs.disconnect(); obs = null; } if (c.qs) await qOf();
+  if (c.qs && (n === 'q' || sub === 'q' || n === 'see')) { try { await js('qbank.js'); } catch (e) { app.innerHTML = '<div class="card"><h3>This page did not load</h3><p class="mute">Check your connection and reload the page.</p></div>'; return; } const H = {c, k, L, QN, esc, inl, zoom, app}; return n === 'see' ? QBANK.see(H) : n === 'q' ? QBANK.home(H) : QBANK.page(H, +n, at); }
+  +n >= 1 && +n <= L.length ? lesson(k, c, +n, at === undefined ? undefined : +at) : syllabus(k, c);
 }
 addEventListener('hashchange', route); addEventListener('pagehide', hush); route();
 })();

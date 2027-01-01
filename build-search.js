@@ -2,7 +2,7 @@
 const fs = require('fs'), R = f => fs.readFileSync(f, 'utf8');
 global.window = {}; global.location = {hash: ''};
 const run = f => { try { (0, eval)(R(f)); } catch (e) { console.error('search:', f, e.message); } };
-global.LAB = undefined; fs.readdirSync('.').filter(f => /^[cl]-[a-z]+\.js$/.test(f)).sort().forEach(run); run('links.js');
+global.LAB = undefined; fs.readdirSync('.').filter(f => /^[cl]-[a-z0-9]+\.js$/.test(f)).sort().forEach(run); run('links.js');
 const C = window.COURSES, L = window.LAB || {}, ORDER = ['anat', 'stroke', 'ms', 'epi', 'periph'], keys = [...ORDER, ...Object.keys(C).filter(k => !ORDER.includes(k))];
 const plain = s => String(s).replace(/\[\[([^\]]+?)::[^\]]*\]\]/g, '$1').replace(/<[^>]+>/g, ' ').replace(/[*_`#]+/g, '').replace(/^\s*\|?[-:| ]+\|\s*$/gm, ' ').replace(/\s*\|\s*/g, ' · ').replace(/(^|\n) · /g, '$1').replace(/ · (\n|$)/g, '. $1').replace(/^\s*[-•]\s+/gm, '').replace(/\s+/g, ' ').trim();
 const les = [], see = new Map();

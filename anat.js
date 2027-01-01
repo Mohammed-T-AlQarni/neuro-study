@@ -267,7 +267,7 @@ async function stem(a, b) {
     const lv = A.LV[Math.floor(Math.random() * A.LV.length)]; n = Math.min(lv.b, Math.max(lv.a, lv.best + Math.round(Math.random() * 2 - 1)));
     const o = BS[n - 1], pool = o.L.filter(l => l[6] && A.K[l[0]] && !['tfp', 'Pn'].includes(l[0])), k = pool[Math.floor(Math.random() * pool.length)][0]; qz = {k, done: 0}; draw();
     side.innerHTML = `<div class="quiz"><span class="pill">Quiz ${S.quiz.n ? `${S.quiz.ok} of ${S.quiz.n} right so far` : ''}</span><p class="q">Tap the ${esc(nameOf(k).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()))}</p><p class="small mute">${esc(lv.n)}. Printed names are covered. Fibre tracts are on the blue slice, nuclei on the violet one.</p><div id="qf"></div><div class="seg"><button class="chip" id="qs">Show me</button><button class="chip" id="qe">End quiz</button></div></div>`;
-    if (first && innerWidth < 900) side.scrollIntoView({block: 'nearest'});
+    if (first && innerWidth < 900 && !document.documentElement.classList.contains('onstage')) side.scrollIntoView({block: 'nearest'});
   }
   const reveal = (ok, k2) => { if (qz.done) return; qz.done = 1; S.quiz.n++; if (ok) S.quiz.ok++; save(); const k = qz.k; $$(`.rg[data-k="${CSS.escape(k)}"]`, sl).forEach(e => e.classList.add('on')); $$('.cov', sl).forEach(e => e.remove());
     if (!ok) window.NSR && NSR.add({m: 'Anatomy', q: `Brainstem: what does the ${nameOf(k)} do, and what if it is damaged?`, a: A.K[k][2], why: 'If damaged: ' + A.K[k][3]});

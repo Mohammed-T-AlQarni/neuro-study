@@ -90,8 +90,8 @@ The page tests need Python Playwright and Chrome at `/usr/bin/google-chrome` (ch
 | F6 | Module 6: Learning, feeling, thinking (19 to 24) | DONE 1 Jan 2027, b7f8a3a. Lectures 19 to 24; Place cells (real rat, decoder) and Reward lab |
 | F7 | Module 7: How we know (25 to 26), then all tests | DONE 1 Jan 2027, 797f174. Lectures 25 and 26, cases k1 to k7. All tests of section 3 good |
 | F8 | Fact check by a session or agent that wrote none of it (ask the owner first) | TODO |
-| Y0 | 4th year tab: question player, Teach mode, questions copied in (section 6d) | IN PROGRESS (1 Jan 2027) |
-| Y1 | 4th year, Neurology (lectures 1 to 9) | TODO |
+| Y0 | 4th year tab: question player, Teach mode, questions copied in (section 6d) | DONE 1 Jan 2027. Tab live with 710 questions in 19 lectures, Teach mode, Scans and tools page, lecture 1 |
+| Y1 | 4th year, Neurology (lectures 1 to 9) | IN PROGRESS (1 Jan 2027) |
 | Y2 | 4th year, Neurosurgery (10 to 14) | TODO |
 | Y3 | 4th year, CNS pathology (15 to 17) and CNS imaging (18 to 19) | TODO |
 | Y4 | 4th year: independent fact check (the owner allowed agents), then all tests | TODO |

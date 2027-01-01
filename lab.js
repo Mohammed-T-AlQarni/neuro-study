@@ -96,11 +96,12 @@ const tabs = cur => T.test === false ? '' : `<div class="seg"><a class="chip${cu
 const ask = (box, q, done) => { box.innerHTML = `<div class="chk"><p>${inl(q.q)}</p><div class="opts">${(q.keep ? q.o : shuffle(q.o)).map(x => `<button class="opt" data-o="${esc(x)}">${inl(x)}</button>`).join('')}</div><div class="fb" hidden aria-live="polite"></div></div>`;
   box.onclick = e => { const b = e.target.closest('.opt'); if (!b || b.disabled) return; const ok = b.dataset.o === q.a; $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.o === q.a) x.classList.add('right'); }); if (!ok) { b.classList.add('wrong'); miss(q.ctx ? q.ctx + ' ' + q.q : q.q, q.a, q.w); } const f = $('.fb', box); f.hidden = false; f.innerHTML = `<b>${ok ? 'Right.' : 'Not quite.'}</b> ${inl(q.w)}`; done && done(ok); }; };
 
+let AT = {};
 function learn(items, id) { /* stack, trace, hyp, pics: a list on the side, the thing itself in the middle */
   const g = [...new Set(items.map(x => x.g || ''))], it = items.find(x => x.id === id) || items[0], gallery = T.type === 'pics' && !id && T.grid !== false;
   if (gallery) { app.innerHTML = `<section class="view">${head(tabs())}${g.map(n => `${n ? `<h3 class="lgh">${esc(n)}</h3>` : ''}<div class="lgal">${items.filter(x => (x.g || '') === n).map(x => `<a href="#${tk}/${x.id}"><span class="${x.f && !(FIGS[x.f] || [])[6] ? 'wh' : ''}"><img src="${x.f ? `img/co/${x.f}.webp` : esc(x.poster)}" alt="" loading="lazy">${x.v ? '<i>▶</i>' : ''}</span><b>${esc(x.n)}</b></a>`).join('')}</div>`).join('')}</section>`; return; }
   app.innerHTML = `<section class="view">${head(tabs())}<div class="lab"><div class="lst${isPic(it) ? ' pic' : ''}${it.tall ? ' tall' : ''}"></div><div class="lside">${g.map(n => `${n ? `<h4>${esc(n)}</h4>` : ''}<div class="seg">${items.filter(x => (x.g || '') === n).map(x => `<a class="chip${x === it ? ' on' : ''}" href="#${tk}/${x.id}">${esc(x.c || x.n)}</a>`).join('')}</div>`).join('')}<div class="card"><h3>${esc(it.n)}</h3>${it.st ? `<p class="mute">${inl(it.st)}</p>` : ''}${para(it.note || it.w)}${(it.find || []).length ? `<div class="lfind">${it.find.map((f, j) => `<button data-j="${j}">${inl(f[0])}<em>slice ${f[1] + 1}</em></button>`).join('')}</div>` : ''}<p class="src">${credit(it)}</p></div></div></div></section>`;
-  const m = media($('.lst', app), T, it, {}); live.push(m); app.onclick = e => { const b = e.target.closest('[data-j]'); if (b && m.set) m.set(it.find[b.dataset.j][1]); };
+  const m = media($('.lst', app), T, it, AT); live.push(m); app.onclick = e => { const b = e.target.closest('[data-j]'); if (b && m.set) m.set(it.find[b.dataset.j][1]); };
 }
 function test(items) {
   const Q = shuffle(items.filter(x => x.a)).slice(0, T.max || 10); let n = 0, ok = 0;
@@ -140,7 +141,8 @@ function score() { /* parts: [{n, o: [[points, label, small]]}], read(total, val
   app.onclick = e => { const m = e.target.closest('[data-md]'); if (m) { $$('[data-md]', app).forEach(b => b.classList.toggle('on', b === m)); V.fill(null); P = null; m.dataset.md === 'p' ? next() : paint(); return; } if (e.target.closest('[data-n]')) return next(); if (e.target.closest('[data-ck]')) { P.done = 1; if (!V.every((x, j) => x === P.v[j])) miss(`${T.t}: ${P.s}`, String(P.v.reduce((a, b) => a + b, 0)), P.w); return paint(); } const b = e.target.closest('.opt'); if (!b || (P && P.done)) return; V[+b.closest('[data-g]').dataset.g] = +b.dataset.v; paint(); }; paint();
 }
 async function page() {
-  const [c, t, id] = location.hash.slice(1).split('/').map(decodeURIComponent); drop(); app.onclick = null;
+  /* an address can also say where to stand: course/tool/item/slice/view/1 (1 = draw the finding), or for a recording course/tool/item/second/seconds shown */
+  const [c, t, id, a1, a2, a3] = location.hash.slice(1).split('/').map(decodeURIComponent); drop(); AT = a1 ? {s: +a1, t: +a1, v: +a2 || 0, show: a3 === '1', ...(+a2 ? {win: +a2} : {})} : {}; app.onclick = null;
   try { C = await load(c); } catch (e) { app.innerHTML = '<p>This page did not load. Reload to try again.</p>'; return; }
   const key = C.tools[t] ? t : Object.keys(C.tools)[0]; T = C.tools[key]; tk = `${c}/${key}`; document.title = `${T.t} · ${C.n}`; $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === tk));
   if (T.files) await Promise.all(T.files.map(js)); const L = T.items;

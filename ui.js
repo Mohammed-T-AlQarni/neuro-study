@@ -1,11 +1,12 @@
 /* Shared shell: one header with a module menu and the section tabs, on every page. */
 /* Opened inside a lecture's slide-over panel (?peek): no header, no Back button, links stay in the panel, Esc closes it. */
 const PEEKED = window.top !== window && /[?&]peek\b/.test(location.search);
-if (PEEKED) { document.documentElement.classList.add('peek');
-  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.defaultPrevented) return; const u = new URL(a.href, location.href); if (u.origin !== location.origin) return; e.preventDefault(); if (u.pathname !== location.pathname) u.search = '?peek'; else u.search = location.search; const old = location.href; if (u.href === old) return; if (u.pathname === location.pathname && window.NSBack) { location.replace(u.href); setTimeout(() => NSBack.push(() => location.replace(old)), 60); } else location.replace(u.href); });
+if (PEEKED) { document.documentElement.classList.add('peek'); if (/[?&]stage\b/.test(location.search)) document.documentElement.classList.add('onstage'); /* Teach mode: the picture fills the stage */
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.defaultPrevented) return; const u = new URL(a.href, location.href); if (u.origin !== location.origin) return; e.preventDefault(); if (u.pathname !== location.pathname) u.search = '?peek' + (/stage/.test(location.search) ? '&stage' : ''); else u.search = location.search; const old = location.href; if (u.href === old) return; if (u.pathname === location.pathname && window.NSBack) { location.replace(u.href); setTimeout(() => NSBack.push(() => location.replace(old)), 60); } else location.replace(u.href); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) window.parent.postMessage('pk-close', location.origin); }); }
 /* Courses added on the shared tool page: key: [name, short name, what is inside, tools as [key, tab name], lectures] */
 const NEWC = {
+  y4: ['4th year: neurology and neurosurgery', '4th year', 'Block 3 lectures, exam questions, Teach mode', [], 19],
   trauma: ['Head injury', 'Head injury', 'Course, real trauma CT, pressure monitor, GCS', [['ct', 'CT trainer'], ['icp', 'Pressure monitor'], ['gcs', 'GCS'], ['rule', 'CT or not?'], ['cases', 'Cases']], 8],
   infect: ['Brain infections', 'Infections', 'Course, CSF trainer, ring lesions, picture test', [['csf', 'CSF trainer'], ['ring', 'Ring lesions'], ['pics', 'Pictures'], ['cases', 'Cases']], 7],
   headache: ['Headache', 'Headache', 'Course, red flags, which headache?, pictures', [['flags', 'Red flags'], ['cases', 'Which headache?'], ['pics', 'Pictures']], 6],
@@ -19,17 +20,18 @@ const NEWC = {
   nsci: ['Neuroscience', 'Neuroscience', 'Course, live labs, real neurons and place cells, cases', [['volt', 'Voltage lab'], ['spike', 'Spike lab'], ['cells', 'Real neurons'], ['syn', 'Synapse lab'], ['dose', 'Dose lab'], ['rf', 'Find the field'], ['adapt', 'Learn a movement'], ['place', 'Place cells'], ['reward', 'Reward lab'], ['cases', 'Cases']], 26],
   consc: ['Consciousness', 'Consciousness', 'Course, receptor and network maps, live EEG meter, cases', [['maps', 'Brain maps'], ['waves', 'Rhythm meter'], ['erp', 'Find the signal'], ['self', 'On yourself'], ['theory', 'Theories'], ['state', 'Which state?'], ['cases', 'Cases']], 26],
 };
-const READY = ['trauma', 'infect', 'headache', 'cordem', 'move', 'dementia', 'vertigo', 'tumour', 'neurop', 'sleep', 'nsci', 'consc'];
+const READY = ['y4', 'trauma', 'infect', 'headache', 'cordem', 'move', 'dementia', 'vertigo', 'tumour', 'neurop', 'sleep', 'nsci', 'consc'];
 Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !== 'localhost') delete NEWC[k]; });
 (() => {
   const NK = Object.keys(NEWC);
   const MODS = [
+    ...(NEWC.y4 ? [['new:y4', NEWC.y4[0], NEWC.y4[2]]] : []),
     ['anat.html', 'Anatomy and physiology', 'Course, 3D map, slices, cord, pathways'],
     ['stroke.html', 'Stroke', 'Course, localizer, cases, real scans'],
     ['periph.html', 'Peripheral nerve', 'Course, level finder, cases, nerve studies'],
     ['ms.html', 'Multiple sclerosis', 'Course, real MRI, McDonald 2024, mimics'],
     ['epi.html', 'Epilepsy and EEG', 'Course, semiology, real EEG, microstates'],
-    ...NK.map(k => ['new:' + k, NEWC[k][0], NEWC[k][2]]),
+    ...NK.filter(k => k !== 'y4').map(k => ['new:' + k, NEWC[k][0], NEWC[k][2]]),
     ['osce.html', 'NeurOSCE', 'Clinical skills: examination, signs, history, practice'],
     ['study.html', 'My study', 'Review deck, progress, install the app'],
     ['club.html', 'Neurology Club', 'Case of the week and group quiz'],
@@ -42,6 +44,8 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
     'epi.html': [['semio', 'Semiology'], ['eeg', 'Real EEG'], ['syn', 'Syndromes'], ['micro', 'Microstates']],
     'osce.html': [['exam', 'Examination'], ['signs', 'Signs'], ['history', 'History'], ['practice', 'Practice']]};
   NK.forEach(k => { TABS['new:' + k] = NEWC[k][3].map(([t, n]) => [`${k}/${t}`, n]); });
+  /* the 4th year tab has no tools of its own: its tabs are pages of the course */
+  const Y4 = [['y4', 'Lectures'], ['y4/q', 'Questions'], ['y4/see', 'Scans and tools']];
   const url = f => f.startsWith('new:') ? 'course.html#' + f.slice(4) : f;
   const CK = {...Object.fromEntries(NK.map(k => ['new:' + k, k])), 'anat.html': 'anat', 'stroke.html': 'stroke', 'ms.html': 'ms', 'epi.html': 'epi', 'periph.html': 'periph'};
   const file0 = (location.pathname.split('/').pop() || 'index.html').toLowerCase(), isCourse = file0 === 'course.html' || file0 === 'course', isLab = file0 === 'lab.html' || file0 === 'lab';
@@ -62,17 +66,18 @@ Object.keys(NEWC).forEach(k => { if (!READY.includes(k) && location.hostname !==
     addEventListener('keydown', e => { const t = e.target; if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.ctrlKey && !e.metaKey && !(t.closest && t.closest('input,textarea,select,[contenteditable]')))) { e.preventDefault(); open(); } });
   }
   let nav = document.querySelector('.nav');
-  const list = isAnat ? ANAT : TABS[file] ? TABS[file].map(([k, t]) => [`${file.startsWith('new:') ? 'lab.html' : file}#${k}`, t]) : null;
+  const list = isAnat ? ANAT : file === 'new:y4' ? Y4.map(([k, t]) => ['course.html#' + k, t]) : TABS[file] ? TABS[file].map(([k, t]) => [`${file.startsWith('new:') ? 'lab.html' : file}#${k}`, t]) : null;
   if (list) {
     if (!nav) { nav = document.createElement('nav'); nav.className = 'nav'; }
     nav.setAttribute('aria-label', 'Sections');
     /* NeurOSCE has no course of its own, so no Course link there */
-    const ck = CK[isAnat ? 'anat.html' : file];
+    const ck = file === 'new:y4' ? null : CK[isAnat ? 'anat.html' : file];
     nav.innerHTML = (ck ? `<a class="crs${isCourse ? ' on' : ''}" href="course.html#${ck}" data-f="course.html" data-r="course">Course</a>` : '') + list.map(([h, t]) => { const [f, k] = h.split('#'); return `<a href="${f === file0 ? '#' + k : h}" data-f="${f}" data-r="${k}">${t}</a>`; }).join('');
   }
-  if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [['osce.html', 'NeurOSCE'], ['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ...NK.map(k => ['course.html#' + k, NEWC[k][1]]), ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
+  if (!cur && !nav) { nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Modules'); nav.innerHTML = [...(NEWC.y4 ? [['course.html#y4', '4th year']] : []), ['osce.html', 'NeurOSCE'], ['anat.html', 'Anatomy'], ['stroke.html', 'Stroke'], ['periph.html', 'Peripheral'], ['ms.html', 'MS'], ['epi.html', 'Epilepsy'], ...NK.filter(k => k !== 'y4').map(k => ['course.html#' + k, NEWC[k][1]]), ['study.html', 'My study'], ['club.html', 'Club']].map(m => `<a href="${m[0]}">${m[1]}</a>`).join(''); }
   if (nav) {
     top.appendChild(nav);
+    if (file === 'new:y4') { const on = () => { const p = location.hash.slice(1).split('@')[0].split('/'), k = p[1] === 'see' ? 'y4/see' : p[1] === 'q' || p[2] === 'q' ? 'y4/q' : 'y4'; nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.r === k)); }; on(); addEventListener('hashchange', on); }
     const mark = () => { const a = nav.querySelector('a.on'); if (a) nav.scrollTo({left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2}); };
     new MutationObserver(mark).observe(nav, {subtree: true, attributes: true, attributeFilter: ['class']});
     addEventListener('load', mark);
